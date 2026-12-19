@@ -235,6 +235,10 @@
     </div>
   </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/app.js"></script>
+
   <script>
     const surprises = [
       {
@@ -383,14 +387,50 @@
       }
     ];
 
-    const today = new Date();
+
+    const surpriseDB = window.supabase.createClient(
+      window.APP_CONFIG.SUPABASE_URL,
+      window.APP_CONFIG.SUPABASE_ANON_KEY
+    );
+
+    let today = new Date();
     today.setHours(0, 0, 0, 0);
 
     let activeSurprise = null;
+    let currentUserId = null;
+    let progressByDay = {};
 
     function getUnlocked(dayDate) {
       const unlockDate = new Date(dayDate + "T00:00:00");
       return today >= unlockDate;
+    }
+
+    async function loadProgress() {
+      const { data: { session } } =
+        await surpriseDB.auth.getSession();
+
+      if (!session) return;
+
+      currentUserId = session.user.id;
+
+      const { data, error } = await surpriseDB
+        .from("surprise_progress")
+        .select("card_day, selected_answer, completed")
+        .eq("user_id", currentUserId);
+
+      if (error) {
+        console.error("Could not load progress:", error.message);
+        alert("Could not load your saved progress. Please refresh.");
+        return;
+      }
+
+      progressByDay = {};
+
+      data.forEach(row => {
+        progressByDay[row.card_day] = row;
+      });
+
+      renderCards();
     }
 
     function renderCards() {
@@ -399,15 +439,17 @@
 
       surprises.forEach(item => {
         const unlocked = getUnlocked(item.date);
+        const completed = progressByDay[item.day]?.completed;
 
         const card = document.createElement("div");
+
         card.className = "surprise-card" +
           (unlocked ? "" : " locked") +
           (item.birthday ? " birthday-card" : "");
 
         card.innerHTML = `
           <div class="card-number">DAY ${item.day}</div>
-          <div class="envelope">${unlocked ? "💌" : "🔒"}</div>
+          <div class="envelope">${completed ? "❤️" : unlocked ? "💌" : "🔒"}</div>
           <h3>${item.title}</h3>
           <p>${new Date(item.date + "T00:00:00").toLocaleDateString("en-IN", {
             day: "numeric",
@@ -415,7 +457,7 @@
           })}</p>
           <button ${unlocked ? "" : "disabled"}
             ${unlocked ? `onclick="openSurprise(${item.day})"` : ""}>
-            ${unlocked ? "Open your letter" : "Opens soon"}
+            ${completed ? "Read again ❤️" : unlocked ? "Open your letter" : "Opens soon"}
           </button>
         `;
 
@@ -442,24 +484,64 @@
 
       document.getElementById("modal-day").textContent = `DAY ${item.day}`;
       document.getElementById("modal-title").textContent = item.title;
-      document.getElementById("modal-question").textContent = item.question;
-      document.getElementById("surprise-reveal").style.display = "none";
+
+      const saved = progressByDay[item.day];
 
       const optionsBox = document.getElementById("answer-options");
       optionsBox.innerHTML = "";
+      optionsBox.style.display = saved?.completed ? "none" : "grid";
 
-      item.options.forEach(option => {
-        const button = document.createElement("button");
-        button.textContent = option;
-        button.onclick = () => revealSurprise();
-        optionsBox.appendChild(button);
-      });
+      if (saved?.completed) {
+        document.getElementById("modal-question").textContent =
+          `Your answer: ${saved.selected_answer}`;
+
+        document.getElementById("reveal-text").textContent = item.reveal;
+        document.getElementById("surprise-reveal").style.display = "block";
+      } else {
+        document.getElementById("modal-question").textContent = item.question;
+        document.getElementById("surprise-reveal").style.display = "none";
+
+        item.options.forEach(option => {
+          const button = document.createElement("button");
+          button.textContent = option;
+          button.onclick = () => revealSurprise(option);
+          optionsBox.appendChild(button);
+        });
+      }
 
       document.getElementById("surprise-modal").style.display = "flex";
     }
 
-    function revealSurprise() {
-      if (!activeSurprise) return;
+    async function revealSurprise(selectedAnswer) {
+      if (!activeSurprise || !currentUserId) return;
+
+      const buttons = document.querySelectorAll("#answer-options button");
+      buttons.forEach(button => button.disabled = true);
+
+      const { error } = await surpriseDB
+        .from("surprise_progress")
+        .upsert({
+          user_id: currentUserId,
+          card_day: activeSurprise.day,
+          selected_answer: selectedAnswer,
+          completed: true,
+          updated_at: new Date().toISOString()
+        }, {
+          onConflict: "user_id,card_day"
+        });
+
+      if (error) {
+        console.error("Save failed:", error.message);
+        alert("Your answer could not be saved. Please try again.");
+        buttons.forEach(button => button.disabled = false);
+        return;
+      }
+
+      progressByDay[activeSurprise.day] = {
+        card_day: activeSurprise.day,
+        selected_answer: selectedAnswer,
+        completed: true
+      };
 
       document.getElementById("answer-options").style.display = "none";
       document.getElementById("modal-question").textContent =
@@ -469,6 +551,8 @@
         activeSurprise.reveal;
 
       document.getElementById("surprise-reveal").style.display = "block";
+
+      renderCards();
     }
 
     function closeModal() {
@@ -477,7 +561,8 @@
       activeSurprise = null;
     }
 
-    renderCards();
+    loadProgress();
+
   </script>
 
 </body>
