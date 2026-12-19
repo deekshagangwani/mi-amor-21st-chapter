@@ -1,1 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little World | Mi Amor</title>
+    <link rel="stylesheet" href="../css/styles.css">
 
+    <style>
+        .memory-hero {
+            text-align: center;
+            padding: 65px 20px 40px;
+        }
+
+        .memory-hero h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            font-weight: 400;
+            margin: 10px 0;
+        }
+
+        .memory-hero h1 em {
+            color: var(--burgundy);
+        }
+
+        .memory-hero p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .memory-section {
+            margin: 35px 0 65px;
+        }
+
+        .memory-section h2 {
+            text-align: center;
+            font-weight: 400;
+            font-size: 34px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 22px;
+            box-shadow: 0 8px 25px rgba(81, 59, 53, 0.10);
+            transform: rotate(-1deg);
+            transition: 0.3s;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(1.5deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0) translateY(-6px);
+        }
+
+        .photo-placeholder {
+            min-height: 220px;
+            background: #eadbd4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            color: var(--burgundy);
+            font-size: 14px;
+        }
+
+        .polaroid p {
+            text-align: center;
+            margin: 17px 0 0;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .timeline {
+            max-width: 650px;
+            margin: 35px auto;
+            border-left: 1px solid var(--gold);
+            padding-left: 28px;
+        }
+
+        .timeline-item {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "♥";
+            position: absolute;
+            left: -38px;
+            color: var(--burgundy);
+        }
+
+        .timeline-item h3 {
+            color: var(--burgundy);
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .memory-note {
+            text-align: center;
+            padding: 35px;
+            margin: 50px 0;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            font-size: 21px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site-wrap">
+
+    <header class="topbar">
+        <a href="../home.html" class="wordmark">mi amor ♥</a>
+
+        <nav>
+            <a href="../home.html">Home</a>
+            <a href="games.html">Play</a>
+            <a href="letters.html">Letters</a>
+            <a href="surprises.html">Surprises</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="memory-hero">
+            <p class="script">once upon a time...</p>
+
+            <h1>Our <em>Little World</em></h1>
+
+            <p>
+                A collection of moments I wish I could relive
+                a thousand times.
+            </p>
+        </section>
+
+        <section class="memory-section">
+
+            <h2>Little Pieces of Us ♡</h2>
+
+            <div class="memory-grid">
+
+                <div class="polaroid">
+                    <div class="photo-placeholder">
+                        PHOTO PLACEHOLDER 01
+                    </div>
+                    <p>Our favourite moment</p>
+                </div>
+
+                <div class="polaroid">
+                    <div class="photo-placeholder">
+                        PHOTO PLACEHOLDER 02
+                    </div>
+                    <p>That unforgettable day</p>
+                </div>
+
+                <div class="polaroid">
+                    <div class="photo-placeholder">
+                        PHOTO PLACEHOLDER 03
+                    </div>
+                    <p>My favourite smile</p>
+                </div>
+
+                <div class="polaroid">
+                    <div class="photo-placeholder">
+                        PHOTO PLACEHOLDER 04
+                    </div>
+                    <p>Just us being us</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="memory-section">
+
+            <h2>Our Story, So Far</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>The Beginning</h3>
+                    <p>PLACEHOLDER — Add how your story began.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>A Favourite Memory</h3>
+                    <p>PLACEHOLDER — Add a moment you'll always remember.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Our Little Adventures</h3>
+                    <p>PLACEHOLDER — Add your favourite dates and adventures.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Today, and Everything Ahead</h3>
+                    <p>PLACEHOLDER — Add something about your future together.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="memory-note">
+            "If I had to live our story all over again,
+            I'd still find my way to you."
+            <br>
+            ♥
+        </div>
+
+    </main>
+
+    <footer>
+        A little piece of forever. Made with love ♥
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
