@@ -1,11 +1,12 @@
-// MI AMOR — LOGIN SYSTEM
+
+// MI AMOR — LOGIN & PAGE PROTECTION
 
 const supabaseClient = window.supabase.createClient(
   window.APP_CONFIG.SUPABASE_URL,
   window.APP_CONFIG.SUPABASE_ANON_KEY
 );
 
-// Connect the chosen username to Shubh's Supabase account.
+// Username connected to Shubh's Supabase account
 const LOGIN_ACCOUNTS = {
   "shubh_bhargava": "shubhbhargava388@gmail.com"
 };
@@ -13,25 +14,44 @@ const LOGIN_ACCOUNTS = {
 document.addEventListener("DOMContentLoaded", async function () {
 
   const loginForm = document.getElementById("login-form");
+  const logoutButton = document.getElementById("logout-btn");
 
-  // If already logged in, go to homepage.
-  const { data: { session } } =
+  const path = window.location.pathname;
+  const isLoginPage = path.endsWith("/index.html") ||
+                      path.endsWith("/mi-amor-21st-chapter/");
+
+  const isNestedPage = path.includes("/pages/");
+
+  // Check whether a user is logged in
+  const { data: { session }, error } =
     await supabaseClient.auth.getSession();
 
-  if (session && window.location.pathname.endsWith("/index.html")) {
-    window.location.href = "home.html";
+  if (error) {
+    console.error("Session check failed:", error.message);
+  }
+
+  // Protect every page except the login page
+  if (!isLoginPage && !session) {
+    window.location.replace(
+      isNestedPage ? "../index.html" : "index.html"
+    );
     return;
   }
 
-  // Handle login.
+  // If already logged in, don't show the login page again
+  if (isLoginPage && session) {
+    window.location.replace("home.html");
+    return;
+  }
+
+  // Login functionality
   if (loginForm) {
     loginForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
       const username = document
         .getElementById("username")
-        .value.trim()
-        .toLowerCase();
+        .value.trim().toLowerCase();
 
       const password = document
         .getElementById("password")
@@ -44,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
       }
 
-      const { data, error } =
+      const { error } =
         await supabaseClient.auth.signInWithPassword({
           email: email,
           password: password
@@ -60,13 +80,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
   }
 
-  // Handle logout buttons wherever present.
-  const logoutButton = document.getElementById("logout-btn");
-
+  // Logout functionality
   if (logoutButton) {
     logoutButton.addEventListener("click", async function () {
       await supabaseClient.auth.signOut();
-      window.location.href = "../index.html";
+
+      window.location.href =
+        isNestedPage ? "../index.html" : "index.html";
     });
   }
 
