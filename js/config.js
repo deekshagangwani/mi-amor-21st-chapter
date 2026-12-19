@@ -2,8 +2,8 @@
 
 window.APP_CONFIG = {
 
-    SUPABASE_URL: "YOUR_SUPABASE_PROJECT_URL",
+    SUPABASE_URL: "https://qdlzylfkkbnnneevdybn.supabase.co",
 
-    SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+    SUPABASE_ANON_KEY: "sb_publishable_3Pre2zbLkKLqMrHSDIzwlw_DR8T7Gpv"
 
 };
