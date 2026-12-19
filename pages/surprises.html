@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 Days of You | Mi Amor</title>
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <style>
+    .surprises-page {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px 70px;
+    }
+
+    .surprise-heading {
+      text-align: center;
+      margin: 25px 0 40px;
+    }
+
+    .surprise-heading h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #762d43;
+      margin-bottom: 12px;
+    }
+
+    .surprise-heading p {
+      color: #80636a;
+      font-style: italic;
+    }
+
+    .countdown-note {
+      text-align: center;
+      margin: 25px auto;
+      padding: 18px;
+      background: #f5e8e5;
+      border-radius: 14px;
+      color: #762d43;
+    }
+
+    .surprise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .surprise-card {
+      background: #fffaf5;
+      border: 1px solid #ead6d1;
+      border-radius: 15px;
+      padding: 25px 18px;
+      text-align: center;
+      box-shadow: 0 5px 18px rgba(80, 35, 45, 0.07);
+      transition: transform 0.25s ease;
+    }
+
+    .surprise-card:not(.locked):hover {
+      transform: translateY(-5px);
+    }
+
+    .surprise-card.locked {
+      opacity: 0.55;
+      background: #eee8e3;
+    }
+
+    .card-number {
+      color: #a16b78;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .envelope {
+      font-size: 42px;
+      margin: 15px 0;
+    }
+
+    .surprise-card h3 {
+      color: #762d43;
+      font-family: Georgia, serif;
+      margin: 8px 0;
+    }
+
+    .surprise-card p {
+      color: #80636a;
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .surprise-card button {
+      border: none;
+      background: #762d43;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .surprise-card button:disabled {
+      background: #a99a9b;
+      cursor: not-allowed;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 20, 25, 0.72);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .modal-box {
+      background: #fffaf5;
+      border-radius: 18px;
+      padding: 30px 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h2 {
+      color: #762d43;
+      font-family: Georgia, serif;
+      margin-bottom: 15px;
+    }
+
+    .modal-box p {
+      color: #80636a;
+      line-height: 1.6;
+    }
+
+    .answer-options {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .answer-options button {
+      padding: 12px;
+      background: #f5e8e5;
+      border: 1px solid #e6c9c9;
+      border-radius: 10px;
+      color: #762d43;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .answer-options button:hover {
+      background: #ead2d1;
+    }
+
+    .surprise-reveal {
+      display: none;
+      padding: 20px;
+      background: #f5e8e5;
+      border-radius: 12px;
+      margin-top: 18px;
+      color: #762d43;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      border: none;
+      background: transparent;
+      font-size: 25px;
+      color: #762d43;
+      cursor: pointer;
+    }
+
+    .birthday-card {
+      border: 2px solid #b77b82;
+      background: #fff2ed;
+    }
+
+    @media (max-width: 500px) {
+      .surprise-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .surprise-card {
+        padding: 18px 10px;
+      }
+
+      .surprise-card h3 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="surprises-page">
+
+    <div class="surprise-heading">
+      <p>✧ A LITTLE SOMETHING FOR YOU ✧</p>
+      <h1>11 Days of You</h1>
+      <p>Eleven little chapters. One very special person.</p>
+    </div>
+
+    <div class="countdown-note" id="countdown-note">
+      Your little surprises are waiting for you. ❤️
+    </div>
+
+    <div class="surprise-grid" id="surprise-grid"></div>
+
+  </main>
+
+  <div class="modal-overlay" id="surprise-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal()">×</button>
+
+      <p id="modal-day" class="card-number"></p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-question"></p>
+
+      <div class="answer-options" id="answer-options"></div>
+
+      <div class="surprise-reveal" id="surprise-reveal">
+        <h3>Your surprise ❤️</h3>
+        <p id="reveal-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const surprises = [
+      {
+        day: 11,
+        date: "2026-12-23",
+        title: "The Beginning",
+        question: "What do you think makes us such a good team?",
+        options: [
+          "Our completely opposite personalities",
+          "The way we understand each other",
+          "Our endless arguments",
+          "All of the above"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 11 — Add your first surprise here."
+      },
+      {
+        day: 10,
+        date: "2026-12-24",
+        title: "A Little Memory",
+        question: "Which kind of date would you choose with me?",
+        options: [
+          "A long drive",
+          "A cosy movie night",
+          "A spontaneous adventure",
+          "A fancy dinner"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 10 — Add a memory, photo or message here."
+      },
+      {
+        day: 9,
+        date: "2026-12-25",
+        title: "Us Being Us",
+        question: "Who is more dramatic between us?",
+        options: [
+          "You, obviously",
+          "Me, obviously",
+          "Both of us",
+          "Let's not start this debate"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 9 — Add your surprise here."
+      },
+      {
+        day: 8,
+        date: "2026-12-26",
+        title: "Our Little World",
+        question: "What would our perfect lazy day look like?",
+        options: [
+          "Sleeping all day",
+          "Food and movies",
+          "Gaming and chilling",
+          "Doing absolutely nothing together"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 8 — Add your surprise here."
+      },
+      {
+        day: 7,
+        date: "2026-12-27",
+        title: "A Favourite Thing",
+        question: "What do I probably love most about you?",
+        options: [
+          "Your smile",
+          "Your personality",
+          "The way you care",
+          "Everything, unfortunately for you"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 7 — Add your surprise here."
+      },
+      {
+        day: 6,
+        date: "2026-12-28",
+        title: "The Little Things",
+        question: "What is most likely to make me think of you?",
+        options: [
+          "A random song",
+          "A car passing by",
+          "A silly inside joke",
+          "Literally anything"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 6 — Add your surprise here."
+      },
+      {
+        day: 5,
+        date: "2026-12-29",
+        title: "A Challenge",
+        question: "Which activity would you challenge me to?",
+        options: [
+          "A video game",
+          "A snooker match",
+          "A quiz about us",
+          "A race"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 5 — Add your surprise here."
+      },
+      {
+        day: 4,
+        date: "2026-12-30",
+        title: "Our Future",
+        question: "What should we do more often?",
+        options: [
+          "Travel together",
+          "Try new food",
+          "Make random memories",
+          "All of these"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 4 — Add your surprise here."
+      },
+      {
+        day: 3,
+        date: "2026-12-31",
+        title: "One More Chapter",
+        question: "How should we celebrate another year together?",
+        options: [
+          "A trip",
+          "A quiet evening",
+          "A big celebration",
+          "Whatever makes us happy"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 3 — Add your surprise here."
+      },
+      {
+        day: 2,
+        date: "2027-01-01",
+        title: "Almost There",
+        question: "What do you think is waiting for you tomorrow?",
+        options: [
+          "A surprise",
+          "A lot of love",
+          "Something completely unexpected",
+          "All of the above"
+        ],
+        reveal: "SURPRISE PLACEHOLDER 2 — Add your surprise here."
+      },
+      {
+        day: 1,
+        date: "2027-01-02",
+        title: "The 21st Chapter",
+        question: "Ready to begin your 21st chapter?",
+        options: [
+          "Absolutely!",
+          "Born ready",
+          "Let's go!",
+          "Only if you're beside me"
+        ],
+        reveal: "HAPPY 21ST BIRTHDAY! ❤️ This is your grand finale. Add your biggest birthday surprise here.",
+        birthday: true
+      }
+    ];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let activeSurprise = null;
+
+    function getUnlocked(dayDate) {
+      const unlockDate = new Date(dayDate + "T00:00:00");
+      return today >= unlockDate;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("surprise-grid");
+      grid.innerHTML = "";
+
+      surprises.forEach(item => {
+        const unlocked = getUnlocked(item.date);
+
+        const card = document.createElement("div");
+        card.className = "surprise-card" +
+          (unlocked ? "" : " locked") +
+          (item.birthday ? " birthday-card" : "");
+
+        card.innerHTML = `
+          <div class="card-number">DAY ${item.day}</div>
+          <div class="envelope">${unlocked ? "💌" : "🔒"}</div>
+          <h3>${item.title}</h3>
+          <p>${new Date(item.date + "T00:00:00").toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long"
+          })}</p>
+          <button ${unlocked ? "" : "disabled"}
+            ${unlocked ? `onclick="openSurprise(${item.day})"` : ""}>
+            ${unlocked ? "Open your letter" : "Opens soon"}
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      const firstDate = new Date("2026-12-23T00:00:00");
+
+      if (today < firstDate) {
+        const daysLeft = Math.ceil((firstDate - today) / 86400000);
+        document.getElementById("countdown-note").textContent =
+          `Your first surprise arrives in ${daysLeft} day(s). ❤️`;
+      } else {
+        document.getElementById("countdown-note").textContent =
+          "A new little surprise is waiting for you each day. ❤️";
+      }
+    }
+
+    function openSurprise(day) {
+      const item = surprises.find(s => s.day === day);
+      if (!item || !getUnlocked(item.date)) return;
+
+      activeSurprise = item;
+
+      document.getElementById("modal-day").textContent = `DAY ${item.day}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-question").textContent = item.question;
+      document.getElementById("surprise-reveal").style.display = "none";
+
+      const optionsBox = document.getElementById("answer-options");
+      optionsBox.innerHTML = "";
+
+      item.options.forEach(option => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.onclick = () => revealSurprise();
+        optionsBox.appendChild(button);
+      });
+
+      document.getElementById("surprise-modal").style.display = "flex";
+    }
+
+    function revealSurprise() {
+      if (!activeSurprise) return;
+
+      document.getElementById("answer-options").style.display = "none";
+      document.getElementById("modal-question").textContent =
+        "That's one of the many reasons I love us. ❤️";
+
+      document.getElementById("reveal-text").textContent =
+        activeSurprise.reveal;
+
+      document.getElementById("surprise-reveal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("surprise-modal").style.display = "none";
+      document.getElementById("answer-options").style.display = "grid";
+      activeSurprise = null;
+    }
+
+    renderCards();
+  </script>
+
+</body>
+</html>
