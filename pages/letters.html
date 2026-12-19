@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters to You | Mi Amor</title>
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        .letters-hero {
+            text-align: center;
+            padding: 60px 15px 35px;
+        }
+
+        .letters-hero h1 {
+            font-size: clamp(38px, 7vw, 62px);
+            font-weight: 400;
+            margin: 12px 0;
+        }
+
+        .letters-hero h1 em {
+            color: var(--burgundy);
+        }
+
+        .letters-hero p {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin: 30px 0 65px;
+        }
+
+        .letter-card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 30px 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(70, 40, 40, 0.09);
+        }
+
+        .envelope {
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .letter-card h2 {
+            font-size: 21px;
+            font-weight: 400;
+            color: var(--burgundy);
+        }
+
+        .letter-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .open-label {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--burgundy);
+        }
+
+        .letter-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 20, 0.72);
+            z-index: 1000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-overlay.show {
+            display: flex;
+        }
+
+        .letter-content {
+            background: #fffaf1;
+            color: #513d37;
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 35px;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .letter-content h2 {
+            color: var(--burgundy);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .close-letter {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+            color: var(--burgundy);
+        }
+
+        .letter-signature {
+            text-align: right;
+            color: var(--burgundy);
+            font-style: italic;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .letter-content {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site-wrap">
+
+    <header class="topbar">
+        <a href="../home.html" class="wordmark">mi amor ♥</a>
+
+        <nav>
+            <a href="../home.html">Home</a>
+            <a href="memories.html">Our World</a>
+            <a href="games.html">Play</a>
+            <a href="surprises.html">Surprises</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="letters-hero">
+            <p class="script">a few words from my heart</p>
+            <h1>Letters <em>to You</em></h1>
+            <p>
+                For the days when I can't be right beside you.
+            </p>
+        </section>
+
+        <section class="letters-grid">
+
+            <article class="letter-card" data-letter="sad">
+                <div class="envelope">✉</div>
+                <h2>Open When You're Sad</h2>
+                <p>A little reminder that you are never alone.</p>
+                <span class="open-label">OPEN LETTER ♥</span>
+            </article>
+
+            <article class="letter-card" data-letter="miss">
+                <div class="envelope">💌</div>
+                <h2>Open When You Miss Me</h2>
+                <p>Imagine me giving you the biggest hug.</p>
+                <span class="open-label">OPEN LETTER ♥</span>
+            </article>
+
+            <article class="letter-card" data-letter="motivation">
+                <div class="envelope">✉</div>
+                <h2>Open When You Need Motivation</h2>
+                <p>For the days when things feel a little difficult.</p>
+                <span class="open-label">OPEN LETTER ♥</span>
+            </article>
+
+            <article class="letter-card" data-letter="sleep">
+                <div class="envelope">🌙</div>
+                <h2>Open When You Can't Sleep</h2>
+                <p>A little something to end your day with a smile.</p>
+                <span class="open-label">OPEN LETTER ♥</span>
+            </article>
+
+            <article class="letter-card" data-letter="birthday">
+                <div class="envelope">🎂</div>
+                <h2>Your 21st Birthday Letter</h2>
+                <p>Something special for your special day.</p>
+                <span class="open-label">OPEN LETTER ♥</span>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>Every word, a little piece of my heart ♥</footer>
+
+</div>
+
+<div class="letter-overlay" id="letter-overlay">
+    <div class="letter-content">
+        <button class="close-letter" id="close-letter" aria-label="Close letter">×</button>
+        <h2 id="letter-title">A letter for you</h2>
+        <div id="letter-body">
+            Your personalised letter will go here.
+        </div>
+        <p class="letter-signature">With love, always ♥</p>
+    </div>
+</div>
+
+<script>
+    const letters = {
+        sad: {
+            title: "Open When You're Sad",
+            body: "PLACEHOLDER: Add your personal letter here. Remind him that difficult days pass, that he is loved, and that you are always in his corner."
+        },
+        miss: {
+            title: "Open When You Miss Me",
+            body: "PLACEHOLDER: Add a sweet message for the moments when you wish you could be together."
+        },
+        motivation: {
+            title: "Open When You Need Motivation",
+            body: "PLACEHOLDER: Tell him how much you believe in him and remind him of everything he is capable of."
+        },
+        sleep: {
+            title: "Open When You Can't Sleep",
+            body: "PLACEHOLDER: Add a soft goodnight message, a favourite memory or a little bedtime wish."
+        },
+        birthday: {
+            title: "Your 21st Birthday Letter",
+            body: "PLACEHOLDER: Your special birthday letter will live here."
+        }
+    };
+
+    const overlay = document.getElementById("letter-overlay");
+    const title = document.getElementById("letter-title");
+    const body = document.getElementById("letter-body");
+
+    document.querySelectorAll(".letter-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const letter = letters[card.dataset.letter];
+            title.textContent = letter.title;
+            body.textContent = letter.body;
+            overlay.classList.add("show");
+        });
+    });
+
+    document.getElementById("close-letter").addEventListener("click", () => {
+        overlay.classList.remove("show");
+    });
+
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            overlay.classList.remove("show");
+        }
+    });
+</script>
+
+</body>
+</html>
