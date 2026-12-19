@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Game Room | Mi Amor</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        .game-hero {
+            text-align: center;
+            padding: 55px 15px 30px;
+        }
+
+        .game-hero h1 {
+            font-size: clamp(38px, 7vw, 60px);
+            font-weight: 400;
+            margin: 10px 0;
+        }
+
+        .game-hero h1 em {
+            color: var(--burgundy);
+        }
+
+        .game-hero p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .game-card {
+            max-width: 650px;
+            margin: 20px auto 60px;
+            padding: 35px;
+        }
+
+        .day-label {
+            display: inline-block;
+            background: #f1e3df;
+            color: var(--burgundy);
+            padding: 9px 16px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .question-number {
+            margin-top: 28px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .question {
+            font-size: 29px;
+            font-weight: 400;
+            line-height: 1.4;
+            margin: 15px 0 25px;
+        }
+
+        .options {
+            display: grid;
+            gap: 13px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 17px;
+            background: #fffdf9;
+            border: 1px solid var(--line);
+            color: var(--brown);
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--burgundy);
+            background: #fbf1ef;
+        }
+
+        .option.selected {
+            border: 2px solid var(--burgundy);
+            background: #f7e9e6;
+        }
+
+        .submit-answer {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .game-message {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--burgundy);
+            font-size: 17px;
+        }
+
+        .game-footer {
+            text-align: center;
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .game-card {
+                padding: 23px;
+            }
+
+            .question {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site-wrap">
+
+    <header class="topbar">
+
+        <a href="../home.html" class="wordmark">mi amor ♥</a>
+
+        <nav>
+            <a href="../home.html">Home</a>
+            <a href="memories.html">Our World</a>
+            <a href="letters.html">Letters</a>
+            <a href="surprises.html">Surprises</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="game-hero">
+
+            <p class="script">let's see what you remember...</p>
+
+            <h1>The <em>Game Room</em></h1>
+
+            <p>
+                One question every day.
+                Let's see how well you know us.
+            </p>
+
+        </section>
+
+
+        <section class="game-card paper-card">
+
+            <div class="day-label">
+                DAILY CHALLENGE · DAY 21
+            </div>
+
+            <p class="question-number">
+                QUESTION 01
+            </p>
+
+            <h2 class="question">
+                Where did our story really begin?
+            </h2>
+
+            <div class="options" id="answer-options">
+
+                <button class="option" data-answer="A">
+                    A. PLACEHOLDER OPTION ONE
+                </button>
+
+                <button class="option" data-answer="B">
+                    B. PLACEHOLDER OPTION TWO
+                </button>
+
+                <button class="option" data-answer="C">
+                    C. PLACEHOLDER OPTION THREE
+                </button>
+
+                <button class="option" data-answer="D">
+                    D. PLACEHOLDER OPTION FOUR
+                </button>
+
+            </div>
+
+            <button class="submit-answer" id="submit-answer">
+                LOCK IN MY ANSWER ♥
+            </button>
+
+            <p class="game-message" id="game-message"></p>
+
+        </section>
+
+
+        <p class="game-footer">
+            No pressure, handsome. I already think you're a winner. ♡
+        </p>
+
+    </main>
+
+
+    <footer>
+        Made with love, just for you ♥
+    </footer>
+
+</div>
+
+
+<script>
+
+    let selectedAnswer = null;
+
+    const options = document.querySelectorAll(".option");
+
+    const submitButton =
+        document.getElementById("submit-answer");
+
+    const message =
+        document.getElementById("game-message");
+
+
+    options.forEach(function(option) {
+
+        option.addEventListener("click", function() {
+
+            options.forEach(function(item) {
+                item.classList.remove("selected");
+            });
+
+            option.classList.add("selected");
+
+            selectedAnswer = option.dataset.answer;
+
+            message.textContent = "";
+
+        });
+
+    });
+
+
+    submitButton.addEventListener("click", function() {
+
+        if (!selectedAnswer) {
+
+            message.textContent =
+                "Choose an answer first, handsome! ♥";
+
+            return;
+
+        }
+
+        message.textContent =
+            "Your answer has been selected! Your surprise is coming soon. ♥";
+
+        options.forEach(function(option) {
+            option.disabled = true;
+        });
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "ANSWER SELECTED ♥";
+
+    });
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
