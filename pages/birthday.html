@@ -11,69 +11,98 @@
 
     <style>
         .birthday-page {
-            max-width: 1000px;
+            max-width: 1050px;
             margin: auto;
             padding: 0 22px;
         }
 
         .birthday-hero {
-            min-height: 75vh;
+            min-height: 78vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 70px 15px;
+            position: relative;
         }
 
         .birthday-eyebrow {
             color: var(--burgundy);
             font-family: Georgia, serif;
             font-style: italic;
-            font-size: 23px;
+            font-size: clamp(18px, 3vw, 25px);
         }
 
         .birthday-hero h1 {
             font-family: Georgia, serif;
             font-weight: 400;
-            font-size: clamp(48px, 10vw, 90px);
-            line-height: 1.1;
-            margin: 20px 0;
+            font-size: clamp(65px, 13vw, 125px);
+            line-height: 0.95;
+            margin: 25px 0;
             color: var(--brown);
         }
 
         .birthday-hero h1 em {
             color: var(--burgundy);
+            display: block;
+            font-weight: 400;
         }
 
-        .birthday-date {
-            letter-spacing: 4px;
-            font-size: 12px;
+        .birthday-subtitle {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 18px;
             color: var(--muted);
             margin-top: 15px;
         }
 
+        .birthday-date {
+            letter-spacing: 4px;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 28px;
+        }
+
         .birthday-heart {
             color: var(--burgundy);
-            font-size: 30px;
+            font-size: 32px;
             margin-top: 35px;
         }
 
+        .birthday-divider {
+            width: 70px;
+            height: 1px;
+            background: var(--burgundy);
+            margin: 0 auto;
+            opacity: 0.5;
+        }
+
         .birthday-message {
-            max-width: 700px;
-            margin: 0 auto 80px;
-            padding: 55px 35px;
+            max-width: 760px;
+            margin: 0 auto 90px;
+            padding: 65px 45px;
             text-align: center;
             background: #f7eee9;
             border: 1px solid var(--line);
+            position: relative;
+        }
+
+        .birthday-message .message-label {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--muted);
+            font-size: 15px;
         }
 
         .birthday-message h2,
-        .gallery-heading h2 {
+        .gallery-heading h2,
+        .chapter-section h2 {
             font-family: Georgia, serif;
             font-weight: 400;
-            font-size: 34px;
+            font-size: clamp(30px, 5vw, 42px);
             color: var(--burgundy);
+            margin: 15px 0 25px;
         }
 
         .birthday-message p {
@@ -85,83 +114,125 @@
         }
 
         .birthday-gallery {
-            margin: 70px 0;
+            margin: 90px 0;
             text-align: center;
         }
 
         .gallery-heading p {
             color: var(--muted);
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
 
         .birthday-photo-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 28px;
+            align-items: center;
         }
 
         .birthday-photo {
             background: #fffaf3;
-            padding: 12px 12px 35px;
+            padding: 13px 13px 38px;
             border: 1px solid #e6d8cc;
             box-shadow: 0 7px 20px rgba(70,40,40,0.08);
-            transform: rotate(-1deg);
+            transform: rotate(-2deg);
         }
 
         .birthday-photo:nth-child(even) {
-            transform: rotate(1deg);
+            transform: rotate(2deg);
+        }
+
+        .birthday-photo:nth-child(3n) {
+            transform: rotate(-1deg);
         }
 
         .birthday-photo .photo-placeholder {
             width: 100%;
-            min-height: 190px;
+            min-height: 0;
+            aspect-ratio: 4 / 5;
             margin: 0;
         }
 
         .birthday-photo p {
             font-family: Georgia, serif;
             color: var(--burgundy);
-            margin-top: 15px;
+            margin-top: 16px;
+            font-size: 15px;
+        }
+
+        .chapter-section {
+            text-align: center;
+            max-width: 760px;
+            margin: 100px auto;
+            padding: 55px 25px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .chapter-section .chapter-number {
+            font-family: Georgia, serif;
+            font-size: 75px;
+            color: var(--burgundy);
+            opacity: 0.85;
+            margin: 10px 0;
+        }
+
+        .chapter-section p {
+            color: var(--muted);
+            line-height: 2;
+            font-family: Georgia, serif;
+            font-size: 17px;
         }
 
         .final-note {
             text-align: center;
-            padding: 65px 20px 90px;
+            padding: 65px 20px 100px;
         }
 
         .final-note h2 {
             font-family: Georgia, serif;
             font-weight: 400;
-            font-size: clamp(30px, 5vw, 48px);
+            font-size: clamp(32px, 6vw, 52px);
             color: var(--brown);
         }
 
-        .final-note p {
-            color: var(--muted);
+        .final-note .closing-line {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--burgundy);
+            font-size: 20px;
             line-height: 1.9;
+            margin-top: 22px;
         }
 
         .birthday-back {
             display: inline-block;
-            margin-top: 25px;
+            margin-top: 35px;
             color: var(--burgundy);
             text-decoration: none;
+            border-bottom: 1px solid var(--burgundy);
+            padding-bottom: 5px;
         }
 
-        @media(max-width: 650px) {
+        @media(max-width: 700px) {
             .birthday-photo-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
             }
 
             .birthday-message {
-                padding: 40px 22px;
+                padding: 45px 23px;
+            }
+
+            .birthday-hero {
+                min-height: 65vh;
             }
         }
 
         @media(max-width: 420px) {
             .birthday-photo-grid {
                 grid-template-columns: 1fr;
-                max-width: 300px;
+                max-width: 280px;
                 margin: auto;
             }
         }
@@ -187,15 +258,22 @@
 
     <main class="birthday-page">
 
+        <!-- BIRTHDAY OPENING -->
+
         <section class="birthday-hero">
 
             <p class="birthday-eyebrow">
-                and just like that, my favourite boy turns...
+                to the boy who makes my world a little more beautiful...
             </p>
 
             <h1>
-                Twenty <em>One.</em>
+                Twenty
+                <em>One.</em>
             </h1>
+
+            <p class="birthday-subtitle">
+                A whole new chapter looks good on you.
+            </p>
 
             <p class="birthday-date">
                 JANUARY 02, 2027 · YOUR DAY, MY LOVE
@@ -205,68 +283,108 @@
 
         </section>
 
+        <div class="birthday-divider"></div>
+
+        <!-- PERSONAL BIRTHDAY MESSAGE -->
+
         <section class="birthday-message">
+
+            <p class="message-label">a little something from me</p>
 
             <h2>To My Favourite Person</h2>
 
             <p>
-                Happy 21st birthday, baby.
+Happy 21st birthday, baby.
 
-                This little corner of the internet is just a small
-                collection of everything I wanted to celebrate about you.
+This little corner of the internet is just a small collection of everything I wanted to celebrate about you.
 
-                YOUR PERSONAL BIRTHDAY MESSAGE WILL GO HERE.
+YOUR PERSONAL BIRTHDAY MESSAGE WILL GO HERE.
 
-                I hope this year brings you everything your heart
-                has been wishing for, and so much more.
+I hope this year brings you everything your heart has been wishing for, and so much more.
 
-                Here's to you, to us, and to all the chapters
-                we haven't written yet.
+Here's to you, to us, and to all the chapters we haven't written yet.
 
-                I love you. Always. ♡
+I love you. Always. ♡
             </p>
 
         </section>
 
+        <!-- PHOTO GALLERY -->
+
         <section class="birthday-gallery">
 
             <div class="gallery-heading">
+                <p class="birthday-eyebrow">little pieces of us</p>
                 <h2>A Little Life With You</h2>
-                <p>Some of my favourite moments, all in one place.</p>
+                <p>Six moments I'd happily live a thousand times.</p>
             </div>
 
             <div class="birthday-photo-grid">
 
                 <div class="birthday-photo">
-                    <div class="photo-placeholder">
-                        PHOTO 01
-                    </div>
+                    <div class="photo-placeholder">PHOTO 01</div>
                     <p>One of my favourites ♡</p>
                 </div>
 
                 <div class="birthday-photo">
-                    <div class="photo-placeholder">
-                        PHOTO 02
-                    </div>
+                    <div class="photo-placeholder">PHOTO 02</div>
                     <p>My happy place</p>
                 </div>
 
                 <div class="birthday-photo">
-                    <div class="photo-placeholder">
-                        PHOTO 03
-                    </div>
+                    <div class="photo-placeholder">PHOTO 03</div>
                     <p>Us, always</p>
+                </div>
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">PHOTO 04</div>
+                    <p>A moment to keep</p>
+                </div>
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">PHOTO 05</div>
+                    <p>My favourite smile</p>
+                </div>
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">PHOTO 06</div>
+                    <p>Just you and me</p>
                 </div>
 
             </div>
 
         </section>
 
+        <!-- THE NEW CHAPTER -->
+
+        <section class="chapter-section">
+
+            <p class="birthday-eyebrow">chapter twenty one</p>
+
+            <div class="chapter-number">21</div>
+
+            <h2>Here's to everything ahead.</h2>
+
+            <p>
+                New dreams, bigger adventures, unexpected happiness,
+                countless reasons to smile and all the little things
+                that make life yours.
+
+                <br><br>
+
+                I hope you never stop becoming the person
+                you dream of being.
+            </p>
+
+        </section>
+
+        <!-- CLOSING -->
+
         <section class="final-note">
 
             <h2>To the next 21 chapters...</h2>
 
-            <p>
+            <p class="closing-line">
                 I hope I get to be there for every single one.
                 <br>
                 Happy birthday, my love. ♥
