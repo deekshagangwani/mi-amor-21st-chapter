@@ -336,54 +336,134 @@
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+
 <script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const gameSupabaseClient = window.supabase.createClient(
+        window.APP_CONFIG.SUPABASE_URL,
+        window.APP_CONFIG.SUPABASE_ANON_KEY
+    );
+
+    const challengeNumber = 1;
     let selectedAnswer = null;
 
     const options = document.querySelectorAll(".option");
     const submitButton = document.getElementById("submit-answer");
     const message = document.getElementById("game-message");
 
+    // Get the currently logged-in user
+    const { data: { user }, error: userError } =
+        await gameSupabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        message.textContent = "Please log in to play this challenge.";
+        submitButton.disabled = true;
+        return;
+    }
+
+    // Load an already saved answer, if one exists
+    const { data: savedAnswer, error: loadError } =
+        await gameSupabaseClient
+            .from("game_progress")
+            .select("selected_answer, completed")
+            .eq("user_id", user.id)
+            .eq("challenge_number", challengeNumber)
+            .maybeSingle();
+
+    if (loadError) {
+        console.error(loadError);
+        message.textContent = "Couldn't load your saved answer. Please refresh.";
+        return;
+    }
+
+    // Restore the saved answer
+    if (savedAnswer && savedAnswer.completed) {
+
+        selectedAnswer = savedAnswer.selected_answer;
+
+        options.forEach(function(option) {
+            option.disabled = true;
+
+            if (option.dataset.answer === selectedAnswer) {
+                option.classList.add("selected");
+            }
+        });
+
+        submitButton.disabled = true;
+        submitButton.textContent = "ANSWER LOCKED ♥";
+
+        message.textContent = "You already locked in your answer, handsome. ♡";
+    }
+
+    // Select an answer
     options.forEach(function(option) {
 
         option.addEventListener("click", function() {
+
+            if (submitButton.disabled) return;
 
             options.forEach(function(item) {
                 item.classList.remove("selected");
             });
 
             option.classList.add("selected");
-
             selectedAnswer = option.dataset.answer;
 
             message.textContent = "";
-
         });
 
     });
 
-    submitButton.addEventListener("click", function() {
+    // Save the selected answer
+    submitButton.addEventListener("click", async function() {
 
         if (!selectedAnswer) {
-
-            message.textContent =
-                "Choose an answer first, handsome! ♥";
-
+            message.textContent = "Choose an answer first, handsome! ♥";
             return;
-
         }
 
-        message.textContent =
-            "Answer locked in! Let's see how well you know us. ♡";
+        submitButton.disabled = true;
+        submitButton.textContent = "SAVING...";
+
+        const { error: saveError } = await gameSupabaseClient
+            .from("game_progress")
+            .upsert({
+                user_id: user.id,
+                challenge_number: challengeNumber,
+                selected_answer: selectedAnswer,
+                completed: true,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id,challenge_number"
+            });
+
+        if (saveError) {
+            console.error(saveError);
+            message.textContent = "Couldn't save your answer. Please try again.";
+
+            submitButton.disabled = false;
+            submitButton.textContent = "LOCK IN MY ANSWER ♥";
+            return;
+        }
 
         options.forEach(function(option) {
             option.disabled = true;
         });
 
-        submitButton.disabled = true;
         submitButton.textContent = "ANSWER LOCKED ♥";
+        message.textContent =
+            "Answer locked in! Let's see how well you know us. ♡";
 
     });
+
+});
 </script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/config.js"></script>
