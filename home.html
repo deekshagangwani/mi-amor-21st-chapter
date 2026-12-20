@@ -67,40 +67,39 @@
             <p>Every little corner has something waiting for you.</p>
         </section>
 
-        
-<section class="room-grid">
+        <section class="room-grid">
 
-    <a href="pages/memories.html" class="room-card">
-        <span>01</span>
-        <h3>Our Little World</h3>
-        <p>Our pictures, moments and memories.</p>
-    </a>
+            <a href="pages/memories.html" class="room-card">
+                <span>01</span>
+                <h3>Our Little World</h3>
+                <p>Our pictures, moments and memories.</p>
+            </a>
 
-    <a href="pages/games.html" class="room-card">
-        <span>02</span>
-        <h3>The Game Room</h3>
-        <p>Let's see how well you know us.</p>
-    </a>
+            <a href="pages/games.html" class="room-card">
+                <span>02</span>
+                <h3>The Game Room</h3>
+                <p>Let's see how well you know us.</p>
+            </a>
 
-    <a href="pages/letters.html" class="room-card">
-        <span>03</span>
-        <h3>Letters to You</h3>
-        <p>Little notes for every kind of day.</p>
-    </a>
+            <a href="pages/letters.html" class="room-card">
+                <span>03</span>
+                <h3>Letters to You</h3>
+                <p>Little notes for every kind of day.</p>
+            </a>
 
-    <a href="pages/surprises.html" class="room-card">
-        <span>04</span>
-        <h3>21 Surprises</h3>
-        <p>A new little surprise every day.</p>
-    </a>
+            <a href="pages/surprises.html" class="room-card">
+                <span>04</span>
+                <h3>21 Surprises</h3>
+                <p>A new little surprise every day.</p>
+            </a>
 
-    <a href="pages/birthday.html" class="room-card">
-        <span>05</span>
-        <h3>The 21st Chapter</h3>
-        <p>Your day. Your story. A lifetime of love.</p>
-    </a>
+            <a href="pages/birthday.html" class="room-card">
+                <span>05</span>
+                <h3>The 21st Chapter</h3>
+                <p>Your day. Your story. A lifetime of love.</p>
+            </a>
 
-</section>
+        </section>
 
     </main>
 
@@ -112,24 +111,39 @@
 
 <script>
     function updateCountdown() {
+        const start = new Date("2026-12-23T00:00:00");
         const birthday = new Date("2027-01-02T00:00:00");
         const now = new Date();
-        const difference = birthday - now;
 
         const countdown = document.getElementById("countdown");
 
-        if (difference <= 0) {
-            countdown.textContent = "Today is your day! Happy 21st Birthday! ❤️";
+        const millisecondsPerDay = 1000 * 60 * 60 * 24;
+
+        if (now < start) {
+            const difference = start - now;
+            const days = Math.floor(difference / millisecondsPerDay);
+            const hours = Math.floor(
+                (difference % millisecondsPerDay) / (1000 * 60 * 60)
+            );
+
+            countdown.textContent =
+                `Day 10 begins in ${days} days and ${hours} hours ❤️`;
+
             return;
         }
 
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor(
-            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        if (now >= birthday) {
+            countdown.textContent =
+                "Day 0 — Today is your day! Happy 21st Birthday! ❤️";
+            return;
+        }
+
+        const remainingDays = Math.ceil(
+            (birthday - now) / millisecondsPerDay
         );
 
         countdown.textContent =
-            `${days} days and ${hours} hours until your 21st birthday ❤️`;
+            `Day ${remainingDays} — Your 21st birthday is getting closer ❤️`;
     }
 
     updateCountdown();
