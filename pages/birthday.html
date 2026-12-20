@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The 21st Chapter | Mi Amor</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        .birthday-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 0 22px;
+        }
+
+        .birthday-hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 15px;
+        }
+
+        .birthday-eyebrow {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 23px;
+        }
+
+        .birthday-hero h1 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(48px, 10vw, 90px);
+            line-height: 1.1;
+            margin: 20px 0;
+            color: var(--brown);
+        }
+
+        .birthday-hero h1 em {
+            color: var(--burgundy);
+        }
+
+        .birthday-date {
+            letter-spacing: 4px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        .birthday-heart {
+            color: var(--burgundy);
+            font-size: 30px;
+            margin-top: 35px;
+        }
+
+        .birthday-message {
+            max-width: 700px;
+            margin: 0 auto 80px;
+            padding: 55px 35px;
+            text-align: center;
+            background: #f7eee9;
+            border: 1px solid var(--line);
+        }
+
+        .birthday-message h2,
+        .gallery-heading h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: 34px;
+            color: var(--burgundy);
+        }
+
+        .birthday-message p {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 2;
+            color: #684c48;
+            white-space: pre-line;
+        }
+
+        .birthday-gallery {
+            margin: 70px 0;
+            text-align: center;
+        }
+
+        .gallery-heading p {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .birthday-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .birthday-photo {
+            background: #fffaf3;
+            padding: 12px 12px 35px;
+            border: 1px solid #e6d8cc;
+            box-shadow: 0 7px 20px rgba(70,40,40,0.08);
+            transform: rotate(-1deg);
+        }
+
+        .birthday-photo:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .birthday-photo .photo-placeholder {
+            width: 100%;
+            min-height: 190px;
+            margin: 0;
+        }
+
+        .birthday-photo p {
+            font-family: Georgia, serif;
+            color: var(--burgundy);
+            margin-top: 15px;
+        }
+
+        .final-note {
+            text-align: center;
+            padding: 65px 20px 90px;
+        }
+
+        .final-note h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(30px, 5vw, 48px);
+            color: var(--brown);
+        }
+
+        .final-note p {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .birthday-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--burgundy);
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+            .birthday-photo-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .birthday-message {
+                padding: 40px 22px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .birthday-photo-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site-wrap">
+
+    <header class="topbar">
+        <a href="../home.html" class="wordmark">mi amor ♥</a>
+
+        <nav>
+            <a href="../home.html">Home</a>
+            <a href="memories.html">Our World</a>
+            <a href="games.html">Play</a>
+            <a href="letters.html">Letters</a>
+            <a href="surprises.html">Surprises</a>
+            <button id="logout-btn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="birthday-page">
+
+        <section class="birthday-hero">
+
+            <p class="birthday-eyebrow">
+                and just like that, my favourite boy turns...
+            </p>
+
+            <h1>
+                Twenty <em>One.</em>
+            </h1>
+
+            <p class="birthday-date">
+                JANUARY 02, 2027 · YOUR DAY, MY LOVE
+            </p>
+
+            <div class="birthday-heart">♡ ✦ ♡</div>
+
+        </section>
+
+        <section class="birthday-message">
+
+            <h2>To My Favourite Person</h2>
+
+            <p>
+                Happy 21st birthday, baby.
+
+                This little corner of the internet is just a small
+                collection of everything I wanted to celebrate about you.
+
+                YOUR PERSONAL BIRTHDAY MESSAGE WILL GO HERE.
+
+                I hope this year brings you everything your heart
+                has been wishing for, and so much more.
+
+                Here's to you, to us, and to all the chapters
+                we haven't written yet.
+
+                I love you. Always. ♡
+            </p>
+
+        </section>
+
+        <section class="birthday-gallery">
+
+            <div class="gallery-heading">
+                <h2>A Little Life With You</h2>
+                <p>Some of my favourite moments, all in one place.</p>
+            </div>
+
+            <div class="birthday-photo-grid">
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">
+                        PHOTO 01
+                    </div>
+                    <p>One of my favourites ♡</p>
+                </div>
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">
+                        PHOTO 02
+                    </div>
+                    <p>My happy place</p>
+                </div>
+
+                <div class="birthday-photo">
+                    <div class="photo-placeholder">
+                        PHOTO 03
+                    </div>
+                    <p>Us, always</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="final-note">
+
+            <h2>To the next 21 chapters...</h2>
+
+            <p>
+                I hope I get to be there for every single one.
+                <br>
+                Happy birthday, my love. ♥
+            </p>
+
+            <a href="../home.html" class="birthday-back">
+                ← Back to our little universe
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Made with love, just for you ♥
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
