@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,53 +10,100 @@
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
+        .game-page {
+            max-width: 850px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
         .game-hero {
             text-align: center;
-            padding: 55px 15px 30px;
+            padding: 75px 15px 45px;
+        }
+
+        .game-hero .eyebrow {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 22px;
         }
 
         .game-hero h1 {
-            font-size: clamp(38px, 7vw, 60px);
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 8vw, 72px);
             font-weight: 400;
-            margin: 10px 0;
+            margin: 12px 0;
+            letter-spacing: -1.5px;
         }
 
         .game-hero h1 em {
             color: var(--burgundy);
         }
 
-        .game-hero p {
+        .game-hero .intro {
             color: var(--muted);
-            font-size: 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .game-decoration {
+            color: #b9957e;
+            font-size: 19px;
+            margin-top: 22px;
+            letter-spacing: 9px;
         }
 
         .game-card {
             max-width: 650px;
-            margin: 20px auto 60px;
-            padding: 35px;
+            margin: 10px auto 55px;
+            padding: 45px;
+            background: #fffdf9;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 35px rgba(81, 59, 53, 0.09);
+            position: relative;
+        }
+
+        .game-card::before {
+            content: "♡";
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #c9a58e;
+            font-size: 23px;
         }
 
         .day-label {
             display: inline-block;
-            background: #f1e3df;
+            background: #f3e5df;
             color: var(--burgundy);
-            padding: 9px 16px;
-            font-size: 12px;
+            padding: 10px 16px;
+            font-size: 10px;
             letter-spacing: 2px;
         }
 
         .question-number {
-            margin-top: 28px;
-            color: var(--gold);
-            letter-spacing: 2px;
-            font-size: 12px;
+            margin-top: 35px;
+            color: #aa8a72;
+            letter-spacing: 3px;
+            font-size: 11px;
         }
 
         .question {
-            font-size: 29px;
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 4vw, 34px);
             font-weight: 400;
-            line-height: 1.4;
-            margin: 15px 0 25px;
+            line-height: 1.5;
+            margin: 15px 0 30px;
+            color: var(--brown);
+        }
+
+        .answer-heading {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
         }
 
         .options {
@@ -64,62 +112,125 @@
         }
 
         .option {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 15px;
             width: 100%;
             text-align: left;
-            padding: 17px;
-            background: #fffdf9;
+            padding: 17px 18px;
+            background: #fffaf7;
             border: 1px solid var(--line);
             color: var(--brown);
             font-family: Georgia, serif;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.25s ease;
         }
 
-        .option:hover {
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 29px;
+            height: 29px;
+            border: 1px solid #d9c4b8;
+            border-radius: 50%;
+            color: var(--burgundy);
+            font-size: 12px;
+        }
+
+        .option:hover:not(:disabled) {
             border-color: var(--burgundy);
-            background: #fbf1ef;
+            background: #fbf0ed;
+            transform: translateX(4px);
         }
 
         .option.selected {
-            border: 2px solid var(--burgundy);
+            border: 1.5px solid var(--burgundy);
             background: #f7e9e6;
+        }
+
+        .option.selected .option-letter {
+            background: var(--burgundy);
+            color: white;
+            border-color: var(--burgundy);
+        }
+
+        .option:disabled {
+            cursor: default;
+            opacity: 0.85;
         }
 
         .submit-answer {
             width: 100%;
-            margin-top: 25px;
-            padding: 16px;
+            margin-top: 28px;
+            padding: 17px;
             background: var(--burgundy);
             color: white;
-            border: none;
+            border: 1px solid var(--burgundy);
+            font-family: Georgia, serif;
             font-size: 12px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-answer:hover:not(:disabled) {
+            background: #69313c;
+            transform: translateY(-2px);
+        }
+
+        .submit-answer:disabled {
+            opacity: 0.75;
+            cursor: default;
         }
 
         .game-message {
             text-align: center;
-            margin-top: 20px;
+            margin: 22px 0 0;
             color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-style: italic;
             font-size: 17px;
+            line-height: 1.6;
+            min-height: 25px;
         }
 
         .game-footer {
             text-align: center;
+            font-family: Georgia, serif;
             font-style: italic;
             color: var(--muted);
-            margin-bottom: 50px;
+            margin: 0 0 65px;
+            font-size: 16px;
+        }
+
+        .little-note {
+            max-width: 500px;
+            text-align: center;
+            margin: 0 auto 55px;
+            color: #9b8176;
+            font-size: 12px;
+            letter-spacing: 1px;
         }
 
         @media(max-width: 600px) {
-            .game-card {
-                padding: 23px;
+            .game-hero {
+                padding-top: 55px;
             }
 
-            .question {
-                font-size: 24px;
+            .game-card {
+                padding: 30px 21px;
+            }
+
+            .option {
+                padding: 15px 12px;
+                font-size: 14px;
+            }
+
+            .question-number {
+                margin-top: 28px;
             }
         }
     </style>
@@ -142,72 +253,82 @@
 
     </header>
 
-
-    <main>
+    <main class="game-page">
 
         <section class="game-hero">
 
-            <p class="script">let's see what you remember...</p>
+            <p class="eyebrow">a little test of how well you know us...</p>
 
             <h1>The <em>Game Room</em></h1>
 
-            <p>
-                One question every day.
-                Let's see how well you know us.
+            <p class="intro">
+                A little bit of love, a little bit of mischief
+                and a few questions only you should know the answers to.
             </p>
+
+            <div class="game-decoration">♡ ✦ ♡</div>
 
         </section>
 
-
-        <section class="game-card paper-card">
+        <section class="game-card">
 
             <div class="day-label">
-                DAILY CHALLENGE · DAY 21
+                THE DAILY CHALLENGE · DAY 21
             </div>
 
             <p class="question-number">
-                QUESTION 01
+                QUESTION NO. 01
             </p>
 
             <h2 class="question">
                 Where did our story really begin?
             </h2>
 
+            <p class="answer-heading">
+                PICK YOUR ANSWER, HANDSOME ♡
+            </p>
+
             <div class="options" id="answer-options">
 
-                <button class="option" data-answer="A">
-                    A. PLACEHOLDER OPTION ONE
+                <button class="option" type="button" data-answer="A">
+                    <span class="option-letter">A</span>
+                    <span>PLACEHOLDER OPTION ONE</span>
                 </button>
 
-                <button class="option" data-answer="B">
-                    B. PLACEHOLDER OPTION TWO
+                <button class="option" type="button" data-answer="B">
+                    <span class="option-letter">B</span>
+                    <span>PLACEHOLDER OPTION TWO</span>
                 </button>
 
-                <button class="option" data-answer="C">
-                    C. PLACEHOLDER OPTION THREE
+                <button class="option" type="button" data-answer="C">
+                    <span class="option-letter">C</span>
+                    <span>PLACEHOLDER OPTION THREE</span>
                 </button>
 
-                <button class="option" data-answer="D">
-                    D. PLACEHOLDER OPTION FOUR
+                <button class="option" type="button" data-answer="D">
+                    <span class="option-letter">D</span>
+                    <span>PLACEHOLDER OPTION FOUR</span>
                 </button>
 
             </div>
 
-            <button class="submit-answer" id="submit-answer">
+            <button class="submit-answer" id="submit-answer" type="button">
                 LOCK IN MY ANSWER ♥
             </button>
 
-            <p class="game-message" id="game-message"></p>
+            <p class="game-message" id="game-message" aria-live="polite"></p>
 
         </section>
-
 
         <p class="game-footer">
             No pressure, handsome. I already think you're a winner. ♡
         </p>
 
-    </main>
+        <p class="little-note">
+            MADE WITH LOVE · RESERVED FOR MY FAVOURITE PERSON
+        </p>
 
+    </main>
 
     <footer>
         Made with love, just for you ♥
@@ -215,19 +336,12 @@
 
 </div>
 
-
 <script>
-
     let selectedAnswer = null;
 
     const options = document.querySelectorAll(".option");
-
-    const submitButton =
-        document.getElementById("submit-answer");
-
-    const message =
-        document.getElementById("game-message");
-
+    const submitButton = document.getElementById("submit-answer");
+    const message = document.getElementById("game-message");
 
     options.forEach(function(option) {
 
@@ -247,7 +361,6 @@
 
     });
 
-
     submitButton.addEventListener("click", function() {
 
         if (!selectedAnswer) {
@@ -260,20 +373,17 @@
         }
 
         message.textContent =
-            "Your answer has been selected! Your surprise is coming soon. ♥";
+            "Answer locked in! Let's see how well you know us. ♡";
 
         options.forEach(function(option) {
             option.disabled = true;
         });
 
         submitButton.disabled = true;
-
-        submitButton.textContent = "ANSWER SELECTED ♥";
+        submitButton.textContent = "ANSWER LOCKED ♥";
 
     });
-
 </script>
-
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/config.js"></script>
