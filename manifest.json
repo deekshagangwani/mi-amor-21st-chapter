@@ -1,0 +1,12 @@
+
+{
+  "name": "Mi Amor — The 21st Chapter",
+  "short_name": "Mi Amor 21",
+  "description": "A little universe made with love for Shubh.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8f3",
+  "theme_color": "#6b263e"
+}
