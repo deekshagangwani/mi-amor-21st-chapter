@@ -368,3 +368,218 @@ input:focus-visible {
     padding: 24px 12px;
   }
 }
+
+
+/* =================================
+   MI AMOR — HOMEPAGE DESIGN
+================================= */
+
+/* Navigation logout button */
+
+.text-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--burgundy);
+  padding: 8px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+/* Homepage hero */
+
+.hero {
+  max-width: 850px;
+  margin: 65px auto 45px;
+  padding: 65px 45px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "♥";
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  color: var(--blush);
+  font-size: 35px;
+  opacity: 0.6;
+}
+
+.hero .script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: var(--burgundy);
+  margin: 25px 0 5px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 400;
+  margin: 15px 0;
+  line-height: 1.15;
+}
+
+.hero h1 em {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: var(--burgundy);
+}
+
+.hero .intro {
+  max-width: 400px;
+  margin: 20px auto;
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.countdown {
+  display: inline-block;
+  margin: 20px 0 28px;
+  padding: 13px 22px;
+  background: var(--soft-pink);
+  border: 1px solid var(--blush);
+  color: var(--burgundy);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.hero .button {
+  margin: 8px;
+}
+
+/* Photo placeholder */
+
+.photo-placeholder {
+  max-width: 430px;
+  min-height: 190px;
+  margin: 40px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  border: 1px dashed var(--gold);
+  background: #f7eee6;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Explore section */
+
+.section-heading {
+  text-align: center;
+  margin: 65px auto 35px;
+}
+
+.section-heading .script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--burgundy);
+  font-size: 35px;
+  margin-bottom: 0;
+}
+
+.section-heading h2 {
+  font-size: 38px;
+  font-weight: 400;
+  margin: 5px 0;
+}
+
+/* Four universe cards */
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 35px 0 70px;
+}
+
+.room-card {
+  display: block;
+  padding: 32px;
+  min-height: 190px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 25px rgba(81, 59, 53, 0.04);
+  transition: 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(81, 59, 53, 0.09);
+}
+
+.room-card span {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.room-card h3 {
+  color: var(--burgundy);
+  font-size: 27px;
+  font-weight: 500;
+  margin: 15px 0 5px;
+}
+
+.room-card p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0;
+}
+
+/* Homepage mobile layout */
+
+@media (max-width: 600px) {
+  .hero {
+    margin: 35px auto;
+    padding: 45px 20px;
+  }
+
+  .hero .script {
+    font-size: 30px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero .intro {
+    font-size: 18px;
+  }
+
+  .countdown {
+    font-size: 15px;
+    padding: 11px 14px;
+  }
+
+  .photo-placeholder {
+    min-height: 150px;
+  }
+
+  .section-heading h2 {
+    font-size: 31px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .room-card {
+    min-height: 150px;
+    padding: 25px;
+  }
+}
