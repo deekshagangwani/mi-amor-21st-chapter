@@ -91,3 +91,18 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
 });
+
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register(
+        "/mi-amor-21st-chapter/service-worker.js",
+        { scope: "/mi-amor-21st-chapter/" }
+      );
+      console.log("Mi Amor app is ready ❤️");
+    } catch (error) {
+      console.error("Service worker registration failed:", error);
+    }
+  });
+}
