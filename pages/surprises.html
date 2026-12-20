@@ -167,6 +167,12 @@
       color: #762d43;
     }
 
+    .birthday-link {
+      display: none;
+      margin-top: 18px;
+      text-decoration: none;
+    }
+
     .close-modal {
       position: absolute;
       top: 10px;
@@ -220,6 +226,7 @@
 
   <div class="modal-overlay" id="surprise-modal">
     <div class="modal-box">
+
       <button class="close-modal" onclick="closeModal()">×</button>
 
       <p id="modal-day" class="card-number"></p>
@@ -231,18 +238,27 @@
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
         <p id="reveal-text"></p>
+
+        <a
+          id="birthday-link"
+          href="birthday.html"
+          class="button button-primary birthday-link"
+        >
+          Open your birthday finale ♥
+        </a>
       </div>
+
     </div>
   </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/config.js"></script>
   <script src="../js/app.js"></script>
 
   <script>
     const surprises = [
       {
-        day: 11,
+        day: 10,
         date: "2026-12-23",
         title: "The Beginning",
         question: "What do you think makes us such a good team?",
@@ -252,10 +268,10 @@
           "Our endless arguments",
           "All of the above"
         ],
-        reveal: "SURPRISE PLACEHOLDER 11 — Add your first surprise here."
+        reveal: "SURPRISE PLACEHOLDER 10 — Add your first surprise here."
       },
       {
-        day: 10,
+        day: 9,
         date: "2026-12-24",
         title: "A Little Memory",
         question: "Which kind of date would you choose with me?",
@@ -265,10 +281,10 @@
           "A spontaneous adventure",
           "A fancy dinner"
         ],
-        reveal: "SURPRISE PLACEHOLDER 10 — Add a memory, photo or message here."
+        reveal: "SURPRISE PLACEHOLDER 9 — Add a memory, photo or message here."
       },
       {
-        day: 9,
+        day: 8,
         date: "2026-12-25",
         title: "Us Being Us",
         question: "Who is more dramatic between us?",
@@ -278,10 +294,10 @@
           "Both of us",
           "Let's not start this debate"
         ],
-        reveal: "SURPRISE PLACEHOLDER 9 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 8 — Add your surprise here."
       },
       {
-        day: 8,
+        day: 7,
         date: "2026-12-26",
         title: "Our Little World",
         question: "What would our perfect lazy day look like?",
@@ -291,10 +307,10 @@
           "Gaming and chilling",
           "Doing absolutely nothing together"
         ],
-        reveal: "SURPRISE PLACEHOLDER 8 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 7 — Add your surprise here."
       },
       {
-        day: 7,
+        day: 6,
         date: "2026-12-27",
         title: "A Favourite Thing",
         question: "What do I probably love most about you?",
@@ -304,10 +320,10 @@
           "The way you care",
           "Everything, unfortunately for you"
         ],
-        reveal: "SURPRISE PLACEHOLDER 7 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 6 — Add your surprise here."
       },
       {
-        day: 6,
+        day: 5,
         date: "2026-12-28",
         title: "The Little Things",
         question: "What is most likely to make me think of you?",
@@ -317,10 +333,10 @@
           "A silly inside joke",
           "Literally anything"
         ],
-        reveal: "SURPRISE PLACEHOLDER 6 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 5 — Add your surprise here."
       },
       {
-        day: 5,
+        day: 4,
         date: "2026-12-29",
         title: "A Challenge",
         question: "Which activity would you challenge me to?",
@@ -330,10 +346,10 @@
           "A quiz about us",
           "A race"
         ],
-        reveal: "SURPRISE PLACEHOLDER 5 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 4 — Add your surprise here."
       },
       {
-        day: 4,
+        day: 3,
         date: "2026-12-30",
         title: "Our Future",
         question: "What should we do more often?",
@@ -343,10 +359,10 @@
           "Make random memories",
           "All of these"
         ],
-        reveal: "SURPRISE PLACEHOLDER 4 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 3 — Add your surprise here."
       },
       {
-        day: 3,
+        day: 2,
         date: "2026-12-31",
         title: "One More Chapter",
         question: "How should we celebrate another year together?",
@@ -356,10 +372,10 @@
           "A big celebration",
           "Whatever makes us happy"
         ],
-        reveal: "SURPRISE PLACEHOLDER 3 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 2 — Add your surprise here."
       },
       {
-        day: 2,
+        day: 1,
         date: "2027-01-01",
         title: "Almost There",
         question: "What do you think is waiting for you tomorrow?",
@@ -369,10 +385,10 @@
           "Something completely unexpected",
           "All of the above"
         ],
-        reveal: "SURPRISE PLACEHOLDER 2 — Add your surprise here."
+        reveal: "SURPRISE PLACEHOLDER 1 — Add your surprise here."
       },
       {
-        day: 1,
+        day: 0,
         date: "2027-01-02",
         title: "The 21st Chapter",
         question: "Ready to begin your 21st chapter?",
@@ -386,7 +402,6 @@
         birthday: true
       }
     ];
-
 
     const surpriseDB = window.supabase.createClient(
       window.APP_CONFIG.SUPABASE_URL,
@@ -465,14 +480,23 @@
       });
 
       const firstDate = new Date("2026-12-23T00:00:00");
+      const birthdayDate = new Date("2027-01-02T00:00:00");
+      const note = document.getElementById("countdown-note");
 
       if (today < firstDate) {
         const daysLeft = Math.ceil((firstDate - today) / 86400000);
-        document.getElementById("countdown-note").textContent =
-          `Your first surprise arrives in ${daysLeft} day(s). ❤️`;
+        note.textContent =
+          `Day 10 begins in ${daysLeft} day(s). Your surprises are almost here! ❤️`;
+      } else if (today >= birthdayDate) {
+        note.textContent =
+          "It's your 21st birthday! Happy birthday! ❤️";
       } else {
-        document.getElementById("countdown-note").textContent =
-          "A new little surprise is waiting for you each day. ❤️";
+        const currentDay = Math.ceil(
+          (birthdayDate - today) / 86400000
+        );
+
+        note.textContent =
+          `DAY ${currentDay} — Another little surprise is waiting for you. ❤️`;
       }
     }
 
@@ -482,12 +506,17 @@
 
       activeSurprise = item;
 
-      document.getElementById("modal-day").textContent = `DAY ${item.day}`;
-      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-day").textContent =
+        `DAY ${item.day}`;
+
+      document.getElementById("modal-title").textContent =
+        item.title;
 
       const saved = progressByDay[item.day];
-
       const optionsBox = document.getElementById("answer-options");
+      const birthdayLink = document.getElementById("birthday-link");
+
+      birthdayLink.style.display = "none";
       optionsBox.innerHTML = "";
       optionsBox.style.display = saved?.completed ? "none" : "grid";
 
@@ -495,10 +524,19 @@
         document.getElementById("modal-question").textContent =
           `Your answer: ${saved.selected_answer}`;
 
-        document.getElementById("reveal-text").textContent = item.reveal;
+        document.getElementById("reveal-text").textContent =
+          item.reveal;
+
         document.getElementById("surprise-reveal").style.display = "block";
+
+        if (item.birthday) {
+          birthdayLink.style.display = "inline-block";
+        }
+
       } else {
-        document.getElementById("modal-question").textContent = item.question;
+        document.getElementById("modal-question").textContent =
+          item.question;
+
         document.getElementById("surprise-reveal").style.display = "none";
 
         item.options.forEach(option => {
@@ -544,6 +582,7 @@
       };
 
       document.getElementById("answer-options").style.display = "none";
+
       document.getElementById("modal-question").textContent =
         "That's one of the many reasons I love us. ❤️";
 
@@ -551,6 +590,9 @@
         activeSurprise.reveal;
 
       document.getElementById("surprise-reveal").style.display = "block";
+
+      document.getElementById("birthday-link").style.display =
+        activeSurprise.birthday ? "inline-block" : "none";
 
       renderCards();
     }
@@ -562,7 +604,6 @@
     }
 
     loadProgress();
-
   </script>
 
 </body>
