@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,117 +8,295 @@
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
+        .memory-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 22px;
+        }
+
         .memory-hero {
             text-align: center;
-            padding: 65px 20px 40px;
+            padding: 85px 15px 65px;
+            position: relative;
+        }
+
+        .memory-hero .eyebrow {
+            font-family: var(--script-font, cursive);
+            color: var(--burgundy);
+            font-size: 25px;
+            margin-bottom: 12px;
         }
 
         .memory-hero h1 {
-            font-size: clamp(38px, 7vw, 65px);
+            font-family: Georgia, serif;
             font-weight: 400;
-            margin: 10px 0;
+            font-size: clamp(42px, 8vw, 76px);
+            margin: 8px 0 15px;
+            letter-spacing: -2px;
         }
 
         .memory-hero h1 em {
             color: var(--burgundy);
         }
 
-        .memory-hero p {
+        .memory-hero .intro {
             color: var(--muted);
-            font-size: 18px;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 470px;
+            margin: auto;
+        }
+
+        .tiny-heart {
+            color: var(--burgundy);
+            font-size: 20px;
+            margin-top: 25px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading .script {
+            color: var(--burgundy);
+            font-size: 23px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(28px, 5vw, 39px);
+            margin: 8px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .memory-section {
-            margin: 35px 0 65px;
-        }
-
-        .memory-section h2 {
-            text-align: center;
-            font-weight: 400;
-            font-size: 34px;
+            margin: 35px 0 90px;
         }
 
         .memory-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            margin-top: 30px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            align-items: center;
         }
 
         .polaroid {
-            background: white;
-            padding: 12px 12px 22px;
-            box-shadow: 0 8px 25px rgba(81, 59, 53, 0.10);
-            transform: rotate(-1deg);
-            transition: 0.3s;
+            background: #fffdf9;
+            padding: 11px 11px 20px;
+            box-shadow: 0 9px 28px rgba(65, 43, 37, 0.12);
+            transform: rotate(-2deg);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            position: relative;
         }
 
-        .polaroid:nth-child(even) {
-            transform: rotate(1.5deg);
+        .polaroid:nth-child(2) {
+            transform: rotate(2.5deg);
+        }
+
+        .polaroid:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .polaroid:nth-child(4) {
+            transform: rotate(2deg);
         }
 
         .polaroid:hover {
-            transform: rotate(0) translateY(-6px);
+            transform: rotate(0deg) translateY(-9px);
+            box-shadow: 0 16px 35px rgba(65, 43, 37, 0.17);
         }
 
         .photo-placeholder {
-            min-height: 220px;
-            background: #eadbd4;
+            aspect-ratio: 4 / 5;
+            background: linear-gradient(145deg, #eadbd4, #f5e9e2);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 15px;
             color: var(--burgundy);
+            font-family: Georgia, serif;
             font-size: 14px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .polaroid p {
+        .photo-placeholder span {
+            display: block;
+            opacity: 0.75;
+            line-height: 1.8;
+        }
+
+        .photo-placeholder .photo-heart {
+            font-size: 25px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .polaroid-caption {
             text-align: center;
-            margin: 17px 0 0;
-            font-size: 18px;
+            margin: 16px 0 0;
+            font-family: Georgia, serif;
+            font-size: 17px;
             font-style: italic;
+            color: #684c48;
+        }
+
+        .polaroid-date {
+            text-align: center;
+            color: #a18a82;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .tape {
+            position: absolute;
+            width: 55px;
+            height: 17px;
+            background: rgba(206, 172, 155, 0.55);
+            top: -8px;
+            left: calc(50% - 27px);
+            transform: rotate(-5deg);
+            z-index: 2;
+        }
+
+        .story-section {
+            background: #f7eee9;
+            padding: 55px 25px;
+            margin: 60px -22px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
         }
 
         .timeline {
-            max-width: 650px;
-            margin: 35px auto;
-            border-left: 1px solid var(--gold);
-            padding-left: 28px;
+            max-width: 620px;
+            margin: 45px auto 0;
+            border-left: 1px solid #c9a58e;
+            padding-left: 30px;
         }
 
         .timeline-item {
-            margin-bottom: 35px;
+            margin-bottom: 38px;
             position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
         }
 
         .timeline-item::before {
             content: "♥";
             position: absolute;
-            left: -38px;
+            left: -39px;
+            top: 0;
             color: var(--burgundy);
+            background: #f7eee9;
+            padding: 2px;
         }
 
         .timeline-item h3 {
             color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-weight: 400;
             font-size: 23px;
-            margin-bottom: 5px;
+            margin: 0 0 8px;
         }
 
         .timeline-item p {
             color: var(--muted);
-            font-size: 17px;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
         }
 
         .memory-note {
+            max-width: 720px;
+            margin: 80px auto;
+            padding: 48px 25px;
             text-align: center;
-            padding: 35px;
-            margin: 50px 0;
             background: var(--paper);
             border: 1px solid var(--line);
-            font-size: 21px;
+            position: relative;
+        }
+
+        .memory-note::before,
+        .memory-note::after {
+            content: "✦";
+            color: #b9957e;
+            position: absolute;
+            font-size: 20px;
+        }
+
+        .memory-note::before {
+            top: 15px;
+            left: 18px;
+        }
+
+        .memory-note::after {
+            bottom: 15px;
+            right: 18px;
+        }
+
+        .memory-note p {
+            font-family: Georgia, serif;
+            font-size: clamp(19px, 3vw, 25px);
             font-style: italic;
-            line-height: 1.7;
+            line-height: 1.8;
+            color: #684c48;
+            margin: 0;
+        }
+
+        .memory-note span {
+            display: block;
+            color: var(--burgundy);
+            margin-top: 18px;
+            font-size: 22px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: var(--burgundy);
+            text-decoration: none;
+            margin: 0 0 55px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .memory-hero {
+                padding-top: 60px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .memory-grid {
+                gap: 17px;
+            }
+
+            .polaroid {
+                padding: 8px 8px 15px;
+            }
+
+            .polaroid-caption {
+                font-size: 14px;
+            }
+
+            .polaroid-date {
+                font-size: 8px;
+            }
         }
     </style>
 </head>
@@ -137,93 +316,141 @@
         </nav>
     </header>
 
-    <main>
+    <main class="memory-page">
 
         <section class="memory-hero">
-            <p class="script">once upon a time...</p>
+            <p class="eyebrow">a little corner of forever...</p>
 
             <h1>Our <em>Little World</em></h1>
 
-            <p>
-                A collection of moments I wish I could relive
-                a thousand times.
+            <p class="intro">
+                Somewhere between all the ordinary days,
+                silly conversations and little adventures,
+                we made a world of our own.
             </p>
+
+            <div class="tiny-heart">♡ &nbsp; ♡ &nbsp; ♡</div>
         </section>
 
         <section class="memory-section">
 
-            <h2>Little Pieces of Us ♡</h2>
+            <div class="section-heading">
+                <p class="script">the moments I keep close</p>
+                <h2>Little Pieces of Us</h2>
+                <p>Some memories deserve their own little frame.</p>
+            </div>
 
             <div class="memory-grid">
 
                 <div class="polaroid">
+                    <div class="tape"></div>
                     <div class="photo-placeholder">
-                        PHOTO PLACEHOLDER 01
+                        <span>
+                            <span class="photo-heart">♡</span>
+                            PHOTO PLACEHOLDER 01
+                        </span>
                     </div>
-                    <p>Our favourite moment</p>
+                    <p class="polaroid-caption">Our favourite moment</p>
+                    <div class="polaroid-date">a day to remember</div>
                 </div>
 
                 <div class="polaroid">
+                    <div class="tape"></div>
                     <div class="photo-placeholder">
-                        PHOTO PLACEHOLDER 02
+                        <span>
+                            <span class="photo-heart">♡</span>
+                            PHOTO PLACEHOLDER 02
+                        </span>
                     </div>
-                    <p>That unforgettable day</p>
+                    <p class="polaroid-caption">That unforgettable day</p>
+                    <div class="polaroid-date">one for the books</div>
                 </div>
 
                 <div class="polaroid">
+                    <div class="tape"></div>
                     <div class="photo-placeholder">
-                        PHOTO PLACEHOLDER 03
+                        <span>
+                            <span class="photo-heart">♡</span>
+                            PHOTO PLACEHOLDER 03
+                        </span>
                     </div>
-                    <p>My favourite smile</p>
+                    <p class="polaroid-caption">My favourite smile</p>
+                    <div class="polaroid-date">my favourite view</div>
                 </div>
 
                 <div class="polaroid">
+                    <div class="tape"></div>
                     <div class="photo-placeholder">
-                        PHOTO PLACEHOLDER 04
+                        <span>
+                            <span class="photo-heart">♡</span>
+                            PHOTO PLACEHOLDER 04
+                        </span>
                     </div>
-                    <p>Just us being us</p>
+                    <p class="polaroid-caption">Just us being us</p>
+                    <div class="polaroid-date">always my favourite</div>
                 </div>
 
             </div>
 
         </section>
 
-        <section class="memory-section">
+        <section class="story-section">
 
-            <h2>Our Story, So Far</h2>
+            <div class="section-heading">
+                <p class="script">and then there was us...</p>
+                <h2>Our Story, So Far</h2>
+                <p>A few little chapters of our favourite story.</p>
+            </div>
 
             <div class="timeline">
 
                 <div class="timeline-item">
                     <h3>The Beginning</h3>
-                    <p>PLACEHOLDER — Add how your story began.</p>
+                    <p>
+                        PLACEHOLDER — Add how your story began
+                        and what you remember about those days.
+                    </p>
                 </div>
 
                 <div class="timeline-item">
                     <h3>A Favourite Memory</h3>
-                    <p>PLACEHOLDER — Add a moment you'll always remember.</p>
+                    <p>
+                        PLACEHOLDER — Add a moment that still
+                        makes you smile whenever you think about it.
+                    </p>
                 </div>
 
                 <div class="timeline-item">
                     <h3>Our Little Adventures</h3>
-                    <p>PLACEHOLDER — Add your favourite dates and adventures.</p>
+                    <p>
+                        PLACEHOLDER — Add your favourite dates,
+                        spontaneous plans and silly adventures.
+                    </p>
                 </div>
 
                 <div class="timeline-item">
                     <h3>Today, and Everything Ahead</h3>
-                    <p>PLACEHOLDER — Add something about your future together.</p>
+                    <p>
+                        PLACEHOLDER — Add something about all
+                        the little things you look forward to together.
+                    </p>
                 </div>
 
             </div>
 
         </section>
 
-        <div class="memory-note">
-            "If I had to live our story all over again,
-            I'd still find my way to you."
-            <br>
-            ♥
-        </div>
+        <section class="memory-note">
+            <p>
+                "If I had to live our story all over again,
+                I'd still find my way to you."
+            </p>
+            <span>♡</span>
+        </section>
+
+        <a href="../home.html" class="back-link">
+            ← back to our little universe
+        </a>
 
     </main>
 
