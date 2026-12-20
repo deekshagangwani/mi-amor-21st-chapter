@@ -594,3 +594,230 @@ input:focus-visible {
   margin: 0;
   aspect-ratio: 4 / 5;
 }
+
+
+/* =================================
+   MI AMOR — GAME ROOM
+================================= */
+
+.game-page {
+  max-width: 850px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.game-hero {
+  text-align: center;
+  padding: 65px 15px 40px;
+}
+
+.game-hero .eyebrow {
+  color: var(--burgundy);
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+}
+
+.game-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.game-hero h1 em {
+  color: var(--burgundy);
+}
+
+.game-hero .intro {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin: auto;
+}
+
+.game-decoration {
+  color: var(--gold);
+  font-size: 19px;
+  margin-top: 22px;
+  letter-spacing: 9px;
+}
+
+.game-card {
+  max-width: 650px;
+  margin: 10px auto 55px;
+  padding: 45px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 35px rgba(81, 59, 53, 0.09);
+  position: relative;
+}
+
+.game-card::before {
+  content: "♡";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.day-label {
+  display: inline-block;
+  background: var(--soft-pink);
+  color: var(--burgundy);
+  padding: 10px 16px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.question-number {
+  margin-top: 35px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.question {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 15px 0 30px;
+  color: var(--brown);
+}
+
+.answer-heading {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.options {
+  display: grid;
+  gap: 13px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  text-align: left;
+  padding: 17px 18px;
+  background: #fffaf7;
+  border: 1px solid var(--line);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d9c4b8;
+  border-radius: 50%;
+  color: var(--burgundy);
+  font-size: 12px;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--burgundy);
+  background: var(--soft-pink);
+  transform: translateX(4px);
+}
+
+.option.selected {
+  border: 1.5px solid var(--burgundy);
+  background: #f7e9e6;
+}
+
+.option.selected .option-letter {
+  background: var(--burgundy);
+  color: white;
+  border-color: var(--burgundy);
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.submit-answer {
+  width: 100%;
+  margin-top: 28px;
+  padding: 17px;
+  background: var(--burgundy);
+  color: white;
+  border: 1px solid var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.submit-answer:hover:not(:disabled) {
+  background: var(--brown);
+  transform: translateY(-2px);
+}
+
+.submit-answer:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.game-message {
+  text-align: center;
+  margin: 22px 0 0;
+  color: var(--burgundy);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 25px;
+}
+
+.game-footer {
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 35px;
+  font-size: 17px;
+}
+
+.little-note {
+  max-width: 500px;
+  text-align: center;
+  margin: 0 auto 55px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+  .game-hero {
+    padding-top: 45px;
+  }
+
+  .game-card {
+    padding: 30px 21px;
+  }
+
+  .option {
+    padding: 15px 12px;
+    font-size: 16px;
+  }
+
+  .question-number {
+    margin-top: 28px;
+  }
+}
