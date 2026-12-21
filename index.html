@@ -22,15 +22,24 @@
   window.OneSignalDeferred = window.OneSignalDeferred || [];
 
   OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
-      serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
-      serviceWorkerParam: {
-        scope: "/mi-amor-21st-chapter/push/"
-      }
-    });
+    try {
+      await OneSignal.init({
+        appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
+        serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
+        serviceWorkerParam: {
+          scope: "/mi-amor-21st-chapter/push/"
+        }
+      });
+
+      console.log("OneSignal init SUCCESS ❤️");
+
+    } catch (error) {
+      console.error("OneSignal init FAILED:", error);
+    }
   });
 </script>
+
+
 
 </head>
 
