@@ -306,6 +306,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
+    
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
+      serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
+      serviceWorkerParam: {
+        scope: "/mi-amor-21st-chapter/push/"
+      }
+    });
+  });
+</script>
+
 
 </head>
 
