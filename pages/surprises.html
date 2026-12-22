@@ -765,14 +765,14 @@ Love youuu. xoxo`,
   const saved = progressByDay[activeSurprise.day];
   if (!saved?.completed) return;
 
-  // Hide the quiz completely
+  // Hide every quiz element
   document.getElementById("modal-day").style.display = "none";
   document.getElementById("modal-title").style.display = "none";
   document.getElementById("modal-question").style.display = "none";
   document.getElementById("answer-options").style.display = "none";
   document.getElementById("open-surprise-arrow").style.display = "none";
 
-  // Show the surprise content
+  // Show the surprise
   showSurpriseContent(activeSurprise);
   document.getElementById("surprise-reveal").style.display = "block";
 
