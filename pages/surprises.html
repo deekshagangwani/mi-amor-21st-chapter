@@ -204,31 +204,29 @@
       }
     }
   </style>
-  
-<link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
-<meta name="theme-color" content="#6b263e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mi Amor 21">
-  
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
+  <meta name="theme-color" content="#6b263e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
 
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
-      serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
-      serviceWorkerParam: {
-        scope: "/mi-amor-21st-chapter/push/"
-      }
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
+        serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
+        serviceWorkerParam: {
+          scope: "/mi-amor-21st-chapter/push/"
+        }
+      });
     });
-  });
-</script>
-
-
+  </script>
 </head>
 
 <body>
@@ -242,9 +240,10 @@
       <a href="memories.html">Our World</a>
       <a href="games.html">Play</a>
       <a href="letters.html">Letters</a>
-      <a href="surprises.html">Surprises</a>
+      <a href="surprises.html">11 Little Surprises</a>
     </nav>
   </header>
+
   <main class="surprises-page">
 
     <div class="surprise-heading">
