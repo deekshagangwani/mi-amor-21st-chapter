@@ -222,14 +222,17 @@
       margin-bottom: 10px;
     }
 
-    .day10-song-link {
-      display: inline-block;
-      color: #64283d;
-      border: 1px solid #b77b82;
-      padding: 11px 18px;
-      border-radius: 25px;
-      text-decoration: none;
-      font-size: 14px;
+    #day10-player {
+      width: 100%;
+      margin: 12px auto 24px;
+    }
+
+    #day10-player iframe {
+      width: 100%;
+      max-width: 340px;
+      height: 152px;
+      border: none;
+      border-radius: 12px;
     }
 
     .birthday-link {
@@ -330,7 +333,6 @@
 
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
-        <p id="reveal-text" class="reveal-message"></p>
 
         <div id="day10-extra" class="day10-extra">
           <img
@@ -341,16 +343,10 @@
 
           <p class="song-caption">A little song for you 🎧</p>
 
-          <a
-            id="day10-song"
-            href="https://open.spotify.com/search/I%20Like%20Me%20Better%20Lauv"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="day10-song-link"
-          >
-            ♫ Listen to our Day 10 song
-          </a>
+          <div id="day10-player"></div>
         </div>
+
+        <p id="reveal-text" class="reveal-message"></p>
 
         <a
           id="birthday-link"
@@ -372,7 +368,7 @@
     const surprises = [
       {
         day: 10,
-        date: "2026-12-22",
+        date: "2026-12-23",
         title: "A Little Something for You",
         question: "If we were contestants on a reality show, what would our biggest problem be?",
         options: [
@@ -381,6 +377,7 @@
           "Making fun of each other instead of competing.",
           "Somehow turning everything into a competition."
         ],
+        yourAnswer: 2,
         reveal: `Hiiii bacchaaa ❤️
 
 So, welcome to Day 10 of your little birthday countdown!!
@@ -401,8 +398,7 @@ Okay, that's enough from me for today. Go enjoy your surprise and have the lovel
 
 Love youuu. xoxo`,
         image: "../assets/10.jpeg",
-        song: "I Like Me Better — Lauv",
-        songUrl: "https://open.spotify.com/search/I%20Like%20Me%20Better%20Lauv"
+        song: "Kho Gaye Hum Kahan — Jasleen Royal & Prateek Kuhad"
       },
       {
         day: 9,
@@ -638,11 +634,23 @@ Love youuu. xoxo`,
       document.getElementById("reveal-text").textContent = item.reveal;
 
       const extra = document.getElementById("day10-extra");
+      const player = document.getElementById("day10-player");
+
       extra.style.display = item.day === 10 ? "block" : "none";
 
       if (item.day === 10) {
         document.getElementById("day10-image").src = item.image;
-        document.getElementById("day10-song").href = item.songUrl;
+
+        player.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/vt4jX0iRgCg?start=65&end=125&autoplay=1&playsinline=1"
+            title="Kho Gaye Hum Kahan"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        `;
+      } else {
+        player.innerHTML = "";
       }
     }
 
@@ -658,38 +666,53 @@ Love youuu. xoxo`,
       document.getElementById("modal-title").textContent =
         item.title;
 
+      document.getElementById("modal-question").textContent =
+        item.question;
+
       const saved = progressByDay[item.day];
       const optionsBox = document.getElementById("answer-options");
       const birthdayLink = document.getElementById("birthday-link");
 
       birthdayLink.style.display = "none";
       optionsBox.innerHTML = "";
-      optionsBox.style.display = saved?.completed ? "none" : "grid";
+      optionsBox.style.display = "grid";
 
-      if (saved?.completed) {
-        document.getElementById("modal-question").textContent =
-          `Your answer: ${saved.selected_answer}`;
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.textContent = option;
 
-        showSurpriseContent(item);
-
-        document.getElementById("surprise-reveal").style.display = "block";
-
-        if (item.birthday) {
-          birthdayLink.style.display = "inline-block";
+        // Your selected answer gets a pink heart.
+        if (item.yourAnswer === index) {
+          const heart = document.createElement("span");
+          heart.textContent = " 🩷";
+          button.appendChild(heart);
         }
 
-      } else {
-        document.getElementById("modal-question").textContent =
-          item.question;
+        // Shubh's saved answer gets a blue heart.
+        if (saved?.completed && saved.selected_answer === option) {
+          const heart = document.createElement("span");
+          heart.textContent = " 💙";
+          button.appendChild(heart);
+        }
 
-        document.getElementById("surprise-reveal").style.display = "none";
-
-        item.options.forEach(option => {
-          const button = document.createElement("button");
-          button.textContent = option;
+        if (saved?.completed) {
+          button.disabled = true;
+        } else {
           button.onclick = () => revealSurprise(option);
-          optionsBox.appendChild(button);
-        });
+        }
+
+        optionsBox.appendChild(button);
+      });
+
+      if (saved?.completed) {
+        showSurpriseContent(item);
+        document.getElementById("surprise-reveal").style.display = "block";
+      } else {
+        document.getElementById("surprise-reveal").style.display = "none";
+      }
+
+      if (item.birthday && saved?.completed) {
+        birthdayLink.style.display = "inline-block";
       }
 
       document.getElementById("surprise-modal").style.display = "flex";
@@ -726,18 +749,7 @@ Love youuu. xoxo`,
         completed: true
       };
 
-      document.getElementById("answer-options").style.display = "none";
-
-      document.getElementById("modal-question").textContent =
-        "That's one of the many reasons I love us. ❤️";
-
-      showSurpriseContent(activeSurprise);
-
-      document.getElementById("surprise-reveal").style.display = "block";
-
-      document.getElementById("birthday-link").style.display =
-        activeSurprise.birthday ? "inline-block" : "none";
-
+      openSurprise(activeSurprise.day);
       renderCards();
     }
 
