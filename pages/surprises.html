@@ -185,6 +185,26 @@
       background: #dfc1bd;
     }
 
+    .answer-heart {
+      float: right;
+      margin-left: 8px;
+      font-size: 19px;
+    }
+
+    .open-surprise-arrow {
+      display: none;
+      margin: 12px auto 0;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: #64283d;
+      color: #fff8f0;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(73,48,45,0.15);
+    }
+
     .surprise-reveal {
       display: none;
       padding: 20px;
@@ -222,17 +242,15 @@
       margin-bottom: 10px;
     }
 
-    #day10-player {
-      width: 100%;
-      margin: 12px auto 24px;
-    }
-
-    #day10-player iframe {
-      width: 100%;
-      max-width: 340px;
-      height: 152px;
-      border: none;
+    .song-placeholder {
+      margin: 12px auto 22px;
+      padding: 15px;
+      border: 1px dashed #b77b82;
       border-radius: 12px;
+      color: #64283d;
+      font-family: Georgia, serif;
+      font-style: italic;
+      background: #fff8f0;
     }
 
     .birthday-link {
@@ -331,6 +349,17 @@
 
       <div class="answer-options" id="answer-options"></div>
 
+      <button
+        id="open-surprise-arrow"
+        class="open-surprise-arrow"
+        type="button"
+        onclick="openSurpriseReveal()"
+        style="display:none;"
+        aria-label="Open your surprise"
+      >
+        →
+      </button>
+
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
 
@@ -342,8 +371,9 @@
           >
 
           <p class="song-caption">A little song for you 🎧</p>
-
-          <div id="day10-player"></div>
+          <div class="song-placeholder">
+            ♫ Your song will be added here 🎧
+          </div>
         </div>
 
         <p id="reveal-text" class="reveal-message"></p>
@@ -369,6 +399,7 @@
       {
         day: 10,
         date: "2026-12-22",
+        yourAnswer: 2,
         title: "A Little Something for You",
         question: "If we were contestants on a reality show, what would our biggest problem be?",
         options: [
@@ -377,7 +408,6 @@
           "Making fun of each other instead of competing.",
           "Somehow turning everything into a competition."
         ],
-        yourAnswer: 2,
         reveal: `Hiiii bacchaaa ❤️
 
 So, welcome to Day 10 of your little birthday countdown!!
@@ -398,7 +428,8 @@ Okay, that's enough from me for today. Go enjoy your surprise and have the lovel
 
 Love youuu. xoxo`,
         image: "../assets/10.jpeg",
-        song: "Kho Gaye Hum Kahan — Jasleen Royal & Prateek Kuhad"
+        song: "I Like Me Better — Lauv",
+        songUrl: "https://open.spotify.com/search/I%20Like%20Me%20Better%20Lauv"
       },
       {
         day: 9,
@@ -634,23 +665,10 @@ Love youuu. xoxo`,
       document.getElementById("reveal-text").textContent = item.reveal;
 
       const extra = document.getElementById("day10-extra");
-      const player = document.getElementById("day10-player");
-
       extra.style.display = item.day === 10 ? "block" : "none";
 
       if (item.day === 10) {
         document.getElementById("day10-image").src = item.image;
-
-        player.innerHTML = `
-          <iframe
-            src="https://www.youtube.com/embed/vt4jX0iRgCg?start=65&end=125&autoplay=1&playsinline=1"
-            title="Kho Gaye Hum Kahan"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        `;
-      } else {
-        player.innerHTML = "";
       }
     }
 
@@ -660,43 +678,34 @@ Love youuu. xoxo`,
 
       activeSurprise = item;
 
-      document.getElementById("modal-day").textContent =
-        `DAY ${item.day}`;
-
-      document.getElementById("modal-title").textContent =
-        item.title;
-
-      document.getElementById("modal-question").textContent =
-        item.question;
+      document.getElementById("modal-day").textContent = `DAY ${item.day}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-question").textContent = item.question;
 
       const saved = progressByDay[item.day];
       const optionsBox = document.getElementById("answer-options");
+      const arrow = document.getElementById("open-surprise-arrow");
       const birthdayLink = document.getElementById("birthday-link");
 
-      birthdayLink.style.display = "none";
       optionsBox.innerHTML = "";
       optionsBox.style.display = "grid";
+      arrow.style.display = "none";
+      document.getElementById("surprise-reveal").style.display = "none";
+      birthdayLink.style.display = "none";
 
       item.options.forEach((option, index) => {
         const button = document.createElement("button");
-        button.textContent = option;
+        button.innerHTML = `<span>${option}</span>`;
 
-        // Your selected answer gets a pink heart.
-        if (item.yourAnswer === index) {
-          const heart = document.createElement("span");
-          heart.textContent = " 🩷";
-          button.appendChild(heart);
-        }
-
-        // Shubh's saved answer gets a blue heart.
-        if (saved?.completed && saved.selected_answer === option) {
-          const heart = document.createElement("span");
-          heart.textContent = " 💙";
-          button.appendChild(heart);
-        }
-
+        // Hearts appear only after Shubh has selected an answer.
         if (saved?.completed) {
-          button.disabled = true;
+          if (saved.selected_answer === option) {
+            button.innerHTML += `<span class="answer-heart">💙</span>`;
+          }
+
+          if (item.yourAnswer === index) {
+            button.innerHTML += `<span class="answer-heart">🩷</span>`;
+          }
         } else {
           button.onclick = () => revealSurprise(option);
         }
@@ -705,14 +714,7 @@ Love youuu. xoxo`,
       });
 
       if (saved?.completed) {
-        showSurpriseContent(item);
-        document.getElementById("surprise-reveal").style.display = "block";
-      } else {
-        document.getElementById("surprise-reveal").style.display = "none";
-      }
-
-      if (item.birthday && saved?.completed) {
-        birthdayLink.style.display = "inline-block";
+        arrow.style.display = "block";
       }
 
       document.getElementById("surprise-modal").style.display = "flex";
@@ -749,13 +751,27 @@ Love youuu. xoxo`,
         completed: true
       };
 
+      // Reopen the question so both hearts appear beside the answers.
       openSurprise(activeSurprise.day);
       renderCards();
     }
 
+    function openSurpriseReveal() {
+      if (!activeSurprise) return;
+
+      const saved = progressByDay[activeSurprise.day];
+      if (!saved?.completed) return;
+
+      document.getElementById("open-surprise-arrow").style.display = "none";
+      showSurpriseContent(activeSurprise);
+      document.getElementById("surprise-reveal").style.display = "block";
+
+      document.getElementById("birthday-link").style.display =
+        activeSurprise.birthday ? "inline-block" : "none";
+    }
+
     function closeModal() {
       document.getElementById("surprise-modal").style.display = "none";
-      document.getElementById("answer-options").style.display = "grid";
       activeSurprise = null;
     }
 
