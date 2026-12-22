@@ -6,9 +6,10 @@ const supabaseClient = window.supabase.createClient(
   window.APP_CONFIG.SUPABASE_ANON_KEY
 );
 
-// Username connected to Shubh's Supabase account
+// Usernames connected to their Supabase accounts
 const LOGIN_ACCOUNTS = {
-  "shubh_bhargava": "shubhbhargava388@gmail.com"
+  "shubh_bhargava": "shubhbhargava388@gmail.com",
+  "deeksha": "deekshagangwani17@gmail.com"
 };
 
 document.addEventListener("DOMContentLoaded", async function () {
