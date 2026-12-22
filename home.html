@@ -2,534 +2,643 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mi Amor — The 21st Chapter</title>
+  <title>Mi Amor — The 21st Chapter ❤️</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
+  <meta name="theme-color" content="#8b2948">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- PWA -->
-    <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
-    <meta name="theme-color" content="#6b263e">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
+  <link rel="stylesheet" href="css/styles.css">
 
-    <!-- OneSignal -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <style>
+    :root {
+      --cream: #fff8f0;
+      --pink: #ffe1e7;
+      --peach: #ffddc9;
+      --rose: #d85b79;
+      --burgundy: #842b49;
+      --chocolate: #43252b;
+      --soft-white: #fffdfb;
+    }
 
-    <script>
-        window.OneSignalDeferred = window.OneSignalDeferred || [];
+    * {
+      box-sizing: border-box;
+    }
 
-        OneSignalDeferred.push(async function(OneSignal) {
-            try {
-                await OneSignal.init({
-                    appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
-                    serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
-                    serviceWorkerParam: {
-                        scope: "/mi-amor-21st-chapter/push/"
-                    }
-                });
+    body {
+      margin: 0;
+      color: var(--chocolate);
+      background:
+        radial-gradient(circle at 8% 10%, #ffdce5 0, transparent 28%),
+        radial-gradient(circle at 92% 30%, #ffdfcc 0, transparent 27%),
+        radial-gradient(circle at 50% 85%, #fce5e9 0, transparent 32%),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
 
-                const button = document.getElementById("enable-notifications");
-                const status = document.getElementById("notification-status");
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-                if (button) {
-                    button.addEventListener("click", async function() {
-                        try {
-                            await OneSignal.Notifications.requestPermission();
+    .topbar {
+      width: 100%;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: rgba(255, 253, 251, 0.82);
+      border-bottom: 1px solid rgba(132, 43, 73, 0.12);
+    }
 
-                            if (OneSignal.Notifications.permission) {
-                                status.textContent = "Your love notes are switched on! ♥";
-                                button.textContent = "Notifications Enabled ♥";
-                                button.disabled = true;
-                            } else {
-                                status.textContent = "Please allow notifications in your browser settings.";
-                            }
-                        } catch (error) {
-                            console.error("Notification permission error:", error);
-                            status.textContent = "Something went wrong. Please try again.";
-                        }
-                    });
-                }
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 1px;
+    }
 
-            } catch (error) {
-                console.error("OneSignal initialization failed:", error);
-            }
-        });
-    </script>
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chocolate);
+    }
 
-    <!-- Homepage design -->
-    <style>
-        :root {
-            --wine: #762d43;
-            --wine-dark: #542033;
-            --rose: #b77b82;
-            --cream: #fffaf5;
-            --blush: #f5e8e5;
-            --brown: #594044;
-        }
+    .nav-links a:hover {
+      color: var(--rose);
+    }
 
-        body {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--brown);
-        }
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 75px 22px 45px;
+      text-align: center;
+    }
 
-        .site-wrap {
-            overflow: hidden;
-        }
+    .eyebrow {
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
 
-        .topbar .wordmark {
-            font-family: 'Great Vibes', cursive;
-            font-size: 32px;
-        }
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.12;
+      color: var(--burgundy);
+      margin: 0;
+      font-weight: 700;
+    }
 
-        .topbar nav a {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-        }
+    .hero h1 span {
+      display: block;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(48px, 9vw, 82px);
+      color: #d34e70;
+      font-weight: 400;
+      margin-top: 5px;
+    }
 
-        .hero.paper-card {
-            max-width: 1050px;
-            margin: 45px auto;
-            padding: clamp(35px, 7vw, 85px) 25px;
-            text-align: center;
-            background: rgba(255, 250, 245, 0.92);
-            border: 1px solid #ead6d1;
-            border-radius: 8px;
-            box-shadow: 0 15px 45px rgba(80, 35, 45, 0.07);
-        }
+    .hero-intro {
+      max-width: 570px;
+      margin: 22px auto 0;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #633b43;
+      font-weight: 500;
+    }
 
-        .hero .eyebrow {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 15px;
-            letter-spacing: 4px;
-            color: var(--wine);
-            margin-bottom: 25px;
-        }
+    .tiny-heart {
+      color: var(--rose);
+      font-size: 22px;
+      margin-top: 15px;
+    }
 
-        .hero .script,
-        .section-heading .script {
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(30px, 5vw, 43px);
-            color: var(--rose);
-            margin-bottom: 10px;
-        }
+    .countdown-section {
+      max-width: 780px;
+      margin: 25px auto 45px;
+      padding: 30px 22px;
+      background: rgba(255, 253, 251, 0.88);
+      border: 1px solid #f3c9d1;
+      border-radius: 25px;
+      box-shadow: 0 12px 35px rgba(132, 43, 73, 0.09);
+    }
 
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(40px, 7vw, 76px);
-            line-height: 1.2;
-            font-weight: 500;
-            color: var(--wine-dark);
-            margin: 15px 0 25px;
-        }
+    .countdown-heading {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+    }
 
-        .hero h1 em {
-            font-weight: 400;
-            color: var(--wine);
-        }
+    .countdown-subtitle {
+      color: #76545a;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
 
-        .hero .intro {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(20px, 3vw, 26px);
-            line-height: 1.5;
-            color: #80636a;
-            margin-bottom: 35px;
-        }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
 
-        /* Birthday countdown */
+    .countdown-box {
+      background: linear-gradient(145deg, #ffe5eb, #fff0e5);
+      border: 1px solid #f5cbd3;
+      border-radius: 17px;
+      padding: 19px 8px;
+    }
 
-        .birthday-countdown {
-            margin: 35px auto 40px;
-            max-width: 700px;
-        }
+    .countdown-number {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(27px, 5vw, 43px);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+    }
 
-        .countdown-label {
-            font-family: 'Playfair Display', serif;
-            font-size: 19px;
-            color: var(--wine);
-            margin-bottom: 20px;
-        }
+    .countdown-label {
+      display: block;
+      margin-top: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #87515d;
+      text-transform: uppercase;
+    }
 
-        .countdown {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            max-width: 620px;
-            margin: auto;
-        }
+    .birthday-message {
+      display: none;
+      font-family: "Great Vibes", cursive;
+      color: var(--burgundy);
+      font-size: 42px;
+      margin-top: 20px;
+    }
 
-        .countdown-unit {
-            background: #f5e8e5;
-            border: 1px solid #ead6d1;
-            border-radius: 12px;
-            padding: 20px 8px;
-        }
+    .section-title {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      color: var(--burgundy);
+      font-size: 30px;
+      margin: 55px 0 10px;
+    }
 
-        .countdown-unit span {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(28px, 5vw, 48px);
-            color: var(--wine);
-            line-height: 1.2;
-            font-variant-numeric: tabular-nums;
-        }
+    .section-subtitle {
+      text-align: center;
+      color: #76545a;
+      font-size: 14px;
+      margin: 0 15px 28px;
+    }
 
-        .countdown-unit small {
-            display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 16px;
-            letter-spacing: 1px;
-            color: #80636a;
-            margin-top: 7px;
-        }
+    .photo-area {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 20px;
+      text-align: center;
+    }
 
-        .countdown-message {
-            margin-top: 18px;
-            font-family: 'Great Vibes', cursive;
-            font-size: 27px;
-            color: var(--rose);
-        }
+    .photo-placeholder {
+      max-width: 460px;
+      margin: auto;
+      padding: 45px 20px;
+      background: #fffdfb;
+      border: 2px dashed #e6a8b8;
+      border-radius: 8px;
+      transform: rotate(-1deg);
+      box-shadow: 0 12px 25px rgba(75, 35, 45, 0.08);
+    }
 
-        .hero .button {
-            margin: 7px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-        }
+    .photo-placeholder p {
+      color: #79515a;
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-        #notification-status {
-            font-size: 16px;
-            color: var(--wine);
-            margin-top: 12px;
-        }
+    .photo-placeholder strong {
+      display: block;
+      font-family: "Great Vibes", cursive;
+      color: var(--burgundy);
+      font-size: 34px;
+      font-weight: 400;
+    }
 
-        .photo-placeholder {
-            max-width: 430px;
-            min-height: 240px;
-            margin: 45px auto 0;
-            border: 1px dashed #c99da2;
-            background: #f8eeeb;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #a16b78;
-            font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 2px;
-            font-size: 15px;
-        }
+    .rooms {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 22px 65px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
 
-        .section-heading {
-            text-align: center;
-            margin: 75px 20px 35px;
-        }
+    .room-card {
+      position: relative;
+      padding: 28px 22px;
+      min-height: 190px;
+      border-radius: 22px;
+      background: var(--soft-white);
+      border: 1px solid #f1cbd2;
+      box-shadow: 0 9px 24px rgba(132, 43, 73, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
 
-        .section-heading h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--wine-dark);
-            font-size: clamp(30px, 5vw, 43px);
-            font-weight: 500;
-        }
+    .room-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 15px 30px rgba(132, 43, 73, 0.13);
+    }
 
-        .section-heading p:not(.script) {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
-            color: #80636a;
-        }
+    .room-icon {
+      font-size: 31px;
+      margin-bottom: 13px;
+    }
 
-        .room-grid {
-            max-width: 1050px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-            padding: 0 20px 60px;
-        }
+    .room-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      color: var(--burgundy);
+      margin: 0 0 9px;
+    }
 
-        .room-card {
-            background: var(--cream);
-            border: 1px solid #ead6d1;
-            border-radius: 12px;
-            padding: 30px 24px;
-            text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
+    .room-card p {
+      color: #76545a;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
 
-        .room-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(80, 35, 45, 0.09);
-        }
+    .room-card.pink {
+      background: #fff0f2;
+    }
 
-        .room-card span {
-            color: var(--rose);
-            letter-spacing: 3px;
-            font-size: 14px;
-        }
+    .room-card.peach {
+      background: #fff0e5;
+    }
 
-        .room-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 500;
-            font-size: 23px;
-            color: var(--wine);
-            margin: 15px 0 10px;
-        }
+    .room-card.rose {
+      background: #fbe5eb;
+    }
 
-        .room-card p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-            color: #80636a;
-            line-height: 1.4;
-        }
+    .room-card.birthday {
+      background: linear-gradient(145deg, #842b49, #b84d6b);
+      border: none;
+    }
 
-        footer {
-            font-family: 'Great Vibes', cursive;
-            font-size: 27px;
-            color: var(--wine);
-            text-align: center;
-            padding: 25px;
-        }
+    .room-card.birthday h3,
+    .room-card.birthday p {
+      color: white;
+    }
 
-        @media (max-width: 550px) {
-            .hero.paper-card {
-                margin: 20px 12px;
-                padding: 40px 16px;
-            }
+    .room-card.birthday .room-icon {
+      color: white;
+    }
 
-            .countdown {
-                gap: 7px;
-            }
+    .notification-area {
+      text-align: center;
+      padding: 25px 15px 55px;
+    }
 
-            .countdown-unit {
-                padding: 15px 3px;
-            }
+    .notification-area p {
+      color: #76545a;
+      font-size: 13px;
+      margin-top: 12px;
+    }
 
-            .countdown-unit small {
-                font-size: 13px;
-            }
+    .notification-button {
+      border: none;
+      border-radius: 30px;
+      padding: 14px 26px;
+      background: var(--burgundy);
+      color: white;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(132, 43, 73, 0.2);
+      transition: transform 0.2s ease;
+    }
 
-            .hero .button {
-                display: block;
-                width: 100%;
-                margin: 10px 0;
-            }
+    .notification-button:hover {
+      transform: translateY(-2px);
+    }
 
-            .room-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .notification-button:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #79515a;
+      font-size: 12px;
+      border-top: 1px solid rgba(132, 43, 73, 0.12);
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .countdown-section {
+        margin-left: 15px;
+        margin-right: 15px;
+      }
+
+      .countdown-grid {
+        gap: 7px;
+      }
+
+      .countdown-box {
+        padding: 16px 4px;
+      }
+
+      .countdown-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="site-wrap">
 
-    <header class="topbar">
-        <a href="home.html" class="wordmark">mi amor ♥</a>
+  <header class="topbar">
+    <a href="home.html" class="brand">Mi Amor ♡</a>
 
-        <nav>
-            <a href="pages/memories.html">Our World</a>
-            <a href="pages/games.html">Play</a>
-            <a href="pages/letters.html">Letters</a>
-            <a href="pages/surprises.html">Surprises</a>
+    <nav class="nav-links">
+      <a href="pages/memories.html">Our World</a>
+      <a href="pages/games.html">Play</a>
+      <a href="pages/letters.html">Letters</a>
+      <a href="pages/surprises.html">10 Little Surprises</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
 
-            <button id="logout-btn" class="text-button">
-                Log Out
-            </button>
-        </nav>
-    </header>
+  <main>
 
-    <main>
-        <section class="hero paper-card">
+    <section class="hero">
+      <div class="eyebrow">A little universe made just for you</div>
 
-            <p class="eyebrow">
-                Someone's turning 21 soon… and someone else has been planning a little too much. Hehe. 🤭
-            </p>
+      <h1>
+        MI AMOR
+        <span>The 21st Chapter</span>
+      </h1>
 
-            <p class="script">for my favourite person</p>
+      <p class="hero-intro">
+        Someone's turning 21 soon… and someone else has been
+        planning a little too much. Hehe. 🤭
+      </p>
 
-            <h1>
-                Welcome to<br>
-                <em>your 21st chapter.</em>
-            </h1>
+      <div class="tiny-heart">♡ &nbsp; ✧ &nbsp; ♡</div>
+    </section>
 
-            <p class="intro">
-                Ten little days.<br>
-                Ten little surprises.<br>
-                A whole lot of love.
-            </p>
+    <section class="countdown-section">
+      <h2 class="countdown-heading">The countdown to you ✨</h2>
 
-            <!-- Birthday countdown -->
-            <div class="birthday-countdown">
+      <p class="countdown-subtitle">
+        Every second brings us closer to your special day.
+      </p>
 
-                <p class="countdown-label">
-                    Until your 21st birthday...
-                </p>
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-box">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
 
-                <div id="countdown" class="countdown">
+        <div class="countdown-box">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
 
-                    <div class="countdown-unit">
-                        <span id="days">00</span>
-                        <small>Days</small>
-                    </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
 
-                    <div class="countdown-unit">
-                        <span id="hours">00</span>
-                        <small>Hours</small>
-                    </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
 
-                    <div class="countdown-unit">
-                        <span id="minutes">00</span>
-                        <small>Minutes</small>
-                    </div>
+      <div class="birthday-message" id="birthday-message">
+        Happy 21st Birthday, my love! ❤️
+      </div>
+    </section>
 
-                    <div class="countdown-unit">
-                        <span id="seconds">00</span>
-                        <small>Seconds</small>
-                    </div>
+    <section class="photo-area">
+      <div class="photo-placeholder">
+        <strong>A little piece of us...</strong>
+        <p>
+          Some memories deserve their own little corner of the universe.
+          This one is yours. 🤍
+        </p>
+      </div>
+    </section>
 
-                </div>
+    <h2 class="section-title">A little world of ours</h2>
 
-                <p class="countdown-message" id="countdown-message">
-                    Every second brings us closer. ♥
-                </p>
+    <p class="section-subtitle">
+      A few little corners waiting for you to explore.
+    </p>
 
-            </div>
+    <section class="rooms">
 
-            <a href="pages/surprises.html"
-               class="button button-primary">
-                Discover Today's Surprise ♥
-            </a>
+      <a href="pages/memories.html" class="room-card pink">
+        <div class="room-icon">📸</div>
+        <h3>Our Little World</h3>
+        <p>
+          All the moments, memories and little things that make us us.
+        </p>
+      </a>
 
-            <button
-                id="enable-notifications"
-                class="button button-primary"
-                type="button">
-                Enable My Love Notes ♥
-            </button>
+      <a href="pages/games.html" class="room-card peach">
+        <div class="room-icon">🎮</div>
+        <h3>The Game Room</h3>
+        <p>
+          A little fun, a few challenges and some things to figure out.
+        </p>
+      </a>
 
-            <p id="notification-status"></p>
+      <a href="pages/letters.html" class="room-card rose">
+        <div class="room-icon">💌</div>
+        <h3>Letters to You</h3>
+        <p>
+          A little corner filled with words meant just for you.
+        </p>
+      </a>
 
-            <div class="photo-placeholder">
-                YOUR FAVOURITE PHOTO GOES HERE
-            </div>
+      <a href="pages/surprises.html" class="room-card pink">
+        <div class="room-icon">🎁</div>
+        <h3>10 Little Surprises</h3>
+        <p>
+          Ten days, ten little surprises, and a whole lot of love.
+        </p>
+      </a>
 
-        </section>
+      <a href="pages/birthday.html" class="room-card birthday">
+        <div class="room-icon">🎂</div>
+        <h3>The 21st Chapter</h3>
+        <p>
+          The day we've been counting down to. Your very own birthday finale.
+        </p>
+      </a>
 
-        <section class="section-heading">
-            <p class="script">a little map</p>
-            <h2>Explore Your Universe</h2>
-            <p>Every little corner has something waiting for you.</p>
-        </section>
+    </section>
 
-        <section class="room-grid">
+    <section class="notification-area">
+      <button
+        id="enable-notifications"
+        class="notification-button"
+        type="button">
+        Enable My Love Notes ♥
+      </button>
 
-            <a href="pages/memories.html" class="room-card">
-                <span>01</span>
-                <h3>Our Little World</h3>
-                <p>Our pictures, moments and memories.</p>
-            </a>
+      <p id="notification-status">
+        A little notification magic, just for you.
+      </p>
+    </section>
 
-            <a href="pages/games.html" class="room-card">
-                <span>02</span>
-                <h3>The Game Room</h3>
-                <p>Let's see how well you know us.</p>
-            </a>
+  </main>
 
-            <a href="pages/letters.html" class="room-card">
-                <span>03</span>
-                <h3>Letters to You</h3>
-                <p>Little notes for every kind of day.</p>
-            </a>
+  <footer>
+    Made with a little too much love. Always yours. ♡
+  </footer>
 
-            <a href="pages/surprises.html" class="room-card">
-                <span>04</span>
-                <h3>11 Little Surprises</h3>
-                <p>A new little surprise every day.</p>
-            </a>
+  <!-- OneSignal -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
-            <a href="pages/birthday.html" class="room-card">
-                <span>05</span>
-                <h3>The 21st Chapter</h3>
-                <p>Your day. Your story. A lifetime of love.</p>
-            </a>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
 
-        </section>
+    OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.init({
+          appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
+          serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
+          serviceWorkerParam: {
+            scope: "/mi-amor-21st-chapter/push/"
+          }
+        });
 
-    </main>
+        console.log("OneSignal init SUCCESS ❤️");
 
-    <footer>
-        Made with all my love ♥
-    </footer>
+        const button = document.getElementById("enable-notifications");
+        const status = document.getElementById("notification-status");
 
-</div>
+        if (button) {
+          button.addEventListener("click", async function() {
+            try {
+              await OneSignal.Notifications.requestPermission();
 
-<!-- Live birthday countdown -->
-<script>
-    // January 2, 2027 at midnight, Indian Standard Time.
-    const birthday = new Date("2027-01-02T00:00:00+05:30").getTime();
+              if (OneSignal.Notifications.permission) {
+                status.textContent =
+                  "Your love notes are switched on! ♥";
+
+                button.textContent = "Notifications Enabled ♥";
+                button.disabled = true;
+              } else {
+                status.textContent =
+                  "Please allow notifications in your browser settings.";
+              }
+            } catch (error) {
+              console.error("Notification permission error:", error);
+              status.textContent =
+                "Something went wrong. Please try again.";
+            }
+          });
+        }
+      } catch (error) {
+        console.error("OneSignal initialization failed:", error);
+      }
+    });
+  </script>
+
+  <!-- Birthday countdown -->
+  <script>
+    const birthdayDate = new Date(
+      "2027-01-02T00:00:00+05:30"
+    ).getTime();
 
     function updateCountdown() {
+      const now = Date.now();
+      const difference = birthdayDate - now;
 
-        const now = Date.now();
-        const difference = birthday - now;
+      if (difference <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
 
-        const message = document.getElementById("countdown-message");
+        document.getElementById("birthday-message").style.display = "block";
+        return;
+      }
 
-        if (difference <= 0) {
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor(
+        (difference % (1000 * 60 * 60)) / (1000 * 60)
+      );
+      const seconds = Math.floor(
+        (difference % (1000 * 60)) / 1000
+      );
 
-            document.getElementById("days").textContent = "00";
-            document.getElementById("hours").textContent = "00";
-            document.getElementById("minutes").textContent = "00";
-            document.getElementById("seconds").textContent = "00";
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
 
-            message.textContent =
-                "Day 0 — Happy 21st Birthday, my love! ❤️";
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
 
-            return;
-        }
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
 
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor(
-            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        const minutes = Math.floor(
-            (difference % (1000 * 60 * 60)) / (1000 * 60)
-        );
-        const seconds = Math.floor(
-            (difference % (1000 * 60)) / 1000
-        );
-
-        document.getElementById("days").textContent =
-            String(days).padStart(2, "0");
-
-        document.getElementById("hours").textContent =
-            String(hours).padStart(2, "0");
-
-        document.getElementById("minutes").textContent =
-            String(minutes).padStart(2, "0");
-
-        document.getElementById("seconds").textContent =
-            String(seconds).padStart(2, "0");
-
-        message.textContent =
-            "Every second brings us closer. ♥";
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
-</script>
+  </script>
 
-<!-- Existing Supabase and website scripts -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
+  <!-- Existing Supabase application scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
 
 </body>
 </html>
