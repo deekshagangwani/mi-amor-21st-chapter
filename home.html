@@ -230,11 +230,15 @@
       box-shadow: 0 12px 25px rgba(75, 35, 45, 0.08);
     }
 
-    .photo-placeholder p {
-      color: #79515a;
-      font-size: 14px;
-      line-height: 1.7;
-    }
+    .homepage-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
 
     .photo-placeholder strong {
       display: block;
@@ -459,15 +463,16 @@
       </div>
     </section>
 
-    <section class="photo-area">
-      <div class="photo-placeholder">
-        <strong>A little piece of us...</strong>
-        <p>
-          Some memories deserve their own little corner of the universe.
-          This one is yours. 🤍
-        </p>
-      </div>
-    </section>
+   <section class="photo-area">
+  <div class="photo-placeholder">
+    <img
+      src="assets/homepage.jpeg"
+      alt="A little piece of us"
+      class="homepage-photo"
+    >
+    <strong>A little piece of us...</strong>
+  </div>
+</section>
 
     <h2 class="section-title">A little world of ours</h2>
 
