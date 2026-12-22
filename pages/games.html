@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Game Room | Mi Amor</title>
 <link rel="stylesheet" href="../css/styles.css">
+
 <style>
 :root{--cream:#fff8f0;--paper:#fffdf8;--wine:#70283f;--rose:#f3d4cb;--brown:#4a302c;--line:#e7c9bd}
 *{box-sizing:border-box}
@@ -34,17 +34,19 @@ input{padding:11px 14px;border:1px solid #d8b8ad;border-radius:20px;font:15px Ge
 .memory-grid{display:grid;grid-template-columns:repeat(5,minmax(45px,1fr));gap:8px;max-width:520px;margin:auto}
 .memory-grid button{height:75px;font-size:27px;padding:3px;border-radius:12px;background:#f1dcd4;color:var(--wine)}
 .word-scramble{font-size:clamp(25px,6vw,42px);letter-spacing:5px;color:var(--wine);font-weight:bold}
-.maze-wrap{max-width:100%;overflow:auto;padding:8px}
+.word-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:24px 16px;background:linear-gradient(115deg,rgba(255,248,240,.88),rgba(255,235,235,.76)),url("../assets/unscramble.jpeg") center 43%/cover no-repeat;border:1px solid #e7c9bd;box-shadow:inset 0 0 45px #fff8f0aa}
+.word-stage>*{position:relative}
+.word-stage input{background:#fffaf6}
+.maze-wrap{max-width:100%;overflow:auto;padding:8px;border-radius:14px;background:#f1e5dc;scrollbar-color:#9b6870 #eadbd2}
 .maze-board{display:grid;gap:2px;margin:auto;width:max-content;background:#382a2c;padding:5px;border-radius:9px;touch-action:manipulation}
 .maze-cell{position:relative;width:clamp(17px,3.5vw,28px);height:clamp(17px,3.5vw,28px);border:0;border-radius:2px;padding:0;margin:0;background:#f6e8df;color:#442b31;font-size:clamp(10px,2vw,16px);display:grid;place-items:center}
 .maze-cell.wall{background:#583b40}
-.maze-cell.cover{background:#b98b7c}
 .maze-cell.exit{background:#f0c7d0}
 .maze-cell.player{background:#f4d4dc}
-.maze-cell.guard{background:#e4b8a4}
 .avatar{width:85%;height:85%;object-fit:contain;pointer-events:none}
 .maze-controls{margin:12px auto;display:grid;grid-template-columns:repeat(3,48px);gap:4px;justify-content:center}
 .maze-controls button{width:46px;height:42px;padding:0;font-size:20px}
+.maze-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#89636a;margin-top:8px}
 .maze-stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;font-size:13px;color:#7c4a55;margin:10px}
 .game-note{font-size:13px;color:#89636a;line-height:1.5}
 .connect-layout{display:grid;grid-template-columns:1fr;gap:14px;max-width:620px;margin:auto}
@@ -53,11 +55,18 @@ input{padding:11px 14px;border:1px solid #d8b8ad;border-radius:20px;font:15px Ge
 .slot img{width:100%;height:100%;object-fit:contain}
 .room-code{font-size:24px;letter-spacing:4px;color:var(--wine);font-weight:bold}
 footer{text-align:center;padding:28px;color:#a36b70;font-style:italic}
-@media(max-width:550px){nav{gap:13px}.game-screen{margin:12px;padding:14px}.memory-grid{gap:5px}.memory-grid button{height:58px}.board{gap:3px;padding:6px}.slot{border-width:1px}}
+@media(max-width:550px){
+ nav{gap:13px}
+ .game-screen{margin:12px;padding:14px}
+ .memory-grid{gap:5px}
+ .memory-grid button{height:58px}
+ .board{gap:3px;padding:6px}
+ .slot{border-width:1px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <nav>
 <a href="../home.html">Home</a>
 <a href="memories.html">Memories</a>
@@ -92,9 +101,9 @@ footer{text-align:center;padding:28px;color:#a36b70;font-style:italic}
 
 <article class="game-card">
 <div class="game-art">🕵🏻‍♂️</div>
-<div class="difficulty">VERY HARD · STEALTH</div>
+<div class="difficulty">VERY HARD · CLASSIC MAZE</div>
 <h2>Find Your Way to Me</h2>
-<p>Avoid the hunters, hide in cover and find me before they catch you.</p>
+<p>A huge, twisting maze full of dead ends. Find your way to me.</p>
 <button onclick="startGame('maze')">Play ♡</button>
 </article>
 
@@ -132,13 +141,7 @@ const AVATAR={
  [SHUBH]:"../assets/shubh-avatar.png"
 };
 
-let currentGame="";
-let timer=null;
-let mazeState=null;
-let game=null;
-let channel=null;
-let currentUser=null;
-
+let currentGame="",timer=null,mazeState=null,game=null,channel=null,currentUser=null,completed=new Set();
 const area=document.getElementById("play-area");
 const statusText=document.getElementById("game-status");
 
@@ -154,10 +157,11 @@ function showGame(title,instructions){
  statusText.textContent="";
 }
 
-function finish(message){
+function finish(msg){
  clearInterval(timer);
- statusText.textContent=message;
+ statusText.textContent=msg;
  document.getElementById("restart").style.display="inline-block";
+ completed.add(currentGame);
 }
 
 function startGame(g){
@@ -168,195 +172,189 @@ function startGame(g){
  if(g==="connect")connectGame();
 }
 
-function restartGame(){
- startGame(currentGame);
-}
+function restartGame(){startGame(currentGame)}
 
 function backToGames(){
  clearInterval(timer);
- if(channel){
-  supabaseClient.removeChannel(channel);
-  channel=null;
- }
+ if(channel){supabaseClient.removeChannel(channel);channel=null;}
  game=null;
  document.getElementById("game-screen").style.display="none";
  document.getElementById("game-list").style.display="grid";
  document.querySelector(".hero").style.display="block";
 }
 
-// FIND YOUR PAIR
+// FIND YOUR PAIR — 10 randomized pairs, 5 x 4 grid.
 function memoryGame(){
  showGame("Find Your Pair 🃏","Find all ten pairs. The cards are shuffled every time you start or replay.");
 
- const deck=[
- "🏎️","🎮","⌚","🎱","🌙","🎧","🧿","🍕","💌","🧸",
- "🏎️","🎮","⌚","🎱","🌙","🎧","🧿","🍕","💌","🧸"
- ].sort(()=>Math.random()-.5);
+ const deck=["🏎️","🎮","⌚","🎱","🌙","🎧","🧿","🍕","💌","🧸",
+ "🏎️","🎮","⌚","🎱","🌙","🎧","🧿","🍕","💌","🧸"].sort(()=>Math.random()-.5);
 
- let first=null;
- let lock=false;
- let matches=0;
- let moves=0;
+ let first=null,lock=false,matches=0,moves=0;
 
- area.innerHTML=
- '<div class="maze-stats" id="memory-stats">Pairs: 0 / 10 · Moves: 0</div>'+
- '<div class="memory-grid">'+
- deck.map((s,i)=>`<button data-i="${i}">♡</button>`).join("")+
- '</div>';
+ area.innerHTML='<div class="maze-stats" id="memory-stats">Pairs: 0 / 10 · Moves: 0</div><div class="memory-grid">'+deck.map((s,i)=>`<button data-i="${i}" aria-label="Hidden card">♡</button>`).join("")+'</div>';
 
- area.querySelectorAll("button").forEach(b=>{
-  b.onclick=()=>{
-   if(lock||b.dataset.done||b.textContent!=="♡")return;
+ area.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(lock||b.dataset.done||b.textContent!=="♡")return;
+  const i=+b.dataset.i;
+  b.textContent=deck[i];
+  b.style.background="#fff0f2";
 
-   const i=+b.dataset.i;
-   b.textContent=deck[i];
-   b.style.background="#fff0f2";
+  if(!first){first=b;return;}
 
-   if(!first){
-    first=b;
-    return;
-   }
+  moves++;
+  const prev=first;
+  first=null;
 
-   moves++;
-   const prev=first;
-   first=null;
+  if(deck[+prev.dataset.i]===deck[i]){
+   prev.dataset.done="1";
+   b.dataset.done="1";
+   matches++;
+  }else{
    lock=true;
-
-   if(deck[i]===deck[+prev.dataset.i]){
-    matches++;
-    b.dataset.done="1";
-    prev.dataset.done="1";
+   setTimeout(()=>{
+    prev.textContent="♡";
+    b.textContent="♡";
+    prev.style.background="#f1dcd4";
+    b.style.background="#f1dcd4";
     lock=false;
-   }else{
-    setTimeout(()=>{
-     b.textContent="♡";
-     prev.textContent="♡";
-     b.style.background="#f1dcd4";
-     prev.style.background="#f1dcd4";
-     lock=false;
-    },750);
-   }
+   },750);
+  }
 
-   document.getElementById("memory-stats").textContent=
-   `Pairs: ${matches} / 10 · Moves: ${moves}`;
-
-   if(matches===10){
-    finish(`All ten pairs in ${moves} moves! Your memory is impressive, Mr Junior. ❤️`);
-   }
-  };
+  document.getElementById("memory-stats").textContent=`Pairs: ${matches} / 10 · Moves: ${moves}`;
+  if(matches===10)finish(`You found all ten pairs in ${moves} moves! ❤️`);
  });
 }
 
-// UNSCRAMBLE US
-
+// UNSCRAMBLE US — 20 random words selected from a large word bank.
 function wordGame(){
- showGame(
-  "Unscramble Us 💌",
-  "20 words are randomly selected from a bank of 119 unique words. Solve them all. Hints cost one point."
- );
+ showGame("Unscramble Us 💌","Twenty random words from our word bank. Solve each one. Use a clue if you get stuck, but it costs a point.");
 
  const bank=[
- ["SHUBH","The boy this whole website is about."],
- ["DEEKSHA","The girl who made this website."],
+ ["SHUBH","The name of your favourite person."],
+ ["DEEKsha","The name of the girl who made this game."],
  ["LOVE","A deep feeling of affection."],
- ["HEART","Where people say love lives."],
- ["TRUST","Something every strong relationship needs."],
+ ["HEART","The organ associated with love."],
  ["FOREVER","For all time."],
- ["MEMORY","A moment that stays with you."],
- ["CHAPTER","One part of a book or story."],
- ["COMFORT","The feeling of being safe with someone."],
- ["ADVENTURE","An exciting experience or journey."],
- ["ROMANCE","A feeling or story of love."],
- ["KISSES","Little expressions of affection."],
- ["HUGS","Warm embraces."],
- ["CUDDLES","Cosy affectionate embraces."],
- ["SMILE","A happy expression on your face."],
- ["LAUGHTER","The sound of someone laughing."],
- ["PROMISE","A commitment to do something."],
- ["TOGETHER","Being with one another."],
- ["SOULMATE","A person who feels deeply connected to you."],
- ["LOYALTY","Being faithful and devoted."],
- ["HONESTY","Telling the truth."],
- ["KINDNESS","Being caring and thoughtful."],
- ["PATIENCE","Staying calm while waiting."],
- ["SUPPORT","Being there for someone."],
- ["RESPECT","Treating someone with care and value."],
- ["AFFECTION","A warm feeling of fondness."],
- ["DEVOTION","Deep love and dedication."],
- ["HAPPINESS","The feeling of being happy."],
- ["JEALOUSY","Feeling protective or insecure about affection."],
- ["SURPRISE","Something unexpected."],
- ["CELEBRATE","To mark a special occasion."],
- ["BIRTHDAY","The anniversary of someone's birth."],
- ["CANDLELIGHT","Soft light from a candle."],
+ ["TOGETHER","With one another."],
+ ["MEMORY","Something remembered from the past."],
+ ["PROMISE","A declaration that you will do something."],
+ ["HUG","A close embrace."],
+ ["KISS","A touch with the lips."],
+ ["SMILE","A happy expression."],
+ ["LAUGHTER","The sound of amusement."],
+ ["CUDDLE","To hold someone close affectionately."],
+ ["ROMANCE","A feeling of excitement and mystery in love."],
+ ["DESTINY","Events believed to be meant to happen."],
+ ["SOULMATE","A person ideally suited to another."],
+ ["SUNSHINE","The light and warmth from the sun."],
+ ["MOONLIGHT","The light reflected from the moon."],
+ ["STARLIGHT","Light coming from the stars."],
+ ["UNIVERSE","All of space and everything in it."],
+ ["GALAXY","A system of stars and planets."],
  ["MIDNIGHT","Twelve o'clock at night."],
- ["SUNRISE","When the sun appears in the morning."],
- ["SUNSET","When the sun goes down."],
- ["MOONLIGHT","Light from the moon."],
- ["STARDUST","Tiny particles associated with stars."],
- ["CONSTELLATION","A pattern of stars in the sky."],
- ["DESTINY","The idea that events are meant to happen."],
- ["FATE","The course of events thought to be inevitable."],
- ["MAGIC","A feeling of wonder and enchantment."],
- ["DREAM","A series of images or thoughts during sleep."],
- ["WISH","A hope for something to happen."],
- ["HOPE","A feeling of expectation."],
- ["COURAGE","The ability to face fear."],
- ["CONFIDENCE","Belief in yourself."],
- ["PASSION","A powerful feeling or enthusiasm."],
- ["HARMONY","A pleasing sense of agreement."],
- ["WHISPER","To speak very softly."],
- ["SERENADE","A musical expression of affection."],
- ["MELODY","A sequence of musical notes."],
- ["RHYTHM","A pattern of beats in music."],
- ["PLAYLIST","A list of songs to play."],
- ["LULLABY","A gentle song to help someone sleep."],
- ["DANCE","Moving rhythmically to music."],
- ["PICTURE","An image or photograph."],
- ["PHOTOGRAPH","A picture made with a camera."],
- ["POLAROID","An instant photograph."],
- ["JOURNEY","An act of travelling from one place to another."],
- ["ROADTRIP","A journey made by car."],
+ ["SUNRISE","The time when the sun first appears."],
+ ["SUNSET","The time when the sun disappears."],
+ ["ADVENTURE","An exciting or unusual experience."],
+ ["JOURNEY","The act of travelling from one place to another."],
+ ["TRAVEL","To go from one place to another."],
  ["PASSPORT","A document used for international travel."],
- ["DESTINATION","The place someone is travelling to."],
- ["ESCAPE","To get away from somewhere."],
- ["DISCOVER","To find something for the first time."],
- ["EXPLORE","To travel through an unfamiliar place."],
- ["WANDER","To walk or travel without a fixed route."],
- ["PICNIC","A meal eaten outdoors."],
- ["VACATION","A period spent away from work or routine."],
- ["PERFUME","A pleasant-smelling liquid worn on the body."],
- ["FRAGRANCE","A pleasant or sweet smell."],
- ["SUNSHINE","Light and warmth from the sun."],
- ["CHOCOLATE","A sweet treat made from cocoa."],
- ["DESSERT","A sweet course after a meal."],
+ ["AIRPORT","A place where aircraft take off and land."],
+ ["ROADTRIP","A long journey by road."],
+ ["MUSIC","The art of arranging sounds."],
+ ["PLAYLIST","A collection of selected songs."],
+ ["MELODY","A sequence of musical notes."],
+ ["RHYTHM","A repeated pattern of sound."],
+ ["CONCERT","A live musical performance."],
+ ["HEADPHONES","A device worn over the ears to listen to sound."],
+ ["GUITAR","A stringed musical instrument."],
+ ["PIANO","A keyboard musical instrument."],
+ ["DANCING","Moving rhythmically to music."],
+ ["MOVIE","A story shown on a screen."],
+ ["CINEMA","A place where films are shown."],
+ ["POPCORN","A snack made from heated corn."],
+ ["PHOTOGRAPH","An image captured by a camera."],
+ ["CAMERA","A device used to take pictures."],
+ ["POLAROID","A type of instant photograph."],
+ ["SCRAPBOOK","A book filled with pictures and keepsakes."],
+ ["DIARY","A book used to record daily events."],
+ ["LETTER","A written message sent to someone."],
+ ["POSTCARD","A card sent through the post."],
+ ["SURPRISE","Something unexpected."],
+ ["CELEBRATION","An event marking a happy occasion."],
+ ["BIRTHDAY","The yearly celebration of someone's birth."],
+ ["CANDLE","A wax stick with a wick."],
+ ["CAKE","A sweet baked dessert."],
+ ["CHOCOLATE","A sweet food made from cocoa."],
+ ["DESSERT","A sweet course eaten after a meal."],
  ["STRAWBERRY","A red fruit with tiny seeds."],
- ["COFFEE","A popular brewed drink."],
- ["CARAMEL","Sugar heated until brown and sweet."],
- ["CINNAMON","A fragrant spice."],
- ["VANILLA","A sweet flavour often used in desserts."],
- ["PLAYSTATION","A popular video game console brand."],
- ["CONTROLLER","A device used to play video games."],
- ["SNOOKER","A cue sport played on a table."],
- ["FOOTBALL","A team sport played with a ball and goals."],
- ["FORMULAONE","A top-level international motor racing series."],
- ["RACING","Competing to be the fastest."],
- ["ENGINE","The machine that powers a vehicle."],
- ["STEERING","The act of controlling a vehicle's direction."],
- ["GAMING","Playing electronic games."],
- ["CHAMPION","A person who wins a competition."],
- ["MYSTERY","Something difficult to explain or understand."],
- ["PUZZLE","A problem designed to test ingenuity."],
- ["RIDDLE","A question with a hidden answer."],
- ["TREASURE","Something valuable or precious."],
- ["SECRET","Something kept private or hidden."],
- ["CLUE","A piece of information that helps solve a mystery."],
- ["ENIGMA","Something mysterious or puzzling."],
- ["SHADOW","A dark shape made when light is blocked."],
- ["HIDDEN","Kept out of sight."],
- ["CURIOSITY","A strong desire to know something."],
- ["GIGGLES","Light, playful laughter."],
- ["NICKNAME","A familiar or affectionate name."],
+ ["VANILLA","A flavour often used in desserts."],
+ ["CHEESECAKE","A dessert made with soft cheese."],
+ ["ICECREAM","A frozen sweet dessert."],
+ ["COFFEE","A drink made from roasted beans."],
+ ["TEA","A drink made by steeping leaves."],
+ ["PIZZA","A baked dish with toppings on dough."],
+ ["PASTA","An Italian food made from wheat dough."],
+ ["PANCAKE","A flat cake cooked in a pan."],
+ ["BREAKFAST","The first meal of the day."],
+ ["DINNER","The main meal eaten in the evening."],
+ ["KITCHEN","A room where food is prepared."],
+ ["RECIPE","Instructions for preparing a dish."],
+ ["PERFUME","A fragrant liquid worn on the body."],
+ ["FRAGRANCE","A pleasant or sweet smell."],
+ ["WATCH","A small device worn to tell time."],
+ ["SNEAKERS","Casual shoes designed for comfort."],
+ ["JACKET","An outer garment worn on the upper body."],
+ ["HOODIE","A sweatshirt with a hood."],
+ ["SUNGLASSES","Dark glasses worn to protect the eyes."],
+ ["BRACELET","A piece of jewellery worn around the wrist."],
+ ["NECKLACE","A piece of jewellery worn around the neck."],
+ ["DIAMOND","A precious stone known for its brilliance."],
+ ["TREASURE","Something valuable or greatly loved."],
+ ["GIFT","Something given to another person."],
+ ["PRESENT","A gift given to someone."],
+ ["FLOWERS","The colourful parts of a plant."],
+ ["BOUQUET","An arranged bunch of flowers."],
+ ["ROSE","A flower often associated with romance."],
+ ["TULIP","A colourful cup-shaped flower."],
+ ["GARDEN","An area where plants are grown."],
+ ["RAINBOW","An arc of colours in the sky."],
+ ["RAIN","Water falling from clouds."],
+ ["CLOUD","A visible mass of water droplets in the sky."],
+ ["OCEAN","A vast body of salt water."],
+ ["MOUNTAIN","A very high natural elevation."],
+ ["BEACH","A sandy or pebbly shore."],
+ ["FOREST","A large area covered with trees."],
+ ["BUTTERFLY","An insect with colourful wings."],
+ ["PENGUIN","A flightless bird that swims."],
+ ["DOLPHIN","An intelligent marine mammal."],
+ ["TURTLE","A reptile with a protective shell."],
+ ["ELEPHANT","A large animal with a trunk."],
+ ["PUPPY","A young dog."],
+ ["KITTEN","A young cat."],
+ ["SNUGGLE","To settle close together comfortably."],
+ ["BLUSH","A pink colour appearing on the cheeks."],
+ ["WHISPER","To speak very softly."],
+ ["GIGGLE","A light, silly laugh."],
+ ["DAYDREAM","A pleasant series of thoughts while awake."],
+ ["NOSTALGIA","A sentimental longing for the past."],
+ ["SERENDIPITY","Finding something lovely by chance."],
+ ["HAPPINESS","The feeling of being happy."],
+ ["GRATITUDE","The quality of being thankful."],
+ ["KINDNESS","The quality of being friendly and considerate."],
+ ["PATIENCE","The ability to wait calmly."],
+ ["COURAGE","The ability to face something difficult."],
+ ["LOYALTY","Being faithful and supportive."],
+ ["TRUST","A firm belief in someone's reliability."],
+ ["HONESTY","The quality of being truthful."],
+ ["PASSION","A strong feeling of enthusiasm."],
+ ["CHEMISTRY","A special connection between people."],
+ ["ATTRACTION","A feeling of being drawn towards someone."],
+ ["AFFECTION","A gentle feeling of fondness."],
+ ["DEVOTION","Deep love and commitment."],
+ ["COMPANION","Someone who spends time with another."],
+ ["PARTNER","A person who shares something with another."],
+ ["BESTFRIEND","A very close friend."],
  ["RASGULLA","A soft, syrupy Indian sweet."],
  ["CUTU","An affectionate, playful nickname."],
  ["BABY","An affectionate term for someone dear."],
@@ -375,7 +373,7 @@ function wordGame(){
  ["VOWS","Promises made during a wedding ceremony."],
  ["FAMILY","People related to one another."],
  ["HOMECOMING","The act of returning home."]
- ];
+ ].map(([word,clue])=>[word.toUpperCase(),clue]);
 
  function shuffled(items){
   const a=items.slice();
@@ -387,69 +385,40 @@ function wordGame(){
  }
 
  function scramble(word){
-  const letters=word.split("");
+  let letters=word.split("");
   let mixed=word;
-
-  for(let tries=0;tries<30&&mixed===word;tries++){
-   mixed=shuffled(letters).join("");
-  }
-
-  return mixed===word
-   ? letters.slice(1).concat(letters[0]).join("")
-   : mixed;
+  for(let tries=0;tries<20&&mixed===word;tries++)mixed=shuffled(letters).join("");
+  return mixed===word?shuffled(letters).join(""):mixed;
  }
 
- const round=shuffled(bank)
-  .slice(0,20)
-  .map(([answer,clue])=>({
-   answer,
-   clue,
-   scramble:scramble(answer)
-  }));
+ const round=shuffled(bank).slice(0,20).map(([answer,clue])=>({
+  answer,clue,scramble:scramble(answer)
+ }));
 
- let i=0;
- let points=0;
- let hints=0;
+ let i=0,points=0,hints=0;
 
  function ask(){
   if(i>=round.length){
-   finish(
-    `You scored ${points}/20. Hints used: ${hints}. Not bad, Mr Junior! ❤️`
-   );
+   finish(`You scored ${points}/20. Hints used: ${hints}. Not bad, Mr Junior! ❤️`);
    return;
   }
 
   const item=round[i];
 
-  area.innerHTML=`
-   <div class="maze-stats">
-    Puzzle ${i+1} of 20 · Score ${points}
-   </div>
-
-   <div class="word-scramble">${item.scramble}</div>
-
-   <p id="word-clue" class="game-note">
-    Unscramble the letters.
-   </p>
-
-   <input
-    id="word-answer"
-    autocomplete="off"
-    placeholder="Type your answer"
-   >
-
-   <br>
-
-   <button id="word-check">Submit</button>
-   <button id="word-hint">Reveal clue (−1 point)</button>
-  `;
+  area.innerHTML=`<div class="word-stage">
+  <div class="maze-stats">Puzzle ${i+1} of 20 · Score ${points}</div>
+  <div class="word-scramble">${item.scramble}</div>
+  <p id="word-clue" class="game-note">Unscramble the letters.</p>
+  <input id="word-answer" autocomplete="off" placeholder="Type your answer">
+  <br>
+  <button id="word-check">Submit</button>
+  <button id="word-hint">Reveal clue (−1 point)</button>
+  </div>`;
 
   const inp=document.getElementById("word-answer");
 
   inp.addEventListener("keydown",e=>{
-   if(e.key==="Enter"){
-    document.getElementById("word-check").click();
-   }
+   if(e.key==="Enter")document.getElementById("word-check").click();
   });
 
   document.getElementById("word-hint").onclick=()=>{
@@ -474,15 +443,11 @@ function wordGame(){
  ask();
 }
 
-
-// FIND YOUR WAY TO ME — STEALTH MAZE
+// FIND YOUR WAY TO ME — huge, randomized classic maze.
 function mazeGame(){
- showGame(
-  "Find Your Way to Me 🕵🏻‍♂️",
-  "Reach Deeksha. Avoid the guards' orange vision zones. Walls block sight; cover blocks detection. Three lives. Use arrows/WASD or the controls."
- );
+ showGame("Find Your Way to Me ♡","A very hard classic maze. Find the one route through the twists and dead ends to reach Deeksha. Use the arrow keys, WASD or the on-screen controls.");
 
- const N=17;
+ const N=41;
  const grid=Array.from({length:N},()=>Array(N).fill(1));
 
  function carve(y,x){
@@ -490,9 +455,7 @@ function mazeGame(){
   const dirs=[[0,2],[2,0],[0,-2],[-2,0]].sort(()=>Math.random()-.5);
 
   for(const [dy,dx] of dirs){
-   let ny=y+dy;
-   let nx=x+dx;
-
+   const ny=y+dy,nx=x+dx;
    if(ny>0&&ny<N-1&&nx>0&&nx<N-1&&grid[ny][nx]===1){
     grid[y+dy/2][x+dx/2]=0;
     carve(ny,nx);
@@ -501,141 +464,31 @@ function mazeGame(){
  }
 
  carve(1,1);
- grid[15][15]=0;
+ grid[N-2][N-2]=0;
 
- const covers=[];
- for(let y=2;y<N-2;y++){
-  for(let x=2;x<N-2;x++){
-   if(grid[y][x]===0&&Math.random()<.055&&!(y===1&&x===1)){
-    covers.push([y,x]);
-   }
-  }
- }
- covers.slice(0,8).forEach(([y,x])=>grid[y][x]=2);
+ const start={y:1,x:1};
+ const goal={y:N-2,x:N-2};
 
- let player={y:1,x:1};
- let lives=3;
- let moves=0;
- let won=false;
- let paused=false;
- let guards=[];
-
- const free=[];
- for(let y=1;y<N-1;y++){
-  for(let x=1;x<N-1;x++){
-   if(grid[y][x]===0&&!(y===1&&x===1)&&!(y===15&&x===15)){
-    free.push([y,x]);
-   }
-  }
- }
-
- function pick(){
-  let p=free[Math.floor(Math.random()*free.length)];
-  return {y:p[0],x:p[1]};
- }
-
- guards=[
-  {...pick(),type:"watch",dir:Math.floor(Math.random()*4),seen:0},
-  {...pick(),type:"patrol",dir:Math.floor(Math.random()*4),seen:0,step:0},
-  {...pick(),type:"hunter",dir:Math.floor(Math.random()*4),seen:0}
- ];
-
- const dirs=[[-1,0],[0,1],[1,0],[0,-1]];
-
- function clearSight(g){
-  let dy=player.y-g.y;
-  let dx=player.x-g.x;
-  let dist=Math.abs(dy)+Math.abs(dx);
-
-  if(dist>5)return false;
-  if(dy!==0&&dx!==0)return false;
-
-  let sy=Math.sign(dy);
-  let sx=Math.sign(dx);
-  let steps=Math.max(Math.abs(dy),Math.abs(dx));
-
-  for(let k=1;k<steps;k++){
-   let yy=g.y+sy*k;
-   let xx=g.x+sx*k;
-   if(grid[yy][xx]===1||grid[yy][xx]===2)return false;
-  }
-
-  let dir=dy<0?0:dx>0?1:dy>0?2:3;
-  return g.dir===dir||g.type==="hunter";
- }
-
- function moveGuard(g){
-  let options=dirs.map((d,i)=>({
-   y:g.y+d[0],
-   x:g.x+d[1],
-   dir:i
-  })).filter(p=>grid[p.y]?.[p.x]===0);
-
-  if(!options.length)return;
-
-  if(g.type==="hunter"&&g.seen){
-   options.sort((a,b)=>
-    (Math.abs(a.y-player.y)+Math.abs(a.x-player.x))-
-    (Math.abs(b.y-player.y)+Math.abs(b.x-player.x))
-   );
-
-   let best=options[0];
-
-   if(
-    Math.abs(best.y-player.y)+Math.abs(best.x-player.x)<
-    Math.abs(g.y-player.y)+Math.abs(g.x-player.x)
-   ){
-    g.y=best.y;
-    g.x=best.x;
-    g.dir=best.dir;
-    return;
-   }
-  }
-
-  if(g.type==="patrol"){
-   g.step=(g.step||0)+1;
-   if(g.step%2===0)return;
-  }
-
-  let choice=options.filter(p=>p.dir!==((g.dir+2)%4));
-  if(!choice.length)choice=options;
-
-  let p=choice[Math.floor(Math.random()*choice.length)];
-  g.y=p.y;
-  g.x=p.x;
-  g.dir=p.dir;
- }
-
- function caught(){
-  lives--;
-  statusText.textContent="A hunter caught you! Lives left: "+lives;
-
-  if(lives<=0){
-   paused=true;
-   finish("Captured! Deeksha is still waiting… try again. ❤️");
-   return;
-  }
-
-  player={y:1,x:1};
-  guards.forEach(g=>g.seen=0);
- }
-
+ let player={...start},moves=0,won=false,paused=false,seconds=0;
  const stateId=Math.random();
  mazeState=stateId;
 
  area.innerHTML=`
-  <div class="maze-stats" id="maze-stats"></div>
-  <div class="maze-wrap">
-   <div class="maze-board" id="maze-board" style="grid-template-columns:repeat(17,auto)"></div>
-  </div>
-  <div class="maze-controls">
-   <span></span><button data-m="-1,0">↑</button><span></span>
-   <button data-m="0,-1">←</button>
-   <button data-m="1,0">↓</button>
-   <button data-m="0,1">→</button>
-  </div>
-  <p class="game-note">🟫 Hiding cover · 🧱 Walls block vision · 👁️ Hunters · 💗 Find Deeksha</p>
- `;
+ <div class="maze-stats" id="maze-stats">Moves: 0 · Time: 00:00</div>
+ <div class="maze-wrap">
+ <div class="maze-board" id="maze-board" style="grid-template-columns:repeat(${N},auto)"></div>
+ </div>
+ <div class="maze-controls">
+ <span></span><button data-m="-1,0">↑</button><span></span>
+ <button data-m="0,-1">←</button>
+ <button data-m="1,0">↓</button>
+ <button data-m="0,1">→</button>
+ </div>
+ <div class="maze-legend">
+ <span>🧍 Shubh — Start</span>
+ <span>💗 Deeksha — Finish</span>
+ </div>
+ <p class="game-note">A fresh 41 × 41 maze every time. Dead ends are part of the challenge. The maze scrolls on smaller screens.</p>`;
 
  const board=document.getElementById("maze-board");
  const stats=document.getElementById("maze-stats");
@@ -647,20 +500,15 @@ function mazeGame(){
 
   for(let y=0;y<N;y++){
    for(let x=0;x<N;x++){
-    let cls=grid[y][x]===1?"wall":grid[y][x]===2?"cover":"";
+    let cls=grid[y][x]===1?"wall":"";
     let symbol="";
 
-    if(y===15&&x===15){
+    if(y===goal.y&&x===goal.x){
      cls+=" exit";
-     symbol="💗";
+     symbol=`<img class="avatar" src="${AVATAR[DEEKSHA]}" alt="Deeksha">`;
     }
 
-    if(guards.some(g=>g.y===y&&g.x===x)){
-     cls+=" guard";
-     symbol="👁️";
-    }
-
-    if(player.y===y&&player.x===x){
+    if(y===player.y&&x===player.x){
      cls+=" player";
      symbol=`<img class="avatar" src="${AVATAR[SHUBH]}" alt="Shubh">`;
     }
@@ -670,56 +518,39 @@ function mazeGame(){
   }
 
   board.innerHTML=html;
-  stats.textContent=`Lives: ${"❤️".repeat(lives)} · Moves: ${moves} · Hunters: ${guards.length}`;
+  stats.textContent=`Moves: ${moves} · Time: ${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
  }
 
+ timer=setInterval(()=>{
+  if(!paused&&mazeState===stateId){
+   seconds++;
+   draw();
+  }
+ },1000);
+
  function step(dy,dx){
-  if(paused||won)return;
+  if(paused||won||mazeState!==stateId)return;
 
-  let ny=player.y+dy;
-  let nx=player.x+dx;
+  const ny=player.y+dy;
+  const nx=player.x+dx;
 
-  if(grid[ny]?.[nx]===undefined||grid[ny][nx]===1)return;
+  if(grid[ny]?.[nx]!==0)return;
 
   player={y:ny,x:nx};
   moves++;
+  draw();
 
-  guards.forEach(g=>g.seen=clearSight(g)?1:0);
-
-  if(guards.some(g=>g.seen)){
-   caught();
-   if(lives<=0)return;
-  }
-
-  guards.forEach(moveGuard);
-  guards.forEach(g=>g.seen=clearSight(g)?1:0);
-
-  if(
-   guards.some(g=>g.y===player.y&&g.x===player.x)||
-   guards.some(g=>g.seen&&g.type==="hunter"&&Math.abs(g.y-player.y)+Math.abs(g.x-player.x)<=1)
-  ){
-   caught();
-  }
-
-  if(player.y===15&&player.x===15&&lives>0){
+  if(player.y===goal.y&&player.x===goal.x){
    won=true;
    paused=true;
-   finish(`You made it to Deeksha in ${moves} moves. Worth the escape, Mr Junior. ❤️`);
-
-   area.insertAdjacentHTML("beforeend",`
-    <div style="margin-top:12px">
-     <img src="${AVATAR[DEEKSHA]}" alt="Deeksha" style="width:90px;height:90px;object-fit:contain">
-     <p>Finally, you found me. ❤️</p>
-    </div>
-   `);
+   finish(`You found me! It took ${moves} moves and ${Math.floor(seconds/60)}m ${seconds%60}s. ❤️`);
+   area.insertAdjacentHTML("beforeend",`<div style="margin-top:14px"><p>There you are, my favourite person. ♡</p></div>`);
   }
-
-  draw();
  }
 
  area.querySelectorAll("[data-m]").forEach(b=>{
   b.onclick=()=>{
-   let [dy,dx]=b.dataset.m.split(",").map(Number);
+   const [dy,dx]=b.dataset.m.split(",").map(Number);
    step(dy,dx);
   };
  });
@@ -727,12 +558,13 @@ function mazeGame(){
  const keyHandler=e=>{
   if(currentGame!=="maze")return;
 
-  let m={
-   ArrowUp:[-1,0],w:[-1,0],
-   ArrowDown:[1,0],s:[1,0],
-   ArrowLeft:[0,-1],a:[0,-1],
-   ArrowRight:[0,1],d:[0,1]
-  }[e.key];
+  const key=e.key.toLowerCase();
+  const m={
+   arrowup:[-1,0],w:[-1,0],
+   arrowdown:[1,0],s:[1,0],
+   arrowleft:[0,-1],a:[0,-1],
+   arrowright:[0,1],d:[0,1]
+  }[key];
 
   if(m){
    e.preventDefault();
@@ -742,43 +574,34 @@ function mazeGame(){
 
  window.addEventListener("keydown",keyHandler);
 
- document.getElementById("restart").addEventListener(
-  "click",
-  ()=>window.removeEventListener("keydown",keyHandler),
-  {once:true}
- );
+ document.getElementById("restart").addEventListener("click",()=>{
+  window.removeEventListener("keydown",keyHandler);
+ },{once:true});
 
  draw();
 }
 
-// FOUR IN A ROW — SUPABASE MULTIPLAYER
+// FOUR IN A ROW — Supabase RPC-controlled multiplayer.
 async function connectGame(){
- showGame(
-  "Four in a Row 🔴",
-  "Create a room and share its six-character code, or join Shubh's room. The board updates live."
- );
+ showGame("Four in a Row 🔴","Create a room and share its six-character code, or join Shubh's room. The board updates live.");
 
  try{
   const {data:{user},error}=await supabaseClient.auth.getUser();
-
-  if(error||!user){
-   throw error||new Error("Please log in first.");
-  }
+  if(error||!user)throw error||new Error("Please log in first.");
 
   currentUser=user;
 
   area.innerHTML=`
-   <div class="connect-layout">
-    <div><button id="create-room">Create a room</button></div>
-    <div>
-     <input id="join-code" maxlength="6" placeholder="ROOM CODE" style="text-transform:uppercase">
-     <button id="join-room">Join room</button>
-    </div>
-    <div id="room-info"></div>
-    <div id="board-area"></div>
-    <div id="connect-actions"></div>
+  <div class="connect-layout">
+   <div><button id="create-room">Create a room</button></div>
+   <div>
+    <input id="join-code" maxlength="6" placeholder="ROOM CODE" style="text-transform:uppercase">
+    <button id="join-room">Join room</button>
    </div>
-  `;
+   <div id="room-info"></div>
+   <div id="board-area"></div>
+   <div id="connect-actions"></div>
+  </div>`;
 
   document.getElementById("create-room").onclick=createRoom;
   document.getElementById("join-room").onclick=joinRoom;
@@ -788,9 +611,7 @@ async function connectGame(){
  }
 }
 
-function oneRow(data){
- return Array.isArray(data)?data[0]:data;
-}
+function oneRow(data){return Array.isArray(data)?data[0]:data;}
 
 async function createRoom(){
  try{
@@ -807,11 +628,7 @@ async function joinRoom(){
   let code=document.getElementById("join-code").value.trim().toUpperCase();
   if(!code)throw new Error("Enter the room code first.");
 
-  const {data,error}=await supabaseClient.rpc(
-   "join_connect_four_game",
-   {p_room_code:code}
-  );
-
+  const {data,error}=await supabaseClient.rpc("join_connect_four_game",{p_room_code:code});
   if(error)throw error;
   await loadGame(oneRow(data));
 
@@ -830,22 +647,16 @@ async function loadGame(row){
 
  renderConnect();
 
- channel=supabaseClient
-  .channel("connect-four-"+game.id)
-  .on(
-   "postgres_changes",
-   {
-    event:"UPDATE",
-    schema:"public",
-    table:"connect_four_games",
-    filter:"id=eq."+game.id
-   },
-   p=>{
-    game=p.new;
-    renderConnect();
-   }
-  )
-  .subscribe();
+ channel=supabaseClient.channel("connect-four-"+game.id)
+ .on("postgres_changes",{
+  event:"UPDATE",
+  schema:"public",
+  table:"connect_four_games",
+  filter:"id=eq."+game.id
+ },p=>{
+  game=p.new;
+  renderConnect();
+ }).subscribe();
 }
 
 function renderConnect(){
@@ -855,44 +666,34 @@ function renderConnect(){
  const playing=game.status==="playing";
 
  document.getElementById("room-info").innerHTML=`
-  <p>Room code</p>
-  <div class="room-code">${game.room_code}</div>
-  <p>${game.player_two?"Both players are here!":"Waiting for the other player to join…"}</p>
- `;
+ <p>Room code</p>
+ <div class="room-code">${game.room_code}</div>
+ <p>${game.player_two?"Both players are here!":"Waiting for the other player to join…"}</p>`;
 
- let msg=
-  game.status==="waiting"?"Waiting for Shubh to join…":
-  game.status==="won"?(game.winner===mine?"You won! 🏆":"The other player won this round."):
-  game.status==="draw"?"It's a draw!":
-  game.current_turn===mine?"Your turn!":"Waiting for the other player…";
+ let msg=game.status==="waiting"?"Waiting for Shubh to join…":
+ game.status==="won"?(game.winner===mine?"You won! 🏆":"The other player won this round."):
+ game.status==="draw"?"It's a draw!":
+ game.current_turn===mine?"Your turn!":"Waiting for the other player…";
 
  statusText.textContent=msg;
 
  let board=Array.isArray(game.board)?game.board:[];
 
  document.getElementById("board-area").innerHTML=
-  '<div class="board">'+
-  Array.from({length:42},(_,i)=>{
-   let id=board[i];
-   let src=id?AVATAR[id]:"";
-
-   return `
-    <button class="slot" data-col="${i%7}"
-     ${!playing||game.current_turn!==mine||id?"disabled":""}>
-     ${src?`<img src="${src}" alt="token">`:""}
-    </button>
-   `;
-  }).join("")+
-  '</div>';
+ '<div class="board">'+
+ Array.from({length:42},(_,i)=>{
+  let id=board[i],src=id?AVATAR[id]:"";
+  return `<button class="slot" data-col="${i%7}" ${!playing||game.current_turn!==mine||id?"disabled":""}>${src?`<img src="${src}" alt="token">`:""}</button>`;
+ }).join("")+
+ '</div>';
 
  document.querySelectorAll(".slot").forEach(b=>{
   b.onclick=()=>playMove(+b.dataset.col);
  });
 
- document.getElementById("connect-actions").innerHTML=
-  game.player_two
-   ?'<button id="restart-match">Restart · switch starter</button><button id="forfeit-match">Forfeit</button>'
-   :"";
+ document.getElementById("connect-actions").innerHTML=game.player_two?
+ '<button id="restart-match">Restart · switch starter</button><button id="forfeit-match">Forfeit</button>':
+ "";
 
  const rb=document.getElementById("restart-match");
  if(rb)rb.onclick=restartMatch;
@@ -903,15 +704,13 @@ function renderConnect(){
 
 async function playMove(col){
  try{
-  const {data,error}=await supabaseClient.rpc(
-   "play_connect_four_move",
-   {p_game_id:game.id,p_column:col}
-  );
-
+  const {data,error}=await supabaseClient.rpc("play_connect_four_move",{
+   p_game_id:game.id,
+   p_column:col
+  });
   if(error)throw error;
   game=oneRow(data);
   renderConnect();
-
  }catch(e){
   statusText.textContent=e.message;
  }
@@ -921,15 +720,12 @@ async function restartMatch(){
  if(!confirm("Start a new round? The starting player will switch."))return;
 
  try{
-  const {data,error}=await supabaseClient.rpc(
-   "restart_connect_four_game",
-   {p_game_id:game.id}
-  );
-
+  const {data,error}=await supabaseClient.rpc("restart_connect_four_game",{
+   p_game_id:game.id
+  });
   if(error)throw error;
   game=oneRow(data);
   renderConnect();
-
  }catch(e){
   statusText.textContent=e.message;
  }
@@ -939,15 +735,12 @@ async function forfeitMatch(){
  if(!confirm("Forfeit this round? The other player will win."))return;
 
  try{
-  const {data,error}=await supabaseClient.rpc(
-   "forfeit_connect_four_game",
-   {p_game_id:game.id}
-  );
-
+  const {data,error}=await supabaseClient.rpc("forfeit_connect_four_game",{
+   p_game_id:game.id
+  });
   if(error)throw error;
   game=oneRow(data);
   renderConnect();
-
  }catch(e){
   statusText.textContent=e.message;
  }
