@@ -166,8 +166,24 @@ footer{text-align:center;padding:30px;color:#a36b70;font-style:italic}
 
   <p id="turn-label" style="color:#70283f;font-weight:bold">Waiting for players...</p>
   <div class="board" id="board"></div>
-  <p id="connection-status"></p>
-  <button onclick="resetRoomView()">Leave game</button>
+
+<p id="connection-status"></p>
+
+<div class="game-actions">
+  <button id="restart-match" onclick="restartMatch()">
+    ↻ Restart Game
+  </button>
+
+  <button id="forfeit-match" onclick="forfeitMatch()">
+    🏳 Forfeit Game
+  </button>
+</div>
+
+<p class="small-note">
+  Restart for another round or forfeit if you surrender. ♡
+</p>
+
+<button onclick="resetRoomView()">Leave game</button>
  </div>
 </section>
 
@@ -437,6 +453,81 @@ async function copyRoomCode(){
  const code=document.getElementById("room-code").textContent;
  try{await navigator.clipboard.writeText(code);setConnection("Room code copied! ❤️")}
  catch(e){setConnection("Your room code is "+code)}
+}
+  async function restartMatch(){
+  if(!gameRecord || busy) return;
+
+  const confirmed = confirm(
+    "Start a new round? The board will be cleared and the starting player will switch."
+  );
+
+  if(!confirmed) return;
+
+  busy = true;
+  setConnection("Starting a new round...");
+
+  const {data,error} = await supabaseClient.rpc(
+    "restart_connect_four_game",
+    {p_game_id:gameRecord.id}
+  );
+
+  busy = false;
+
+  if(error){
+    setConnection("Couldn't restart: " + error.message);
+    renderBoard();
+    return;
+  }
+
+  const {data:latest,error:readError} =
+    await supabaseClient
+      .from("connect_four_games")
+      .select("*")
+      .eq("id",gameRecord.id)
+      .single();
+
+  if(!readError && latest) gameRecord = latest;
+
+  renderBoard();
+  setConnection("New round started! ❤️");
+}
+
+async function forfeitMatch(){
+  if(!gameRecord || busy) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to forfeit? The other player will win this round."
+  );
+
+  if(!confirmed) return;
+
+  busy = true;
+  setConnection("Forfeiting the round...");
+
+  const {data,error} = await supabaseClient.rpc(
+    "forfeit_connect_four_game",
+    {p_game_id:gameRecord.id}
+  );
+
+  busy = false;
+
+  if(error){
+    setConnection("Couldn't forfeit: " + error.message);
+    renderBoard();
+    return;
+  }
+
+  const {data:latest,error:readError} =
+    await supabaseClient
+      .from("connect_four_games")
+      .select("*")
+      .eq("id",gameRecord.id)
+      .single();
+
+  if(!readError && latest) gameRecord = latest;
+
+  renderBoard();
+  setConnection("Round finished.");
 }
 async function resetRoomView(){
  if(gameChannel){await supabaseClient.removeChannel(gameChannel);gameChannel=null}
