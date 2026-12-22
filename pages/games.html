@@ -38,7 +38,18 @@ input{padding:11px 14px;border:1px solid #d8b8ad;border-radius:20px;font:15px Ge
 .word-stage>*{position:relative}
 .word-stage input{background:#fffaf6}
 .maze-wrap{max-width:100%;overflow:auto;padding:8px;border-radius:14px;background:#f1e5dc;scrollbar-color:#9b6870 #eadbd2}
-.maze-board{display:grid;gap:2px;margin:auto;width:max-content;background:#382a2c;padding:5px;border-radius:9px;touch-action:manipulation}
+.maze-board{
+  display:grid;
+  gap:2px;
+  margin:auto;
+  width:max-content;
+  background:#382a2c;
+  padding:5px;
+  border-radius:9px;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
 .maze-cell{position:relative;width:clamp(17px,3.5vw,28px);height:clamp(17px,3.5vw,28px);border:0;border-radius:2px;padding:0;margin:0;background:#f6e8df;color:#442b31;font-size:clamp(10px,2vw,16px);display:grid;place-items:center}
 .maze-cell.wall{background:#583b40}
 .maze-cell.exit{background:#f0c7d0}
@@ -444,8 +455,9 @@ function wordGame(){
 }
 
 // FIND YOUR WAY TO ME — huge, randomized classic maze.
+
 function mazeGame(){
- showGame("Find Your Way to Me ♡","A very hard classic maze. Find the one route through the twists and dead ends to reach Deeksha. Use the arrow keys, WASD or the on-screen controls.");
+ showGame("Find Your Way to Me ♡","Touch Shubh's avatar and drag your finger through the maze. On a laptop, use the arrow keys or WASD.");
 
  const N=41;
  const grid=Array.from({length:N},()=>Array(N).fill(1));
@@ -476,19 +488,13 @@ function mazeGame(){
  area.innerHTML=`
  <div class="maze-stats" id="maze-stats">Moves: 0 · Time: 00:00</div>
  <div class="maze-wrap">
- <div class="maze-board" id="maze-board" style="grid-template-columns:repeat(${N},auto)"></div>
+  <div class="maze-board" id="maze-board" style="grid-template-columns:repeat(${N},auto)"></div>
  </div>
- <div class="maze-controls">
- <span></span><button data-m="-1,0">↑</button><span></span>
- <button data-m="0,-1">←</button>
- <button data-m="1,0">↓</button>
- <button data-m="0,1">→</button>
- </div>
+ <p class="game-note">Touch and hold Shubh's avatar, then drag through the corridors. Walls will stop you. Find Deeksha at the other end. ♡</p>
  <div class="maze-legend">
- <span>🧍 Shubh — Start</span>
- <span>💗 Deeksha — Finish</span>
- </div>
- <p class="game-note">A fresh 41 × 41 maze every time. Dead ends are part of the challenge. The maze scrolls on smaller screens.</p>`;
+  <span>🧍 Shubh — Start</span>
+  <span>💗 Deeksha — Finish</span>
+ </div>`;
 
  const board=document.getElementById("maze-board");
  const stats=document.getElementById("maze-stats");
@@ -513,7 +519,7 @@ function mazeGame(){
      symbol=`<img class="avatar" src="${AVATAR[SHUBH]}" alt="Shubh">`;
     }
 
-    html+=`<div class="maze-cell ${cls}">${symbol}</div>`;
+    html+=`<div class="maze-cell ${cls}" data-y="${y}" data-x="${x}">${symbol}</div>`;
    }
   }
 
@@ -544,17 +550,78 @@ function mazeGame(){
    won=true;
    paused=true;
    finish(`You found me! It took ${moves} moves and ${Math.floor(seconds/60)}m ${seconds%60}s. ❤️`);
-   area.insertAdjacentHTML("beforeend",`<div style="margin-top:14px"><p>There you are, my favourite person. ♡</p></div>`);
+   area.insertAdjacentHTML("beforeend",`<p>There you are, my favourite person. ♡</p>`);
   }
  }
 
- area.querySelectorAll("[data-m]").forEach(b=>{
-  b.onclick=()=>{
-   const [dy,dx]=b.dataset.m.split(",").map(Number);
-   step(dy,dx);
-  };
+ // Finger / mouse drag controls.
+ let dragging=false;
+ let activePointer=null;
+ let lastCell=null;
+
+ function getCellAt(x,y){
+  const el=document.elementFromPoint(x,y);
+  return el?.closest?.(".maze-cell") || null;
+ }
+
+ board.addEventListener("pointerdown",e=>{
+  const cell=getCellAt(e.clientX,e.clientY);
+  if(!cell||paused||won)return;
+
+  const y=Number(cell.dataset.y);
+  const x=Number(cell.dataset.x);
+
+  // Start dragging only from Shubh's current position.
+  if(y!==player.y||x!==player.x)return;
+
+  dragging=true;
+  activePointer=e.pointerId;
+  lastCell={y,x};
+  board.setPointerCapture(e.pointerId);
+  e.preventDefault();
  });
 
+ board.addEventListener("pointermove",e=>{
+  if(!dragging||e.pointerId!==activePointer)return;
+
+  e.preventDefault();
+
+  const cell=getCellAt(e.clientX,e.clientY);
+  if(!cell)return;
+
+  const y=Number(cell.dataset.y);
+  const x=Number(cell.dataset.x);
+
+  if(lastCell&&y===lastCell.y&&x===lastCell.x)return;
+
+  const dy=y-player.y;
+  const dx=x-player.x;
+
+  // Only allow movement to the next adjacent corridor cell.
+  if(Math.abs(dy)+Math.abs(dx)!==1)return;
+
+  if(grid[y]?.[x]===0){
+   step(dy,dx);
+   lastCell={y,x};
+  }
+ });
+
+ function stopDrag(e){
+  if(e.pointerId!==activePointer)return;
+  dragging=false;
+  activePointer=null;
+  lastCell=null;
+ }
+
+ board.addEventListener("pointerup",stopDrag);
+ board.addEventListener("pointercancel",stopDrag);
+ board.addEventListener("lostpointercapture",()=>{
+  dragging=false;
+  activePointer=null;
+  lastCell=null;
+ });
+
+ // Keep keyboard controls for laptop users.
  const keyHandler=e=>{
   if(currentGame!=="maze")return;
 
@@ -574,12 +641,9 @@ function mazeGame(){
 
  window.addEventListener("keydown",keyHandler);
 
- document.getElementById("restart").addEventListener("click",()=>{
-  window.removeEventListener("keydown",keyHandler);
- },{once:true});
-
  draw();
 }
+
 
 // FOUR IN A ROW — Supabase RPC-controlled multiplayer.
 async function connectGame(){
