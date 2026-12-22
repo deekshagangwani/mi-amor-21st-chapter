@@ -677,6 +677,9 @@ Love youuu. xoxo`,
       if (!item || !getUnlocked(item.date)) return;
 
       activeSurprise = item;
+      document.getElementById("modal-day").style.display = "block";
+      document.getElementById("modal-title").style.display = "block";
+      document.getElementById("modal-question").style.display = "block";
 
       document.getElementById("modal-day").textContent = `DAY ${item.day}`;
       document.getElementById("modal-title").textContent = item.title;
@@ -757,19 +760,25 @@ Love youuu. xoxo`,
     }
 
     function openSurpriseReveal() {
-      if (!activeSurprise) return;
+  if (!activeSurprise) return;
 
-      const saved = progressByDay[activeSurprise.day];
-      if (!saved?.completed) return;
+  const saved = progressByDay[activeSurprise.day];
+  if (!saved?.completed) return;
 
-      document.getElementById("open-surprise-arrow").style.display = "none";
-      showSurpriseContent(activeSurprise);
-      document.getElementById("surprise-reveal").style.display = "block";
+  // Hide the quiz completely
+  document.getElementById("modal-day").style.display = "none";
+  document.getElementById("modal-title").style.display = "none";
+  document.getElementById("modal-question").style.display = "none";
+  document.getElementById("answer-options").style.display = "none";
+  document.getElementById("open-surprise-arrow").style.display = "none";
 
-      document.getElementById("birthday-link").style.display =
-        activeSurprise.birthday ? "inline-block" : "none";
-    }
+  // Show the surprise content
+  showSurpriseContent(activeSurprise);
+  document.getElementById("surprise-reveal").style.display = "block";
 
+  document.getElementById("birthday-link").style.display =
+    activeSurprise.birthday ? "inline-block" : "none";
+}
     function closeModal() {
       document.getElementById("surprise-modal").style.display = "none";
       activeSurprise = null;
