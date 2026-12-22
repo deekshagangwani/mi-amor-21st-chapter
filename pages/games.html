@@ -2,497 +2,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>The Game Room | Mi Amor</title>
-
-    <link rel="stylesheet" href="../css/styles.css">
-
-    <style>
-        .game-page {
-            max-width: 850px;
-            margin: auto;
-            padding: 0 20px;
-        }
-
-        .game-hero {
-            text-align: center;
-            padding: 75px 15px 45px;
-        }
-
-        .game-hero .eyebrow {
-            color: var(--burgundy);
-            font-family: Georgia, serif;
-            font-style: italic;
-            font-size: 22px;
-        }
-
-        .game-hero h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(42px, 8vw, 72px);
-            font-weight: 400;
-            margin: 12px 0;
-            letter-spacing: -1.5px;
-        }
-
-        .game-hero h1 em {
-            color: var(--burgundy);
-        }
-
-        .game-hero .intro {
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.8;
-            max-width: 450px;
-            margin: auto;
-        }
-
-        .game-decoration {
-            color: #b9957e;
-            font-size: 19px;
-            margin-top: 22px;
-            letter-spacing: 9px;
-        }
-
-        .game-card {
-            max-width: 650px;
-            margin: 10px auto 55px;
-            padding: 45px;
-            background: #fffdf9;
-            border: 1px solid var(--line);
-            box-shadow: 0 12px 35px rgba(81, 59, 53, 0.09);
-            position: relative;
-        }
-
-        .game-card::before {
-            content: "♡";
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            color: #c9a58e;
-            font-size: 23px;
-        }
-
-        .day-label {
-            display: inline-block;
-            background: #f3e5df;
-            color: var(--burgundy);
-            padding: 10px 16px;
-            font-size: 10px;
-            letter-spacing: 2px;
-        }
-
-        .question-number {
-            margin-top: 35px;
-            color: #aa8a72;
-            letter-spacing: 3px;
-            font-size: 11px;
-        }
-
-        .question {
-            font-family: Georgia, serif;
-            font-size: clamp(25px, 4vw, 34px);
-            font-weight: 400;
-            line-height: 1.5;
-            margin: 15px 0 30px;
-            color: var(--brown);
-        }
-
-        .answer-heading {
-            color: var(--muted);
-            font-size: 12px;
-            letter-spacing: 1px;
-            margin-bottom: 14px;
-        }
-
-        .options {
-            display: grid;
-            gap: 13px;
-        }
-
-        .option {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            width: 100%;
-            text-align: left;
-            padding: 17px 18px;
-            background: #fffaf7;
-            border: 1px solid var(--line);
-            color: var(--brown);
-            font-family: Georgia, serif;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .option-letter {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            width: 29px;
-            height: 29px;
-            border: 1px solid #d9c4b8;
-            border-radius: 50%;
-            color: var(--burgundy);
-            font-size: 12px;
-        }
-
-        .option:hover:not(:disabled) {
-            border-color: var(--burgundy);
-            background: #fbf0ed;
-            transform: translateX(4px);
-        }
-
-        .option.selected {
-            border: 1.5px solid var(--burgundy);
-            background: #f7e9e6;
-        }
-
-        .option.selected .option-letter {
-            background: var(--burgundy);
-            color: white;
-            border-color: var(--burgundy);
-        }
-
-        .option:disabled {
-            cursor: default;
-            opacity: 0.85;
-        }
-
-        .submit-answer {
-            width: 100%;
-            margin-top: 28px;
-            padding: 17px;
-            background: var(--burgundy);
-            color: white;
-            border: 1px solid var(--burgundy);
-            font-family: Georgia, serif;
-            font-size: 12px;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .submit-answer:hover:not(:disabled) {
-            background: #69313c;
-            transform: translateY(-2px);
-        }
-
-        .submit-answer:disabled {
-            opacity: 0.75;
-            cursor: default;
-        }
-
-        .game-message {
-            text-align: center;
-            margin: 22px 0 0;
-            color: var(--burgundy);
-            font-family: Georgia, serif;
-            font-style: italic;
-            font-size: 17px;
-            line-height: 1.6;
-            min-height: 25px;
-        }
-
-        .game-footer {
-            text-align: center;
-            font-family: Georgia, serif;
-            font-style: italic;
-            color: var(--muted);
-            margin: 0 0 65px;
-            font-size: 16px;
-        }
-
-        .little-note {
-            max-width: 500px;
-            text-align: center;
-            margin: 0 auto 55px;
-            color: #9b8176;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        @media(max-width: 600px) {
-            .game-hero {
-                padding-top: 55px;
-            }
-
-            .game-card {
-                padding: 30px 21px;
-            }
-
-            .option {
-                padding: 15px 12px;
-                font-size: 14px;
-            }
-
-            .question-number {
-                margin-top: 28px;
-            }
-        }
-    </style>
-    
-<link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
-<meta name="theme-color" content="#6b263e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mi Amor 21">
-    
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
-      serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
-      serviceWorkerParam: {
-        scope: "/mi-amor-21st-chapter/push/"
-      }
-    });
-  });
-</script>
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Game Room | Mi Amor</title>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+:root {
+  --cream:#fff8f0;
+  --paper:#fffdf8;
+  --wine:#70283f;
+  --pink:#f3d4cb;
+  --brown:#4a302c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:var(--brown);
+ font-family:Georgia,serif;
+}
+nav{
+ display:flex;justify-content:center;gap:28px;flex-wrap:wrap;
+ padding:20px;background:#f8e9df;border-bottom:1px solid #e7c9bd;
+}
+nav a{color:var(--wine);text-decoration:none;font-size:15px}
+nav a.active{font-weight:bold;text-decoration:underline}
+.hero{text-align:center;padding:48px 20px 25px}
+.hero .eyebrow{letter-spacing:3px;font-size:11px;color:#a36b70}
+h1{font-size:clamp(42px,8vw,72px);font-style:italic;color:var(--wine);margin:12px 0}
+.hero p{font-size:16px;line-height:1.6}
+.couple{font-size:48px;margin:15px}
+.progress{
+ max-width:650px;margin:20px auto;padding:20px;
+ background:#f4dfd5;border-radius:18px;text-align:center;
+}
+.track{height:9px;background:#e5c2b7;border-radius:20px;margin-top:12px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--wine);transition:.3s}
+.games{
+ max-width:1100px;margin:30px auto;padding:0 18px 60px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;
+}
+.game-card{
+ background:var(--paper);border:1px solid #e7c9bd;border-radius:20px;
+ padding:22px;box-shadow:0 5px 18px #5c332012;
+}
+.game-art{
+ height:125px;border-radius:14px;background:#f4e0d8;
+ display:grid;place-items:center;font-size:65px;margin-bottom:17px;
+}
+.game-card h2{font-size:22px;color:var(--wine);margin:8px 0}
+.game-card p{line-height:1.5;min-height:48px;font-size:14px}
+.difficulty{font-size:11px;color:#a36b70;letter-spacing:1px}
+button{
+ background:var(--wine);color:white;border:0;border-radius:30px;
+ padding:12px 22px;font-family:Georgia,serif;font-size:14px;cursor:pointer;
+}
+button:hover{opacity:.86}
+button:disabled{opacity:.45;cursor:not-allowed}
+.game-screen{
+ display:none;max-width:700px;margin:20px auto 60px;padding:25px;
+ background:var(--paper);border:1px solid #e7c9bd;border-radius:20px;
+ text-align:center;min-height:300px;
+}
+.game-screen h2{color:var(--wine)}
+.game-screen button{margin:5px}
+#play-area{margin:22px auto;min-height:150px}
+.score{font-size:14px;color:#9b6870}
+.heart-button{font-size:30px;background:#f4dfd5;color:var(--wine);padding:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:350px;margin:auto}
+.memory-grid button{height:65px;font-size:25px;padding:4px;border-radius:12px}
+.road{font-size:45px;line-height:1.8}
+.maze{display:grid;grid-template-columns:repeat(5,42px);justify-content:center;gap:4px}
+.maze button{padding:0;width:42px;height:42px;border-radius:7px}
+input{
+ padding:12px;border:1px solid #d8b8ad;border-radius:20px;
+ font-family:Georgia,serif;max-width:180px;
+}
+footer{text-align:center;padding:30px;color:#a36b70;font-style:italic}
+@media(max-width:500px){nav{gap:15px}.game-screen{margin:15px}.memory-grid button{height:55px}}
+</style>
 </head>
-
 <body>
 
-<div class="site-wrap">
+<nav>
+ <a href="../home.html">Home</a>
+ <a href="memories.html">Memories</a>
+ <a href="games.html" class="active">Games</a>
+ <a href="letters.html">Letters</a>
+ <a href="surprises.html">Surprises</a>
+</nav>
 
-    <header class="topbar">
+<section class="hero">
+ <div class="eyebrow">A LITTLE LOVE, A LITTLE COMPETITION</div>
+ <div class="couple">👩🏻‍❤️‍👨🏻</div>
+ <h1>The Game Room</h1>
+ <p>A little arcade made just for us.<br>
+ Play, compete, win… and don't be a sore loser, Mr Junior. ♡</p>
+</section>
 
-        <a href="../home.html" class="wordmark">mi amor ♥</a>
+<section class="progress">
+ <strong>Our Game Journey ♡</strong>
+ <p><span id="completed">0</span> / 6 games played</p>
+ <div class="track"><div id="bar"></div></div>
+</section>
 
-        <nav>
-            <a href="../home.html">Home</a>
-            <a href="memories.html">Our World</a>
-            <a href="letters.html">Letters</a>
-            <a href="surprises.html">Surprises</a>
-        </nav>
+<section class="games" id="game-list">
+ <article class="game-card">
+  <div class="game-art">💗</div>
+  <div class="difficulty">EASY · QUICK REFLEXES</div>
+  <h2>Catch My Love</h2>
+  <p>Catch as many falling hearts as you can before time runs out!</p>
+  <button onclick="startGame('catch')">Play ♡</button>
+ </article>
+ <article class="game-card">
+  <div class="game-art">🃏</div>
+  <div class="difficulty">EASY · MEMORY</div>
+  <h2>Find Your Pair</h2>
+  <p>Match the pairs. A little memory test for the two of us.</p>
+  <button onclick="startGame('memory')">Play ♡</button>
+ </article>
+ <article class="game-card">
+  <div class="game-art">💌</div>
+  <div class="difficulty">MEDIUM · WORD PUZZLE</div>
+  <h2>Unscramble Us</h2>
+  <p>Can you figure out these mixed-up words?</p>
+  <button onclick="startGame('words')">Play ♡</button>
+ </article>
+ <article class="game-card">
+  <div class="game-art">🏎️</div>
+  <div class="difficulty">MEDIUM · REFLEXES</div>
+  <h2>Our Little Road Trip</h2>
+  <p>Dodge the obstacles and keep our little car on the road!</p>
+  <button onclick="startGame('road')">Play ♡</button>
+ </article>
+ <article class="game-card">
+  <div class="game-art">🧩</div>
+  <div class="difficulty">MEDIUM · THINKING</div>
+  <h2>Find Your Way to Me</h2>
+  <p>Navigate the maze and find your way back to me.</p>
+  <button onclick="startGame('maze')">Play ♡</button>
+ </article>
+ <article class="game-card">
+  <div class="game-art">🎱</div>
+  <div class="difficulty">HARD · PRECISION</div>
+  <h2>Junior's Snooker Club</h2>
+  <p>Pot the target balls. Let's see those snooker skills!</p>
+  <button onclick="startGame('snooker')">Play ♡</button>
+ </article>
+</section>
 
-    </header>
+<section class="game-screen" id="game-screen">
+ <button onclick="backToGames()" style="float:left">← Back</button>
+ <div style="clear:both"></div>
+ <h2 id="game-title"></h2>
+ <p id="game-instructions"></p>
+ <div class="score" id="game-status"></div>
+ <div id="play-area"></div>
+ <button id="restart" onclick="restartGame()" style="display:none">Play Again ♡</button>
+</section>
 
-    <main class="game-page">
-
-        <section class="game-hero">
-
-            <p class="eyebrow">a little test of how well you know us...</p>
-
-            <h1>The <em>Game Room</em></h1>
-
-            <p class="intro">
-                A little bit of love, a little bit of mischief
-                and a few questions only you should know the answers to.
-            </p>
-
-            <div class="game-decoration">♡ ✦ ♡</div>
-
-        </section>
-
-        <section class="game-card">
-
-            <div class="day-label">
-                THE DAILY CHALLENGE · DAY 21
-            </div>
-
-            <p class="question-number">
-                QUESTION NO. 01
-            </p>
-
-            <h2 class="question">
-                Where did our story really begin?
-            </h2>
-
-            <p class="answer-heading">
-                PICK YOUR ANSWER, HANDSOME ♡
-            </p>
-
-            <div class="options" id="answer-options">
-
-                <button class="option" type="button" data-answer="A">
-                    <span class="option-letter">A</span>
-                    <span>PLACEHOLDER OPTION ONE</span>
-                </button>
-
-                <button class="option" type="button" data-answer="B">
-                    <span class="option-letter">B</span>
-                    <span>PLACEHOLDER OPTION TWO</span>
-                </button>
-
-                <button class="option" type="button" data-answer="C">
-                    <span class="option-letter">C</span>
-                    <span>PLACEHOLDER OPTION THREE</span>
-                </button>
-
-                <button class="option" type="button" data-answer="D">
-                    <span class="option-letter">D</span>
-                    <span>PLACEHOLDER OPTION FOUR</span>
-                </button>
-
-            </div>
-
-            <button class="submit-answer" id="submit-answer" type="button">
-                LOCK IN MY ANSWER ♥
-            </button>
-
-            <p class="game-message" id="game-message" aria-live="polite"></p>
-
-        </section>
-
-        <p class="game-footer">
-            No pressure, handsome. I already think you're a winner. ♡
-        </p>
-
-        <p class="little-note">
-            MADE WITH LOVE · RESERVED FOR MY FAVOURITE PERSON
-        </p>
-
-    </main>
-
-    <footer>
-        Made with love, just for you ♥
-    </footer>
-
-</div>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/config.js"></script>
-<script src="../js/app.js"></script>
+<footer>Made with love, for my favourite player. ♡</footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", async function () {
+let currentGame="";
+let timer=null;
+let seconds=15;
+let score=0;
+let completed=new Set();
 
-    const gameSupabaseClient = window.supabase.createClient(
-        window.APP_CONFIG.SUPABASE_URL,
-        window.APP_CONFIG.SUPABASE_ANON_KEY
-    );
+const area=document.getElementById("play-area");
+const statusText=document.getElementById("game-status");
 
-    const challengeNumber = 1;
-    let selectedAnswer = null;
+function showGame(title,instructions){
+ document.getElementById("game-list").style.display="none";
+ document.querySelector(".progress").style.display="none";
+ document.querySelector(".hero").style.display="none";
+ const screen=document.getElementById("game-screen");
+ screen.style.display="block";
+ document.getElementById("game-title").textContent=title;
+ document.getElementById("game-instructions").textContent=instructions;
+ document.getElementById("restart").style.display="none";
+ area.innerHTML="";
+ statusText.textContent="";
+}
+function finish(message){
+ clearInterval(timer);
+ statusText.textContent=message;
+ document.getElementById("restart").style.display="inline-block";
+ completed.add(currentGame);
+ document.getElementById("completed").textContent=completed.size;
+ document.getElementById("bar").style.width=(completed.size/6*100)+"%";
+}
+function startGame(game){
+ currentGame=game;score=0;seconds=15;
+ if(game==="catch")catchGame();
+ if(game==="memory")memoryGame();
+ if(game==="words")wordGame();
+ if(game==="road")roadGame();
+ if(game==="maze")mazeGame();
+ if(game==="snooker")snookerGame();
+}
+function restartGame(){startGame(currentGame)}
+function backToGames(){
+ clearInterval(timer);
+ document.getElementById("game-screen").style.display="none";
+ document.getElementById("game-list").style.display="grid";
+ document.querySelector(".progress").style.display="block";
+ document.querySelector(".hero").style.display="block";
+}
 
-    const options = document.querySelectorAll(".option");
-    const submitButton = document.getElementById("submit-answer");
-    const message = document.getElementById("game-message");
+// 1. CATCH MY LOVE
+function catchGame(){
+ showGame("Catch My Love 💗","Tap as many hearts as you can in 15 seconds!");
+ area.innerHTML='<h2 id="heart-score">0 hearts caught</h2><button class="heart-button" id="catch-heart">💗</button>';
+ let count=0;
+ const btn=document.getElementById("catch-heart");
+ btn.onclick=()=>{
+  count++;document.getElementById("heart-score").textContent=count+" hearts caught";
+  btn.textContent=["💗","💖","💕","❤️"][Math.floor(Math.random()*4)];
+ };
+ let left=15;statusText.textContent="Time: "+left+" seconds";
+ timer=setInterval(()=>{
+  left--;statusText.textContent="Time: "+left+" seconds";
+  if(left<=0)finish("You caught "+count+" hearts! That's a lot of love. ❤️");
+ },1000);
+}
 
-    // Get the currently logged-in user
-    const { data: { user }, error: userError } =
-        await gameSupabaseClient.auth.getUser();
+// 2. MEMORY MATCH
+function memoryGame(){
+ showGame("Find Your Pair 🃏","Find all four matching pairs!");
+ const symbols=["💗","🏎️","🎮","💌","💗","🏎️","🎮","💌"].sort(()=>Math.random()-.5);
+ let first=null,locked=false,matches=0;
+ area.innerHTML='<div class="memory-grid">'+symbols.map((s,i)=>`<button data-i="${i}">♡</button>`).join("")+'</div>';
+ area.querySelectorAll("button").forEach(btn=>{
+  btn.onclick=()=>{
+   if(locked||btn.textContent!=="♡")return;
+   let i=+btn.dataset.i;btn.textContent=symbols[i];
+   if(first===null){first=btn;return}
+   locked=true;
+   if(symbols[i]===symbols[+first.dataset.i]){
+    matches++;first=null;locked=false;
+    statusText.textContent=matches+" of 4 pairs found";
+    if(matches===4)finish("You found every pair! Clever boy. ❤️");
+   }else{
+    let old=first;first=null;
+    setTimeout(()=>{old.textContent="♡";btn.textContent="♡";locked=false},700);
+   }
+  };
+ });
+}
 
-    if (userError || !user) {
-        message.textContent = "Please log in to play this challenge.";
-        submitButton.disabled = true;
-        return;
-    }
+// 3. UNSCRAMBLE US
+function wordGame(){
+ showGame("Unscramble Us 💌","Unscramble the word. You get one point for each correct answer.");
+ const words=[["HUBHS","SHUBH"],["OVEL","LOVE"],["MREMOY","MEMORY"],["RACD","CARD"],["EHA RT","HEART"]];
+ let index=0,points=0;
+ function question(){
+  if(index===words.length){finish("You scored "+points+" out of 5. Not bad, Mr Junior!");return}
+  area.innerHTML=`<h1>${words[index][0]}</h1><input id="guess" placeholder="Your answer"><br><br><button id="check">Check answer</button>`;
+  document.getElementById("check").onclick=()=>{
+   let answer=document.getElementById("guess").value.trim().toUpperCase().replaceAll(" ","");
+   if(answer===words[index][1].replaceAll(" ","")){points++;statusText.textContent="Correct! ❤️"}
+   else statusText.textContent="The answer was "+words[index][1];
+   index++;setTimeout(question,900);
+  };
+ }
+ question();
+}
 
-    // Load an already saved answer, if one exists
-    const { data: savedAnswer, error: loadError } =
-        await gameSupabaseClient
-            .from("game_progress")
-            .select("selected_answer, completed")
-            .eq("user_id", user.id)
-            .eq("challenge_number", challengeNumber)
-            .maybeSingle();
+// 4. ROAD TRIP
+function roadGame(){
+ showGame("Our Little Road Trip 🏎️","Use the buttons to dodge the obstacles. Survive for 15 seconds!");
+ let lane=1,obstacle=0;
+ area.innerHTML='<div class="road" id="road">⬜ 🚗 ⬜</div><button id="left">←</button><button id="right">→</button>';
+ function draw(){
+  document.getElementById("road").textContent=["⬛","⬛","⬛"].map((x,i)=>i===lane?"🚗":i===obstacle?"🪨":"⬜").join(" ");
+ }
+ document.getElementById("left").onclick=()=>{lane=Math.max(0,lane-1);draw()};
+ document.getElementById("right").onclick=()=>{lane=Math.min(2,lane+1);draw()};
+ let left=15;
+ timer=setInterval(()=>{
+  obstacle=Math.floor(Math.random()*3);draw();
+  if(obstacle===lane){finish("Oops! We hit an obstacle. Road trip over! 😂");return}
+  left--;statusText.textContent="Time left: "+left+" seconds";
+  if(left<=0)finish("We made it! Best road trip ever. ❤️");
+ },1000);
+ draw();
+}
 
-    if (loadError) {
-        console.error(loadError);
-        message.textContent = "Couldn't load your saved answer. Please refresh.";
-        return;
-    }
+// 5. MAZE
+function mazeGame(){
+ showGame("Find Your Way to Me 🧩","Move through the maze. Reach the heart!");
+ const map=[
+ [0,0,1,0,0],
+ [1,0,1,0,1],
+ [0,0,0,0,0],
+ [0,1,1,1,0],
+ [0,0,0,0,0]
+ ];
+ let r=0,c=0;
+ function draw(){
+  area.innerHTML='<div class="maze">'+map.map((row,y)=>row.map((v,x)=>
+   `<button style="background:${r===y&&c===x?'#70283f':v?'#d9c0b5':'#f3e4dc'}">${r===y&&c===x?'👦':y===4&&x===4?'💗':v?'':'·'}</button>`
+  ).join("")).join("")+'</div><br><button onclick="moveMaze( -1,0)">↑</button><br><button onclick="moveMaze(0,-1)">←</button><button onclick="moveMaze(1,0)">↓</button><button onclick="moveMaze(0,1)">→</button>';
+ }
+ window.moveMaze=(dr,dc)=>{
+  let nr=r+dr,nc=c+dc;
+  if(nr<0||nr>4||nc<0||nc>4||map[nr][nc]===1)return;
+  r=nr;c=nc;draw();
+  if(r===4&&c===4)finish("You found your way to me. Finally! ❤️");
+ };
+ draw();
+}
 
-    // Restore the saved answer
-    if (savedAnswer && savedAnswer.completed) {
-
-        selectedAnswer = savedAnswer.selected_answer;
-
-        options.forEach(function(option) {
-            option.disabled = true;
-
-            if (option.dataset.answer === selectedAnswer) {
-                option.classList.add("selected");
-            }
-        });
-
-        submitButton.disabled = true;
-        submitButton.textContent = "ANSWER LOCKED ♥";
-
-        message.textContent = "You already locked in your answer, handsome. ♡";
-    }
-
-    // Select an answer
-    options.forEach(function(option) {
-
-        option.addEventListener("click", function() {
-
-            if (submitButton.disabled) return;
-
-            options.forEach(function(item) {
-                item.classList.remove("selected");
-            });
-
-            option.classList.add("selected");
-            selectedAnswer = option.dataset.answer;
-
-            message.textContent = "";
-        });
-
-    });
-
-    // Save the selected answer
-    submitButton.addEventListener("click", async function() {
-
-        if (!selectedAnswer) {
-            message.textContent = "Choose an answer first, handsome! ♥";
-            return;
-        }
-
-        submitButton.disabled = true;
-        submitButton.textContent = "SAVING...";
-
-        const { error: saveError } = await gameSupabaseClient
-            .from("game_progress")
-            .upsert({
-                user_id: user.id,
-                challenge_number: challengeNumber,
-                selected_answer: selectedAnswer,
-                completed: true,
-                updated_at: new Date().toISOString()
-            }, {
-                onConflict: "user_id,challenge_number"
-            });
-
-        if (saveError) {
-            console.error(saveError);
-            message.textContent = "Couldn't save your answer. Please try again.";
-
-            submitButton.disabled = false;
-            submitButton.textContent = "LOCK IN MY ANSWER ♥";
-            return;
-        }
-
-        options.forEach(function(option) {
-            option.disabled = true;
-        });
-
-        submitButton.textContent = "ANSWER LOCKED ♥";
-        message.textContent =
-            "Answer locked in! Let's see how well you know us. ♡";
-
-    });
-
-});
+// 6. SNOOKER
+function snookerGame(){
+ showGame("Junior's Snooker Club 🎱","Click the target ball to pot it. Try to pot five!");
+ let potted=0;
+ area.innerHTML='<div style="background:#246b4a;border:8px solid #70462f;border-radius:15px;padding:30px;max-width:400px;margin:auto"><div id="balls" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap"></div></div>';
+ const colours=["🔴","🟡","🔵","🟣","🟠"];
+ function draw(){
+  document.getElementById("balls").innerHTML=colours.map((b,i)=>`<button style="background:transparent;font-size:30px;padding:4px" onclick="potBall(${i})">${i<potted?"":b}</button>`).join("");
+  statusText.textContent=potted+" / 5 balls potted";
+ }
+ window.potBall=(i)=>{
+  if(i<potted)return;
+  potted++;
+  draw();
+  if(potted===5)finish("Five balls potted! Snooker champion! 🏆");
+ };
+ draw();
+}
 </script>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/config.js"></script>
-<script src="../js/app.js"></script>
-
 </body>
 </html>
