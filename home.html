@@ -14,19 +14,46 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
     
+
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
 
   OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
-      serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
-      serviceWorkerParam: {
-        scope: "/mi-amor-21st-chapter/push/"
+    try {
+      await OneSignal.init({
+        appId: "9c407f51-4ad4-4d6b-82df-7428f1884700",
+        serviceWorkerPath: "/mi-amor-21st-chapter/push/OneSignalSDKWorker.js",
+        serviceWorkerParam: {
+          scope: "/mi-amor-21st-chapter/push/"
+        }
+      });
+
+      const button = document.getElementById("enable-notifications");
+      const status = document.getElementById("notification-status");
+
+      if (button) {
+        button.addEventListener("click", async function() {
+          try {
+            await OneSignal.Notifications.requestPermission();
+
+            if (OneSignal.Notifications.permission) {
+              status.textContent = "Your love notes are switched on! ♥";
+              button.textContent = "Notifications Enabled ♥";
+              button.disabled = true;
+            } else {
+              status.textContent = "Please allow notifications in your browser settings.";
+            }
+          } catch (error) {
+            console.error("Notification permission error:", error);
+            status.textContent = "Something went wrong. Please try again.";
+          }
+        });
       }
-    });
+    } catch (error) {
+      console.error("OneSignal initialization failed:", error);
+    }
   });
 </script>
 
@@ -80,6 +107,15 @@
                 Discover Today's Surprise ♥
             </a>
 
+            <button
+                id="enable-notifications"
+                class="button button-primary"
+                type="button">
+                Enable My Love Notes ♥
+            </button>
+            
+            <p id="notification-status"></p>
+            
             <div class="photo-placeholder">
                 YOUR FAVOURITE PHOTO GOES HERE
             </div>
