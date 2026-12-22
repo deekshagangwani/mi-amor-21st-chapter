@@ -8,551 +8,899 @@
 <link rel="stylesheet" href="../css/styles.css">
 
 <style>
-:root{
-  --cream:#fff8f0;--paper:#fffdf8;--wine:#70283f;
-  --pink:#f3d4cb;--brown:#4a302c;
+:root {
+  --cream:#fff8f0;
+  --paper:#fffdf8;
+  --wine:#70283f;
+  --pink:#f3d4cb;
+  --brown:#4a302c;
+  --rose:#a36b70;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,serif}
-nav{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;padding:20px;background:#f8e9df;border-bottom:1px solid #e7c9bd}
-nav a{color:var(--wine);text-decoration:none;font-size:15px}
-nav a.active{font-weight:bold;text-decoration:underline}
-.hero{text-align:center;padding:45px 20px 20px}
-.eyebrow{letter-spacing:3px;font-size:11px;color:#a36b70}
-h1{font-size:clamp(38px,8vw,65px);font-style:italic;color:var(--wine);margin:12px 0}
-.hero p{line-height:1.6}
-.couple{font-size:45px;margin:12px}
-.progress{max-width:650px;margin:20px auto;padding:20px;background:#f4dfd5;border-radius:18px;text-align:center}
-.track{height:9px;background:#e5c2b7;border-radius:20px;margin-top:12px;overflow:hidden}
-#bar{height:100%;width:0;background:var(--wine);transition:.3s}
-.games{max-width:1100px;margin:30px auto;padding:0 18px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.game-card{background:var(--paper);border:1px solid #e7c9bd;border-radius:20px;padding:22px;box-shadow:0 5px 18px #5c332012}
-.game-art{height:115px;border-radius:14px;background:#f4e0d8;display:grid;place-items:center;font-size:60px;margin-bottom:17px}
-.game-card h2{font-size:22px;color:var(--wine);margin:8px 0}
-.game-card p{line-height:1.5;min-height:45px;font-size:14px}
-.difficulty{font-size:11px;color:#a36b70;letter-spacing:1px}
-button{background:var(--wine);color:white;border:0;border-radius:30px;padding:11px 20px;font-family:Georgia,serif;font-size:14px;cursor:pointer;margin:4px}
-button:hover{opacity:.86}
-button:disabled{opacity:.4;cursor:not-allowed}
-.game-screen{display:none;max-width:760px;margin:20px auto 60px;padding:25px;background:var(--paper);border:1px solid #e7c9bd;border-radius:20px;text-align:center;min-height:300px}
-.game-screen h2{color:var(--wine)}
-#play-area{margin:22px auto;min-height:150px}
-.score{font-size:14px;color:#9b6870}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:350px;margin:auto}
-.memory-grid button{height:65px;font-size:25px;padding:4px;border-radius:12px}
-.maze{display:grid;grid-template-columns:repeat(5,42px);justify-content:center;gap:4px}
-.maze button{padding:0;width:42px;height:42px;border-radius:7px}
-input{padding:12px;border:1px solid #d8b8ad;border-radius:20px;font-family:Georgia,serif;max-width:220px}
-footer{text-align:center;padding:30px;color:#a36b70;font-style:italic}
+* { box-sizing:border-box; }
 
-/* Four in a Row */
-.connect-panel{background:#f8eee7;border:1px solid #e7c9bd;border-radius:18px;padding:18px;margin:15px auto;max-width:570px}
-.players{display:flex;justify-content:space-around;align-items:center;gap:12px;flex-wrap:wrap}
-.player{display:flex;align-items:center;gap:9px;font-size:14px}
-.player img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #d8b8ad}
-.player.active{font-weight:bold;color:var(--wine)}
-.board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#70283f;padding:9px;border-radius:15px;max-width:490px;margin:18px auto}
-.cell{aspect-ratio:1;border-radius:50%;background:#f8e9df;border:2px solid #e4c6bb;display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:2px}
-.cell img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.cell:disabled{cursor:default}
-.room-code{font-size:25px;letter-spacing:5px;color:var(--wine);font-weight:bold}
-.small-note{font-size:13px;color:#98777a;line-height:1.5}
-#connection-status{min-height:22px;color:var(--wine);font-size:14px}
-@media(max-width:500px){
- nav{gap:14px}.game-screen{margin:15px;padding:16px}
- .board{gap:4px;padding:6px}.cell{padding:1px}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:Georgia,serif;
+}
+
+nav {
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  flex-wrap:wrap;
+  padding:20px;
+  background:#f8e9df;
+  border-bottom:1px solid #e7c9bd;
+}
+nav a {
+  color:var(--wine);
+  text-decoration:none;
+  font-size:15px;
+}
+nav a.active {
+  font-weight:bold;
+  text-decoration:underline;
+}
+
+.hero {
+  text-align:center;
+  padding:48px 20px 25px;
+}
+.hero .eyebrow {
+  letter-spacing:3px;
+  font-size:11px;
+  color:var(--rose);
+}
+h1 {
+  font-size:clamp(38px,8vw,68px);
+  font-style:italic;
+  color:var(--wine);
+  margin:12px 0;
+}
+.hero p {
+  font-size:16px;
+  line-height:1.7;
+}
+.couple {
+  font-size:48px;
+  margin:15px;
+}
+
+.games {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
+}
+.game-card {
+  background:var(--paper);
+  border:1px solid #e7c9bd;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 5px 18px #5c332012;
+  text-align:center;
+}
+.game-art {
+  height:125px;
+  border-radius:14px;
+  background:#f4e0d8;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  margin-bottom:17px;
+}
+.game-card h2 {
+  font-size:23px;
+  color:var(--wine);
+  margin:10px 0;
+}
+.game-card p {
+  line-height:1.6;
+  font-size:14px;
+  min-height:48px;
+}
+.difficulty {
+  font-size:11px;
+  color:var(--rose);
+  letter-spacing:1px;
+}
+button {
+  background:var(--wine);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:12px 22px;
+  font-family:Georgia,serif;
+  font-size:14px;
+  cursor:pointer;
+}
+button:hover { opacity:.86; }
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.game-screen {
+  display:none;
+  max-width:760px;
+  margin:25px auto 60px;
+  padding:25px;
+  background:var(--paper);
+  border:1px solid #e7c9bd;
+  border-radius:20px;
+  text-align:center;
+  min-height:350px;
+}
+.game-screen h2 { color:var(--wine); }
+.game-screen button { margin:5px; }
+#play-area {
+  margin:22px auto;
+  min-height:180px;
+}
+.score {
+  font-size:14px;
+  color:var(--rose);
+  line-height:1.6;
+}
+.game-note {
+  color:var(--rose);
+  font-size:13px;
+  line-height:1.6;
+}
+.secondary-button {
+  background:#ead3ca;
+  color:var(--wine);
+}
+
+/* FIND YOUR PAIR */
+
+.memory-info {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+  color:var(--wine);
+  font-size:14px;
+}
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px;
+  max-width:570px;
+  margin:auto;
+}
+.memory-card {
+  aspect-ratio:1/1;
+  min-width:0;
+  padding:5px;
+  border-radius:13px;
+  background:#ead3ca;
+  color:var(--wine);
+  font-size:27px;
+  display:grid;
+  place-items:center;
+  border:1px solid #d9b9ae;
+  overflow:hidden;
+}
+.memory-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:9px;
+}
+.memory-card.flipped,
+.memory-card.matched {
+  background:#fff4ed;
+  border:1px solid #c68c8c;
+}
+.memory-card.matched {
+  opacity:.65;
+  cursor:default;
+}
+
+/* UNSCRAMBLE US */
+
+.word-box {
+  max-width:520px;
+  margin:20px auto;
+  padding:25px 15px;
+  background:#f7e9e1;
+  border:1px solid #e6c9bd;
+  border-radius:18px;
+}
+.scrambled-word {
+  color:var(--wine);
+  font-size:clamp(25px,6vw,40px);
+  font-weight:bold;
+  letter-spacing:5px;
+  overflow-wrap:anywhere;
+  margin:15px 0;
+}
+.word-clue {
+  font-size:14px;
+  color:var(--rose);
+  line-height:1.6;
+}
+.word-input {
+  display:block;
+  width:min(100%,300px);
+  max-width:300px;
+  margin:15px auto;
+  padding:13px 16px;
+  border:1px solid #d8b8ad;
+  border-radius:20px;
+  font-family:Georgia,serif;
+  font-size:16px;
+  text-align:center;
+  color:var(--brown);
+  background:white;
+}
+.word-feedback {
+  min-height:25px;
+  color:var(--wine);
+  font-size:14px;
+}
+
+/* FIND YOUR WAY TO ME */
+
+.maze-wrap {
+  overflow-x:auto;
+  padding:10px 0;
+}
+.maze {
+  display:grid;
+  gap:3px;
+  justify-content:center;
+  width:max-content;
+  margin:auto;
+  background:#e6d2c8;
+  padding:5px;
+  border-radius:10px;
+}
+.maze-cell {
+  width:clamp(20px,4.3vw,34px);
+  height:clamp(20px,4.3vw,34px);
+  min-width:20px;
+  min-height:20px;
+  padding:0;
+  border-radius:3px;
+  background:#fff8f0;
+  display:grid;
+  place-items:center;
+  font-size:clamp(13px,2.5vw,23px);
+  overflow:hidden;
+}
+.maze-cell.wall {
+  background:#6f4b48;
+}
+.maze-cell.path {
+  background:#f9eee7;
+}
+.maze-cell.player,
+.maze-cell.destination {
+  background:#f0d5cb;
+  border:2px solid #b77d7e;
+}
+.maze-cell img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:2px;
+}
+.maze-controls {
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:repeat(3,52px);
+  justify-content:center;
+  gap:6px;
+}
+.maze-controls button {
+  width:52px;
+  height:48px;
+  padding:0;
+  border-radius:12px;
+  font-size:20px;
+}
+.maze-controls .empty {
+  visibility:hidden;
+}
+.maze-legend {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--rose);
+  margin:12px;
+}
+.avatar-legend {
+  width:25px;
+  height:25px;
+  object-fit:cover;
+  border-radius:50%;
+  vertical-align:middle;
+  margin-right:5px;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--rose);
+  font-style:italic;
+}
+
+@media(max-width:520px) {
+  nav { gap:14px; }
+  .game-screen { margin:15px; padding:17px; }
+  .memory-grid { gap:6px; }
+  .memory-card { font-size:21px; }
 }
 </style>
 </head>
 
 <body>
+
 <nav>
- <a href="../home.html">Home</a>
- <a href="memories.html">Memories</a>
- <a href="games.html" class="active">Games</a>
- <a href="letters.html">Letters</a>
- <a href="surprises.html">Surprises</a>
+  <a href="../home.html">Home</a>
+  <a href="memories.html">Memories</a>
+  <a href="games.html" class="active">Games</a>
+  <a href="letters.html">Letters</a>
+  <a href="surprises.html">Surprises</a>
 </nav>
 
 <section class="hero">
- <div class="eyebrow">A LITTLE LOVE, A LITTLE COMPETITION</div>
- <div class="couple">👩🏻‍❤️‍👨🏻</div>
- <h1>The Game Room</h1>
- <p>A little arcade made just for us.<br>
- Play, compete, win… and don't be a sore loser, Mr Junior. ♡</p>
-</section>
-
-<section class="progress">
- <strong>Our Game Journey ♡</strong>
- <p><span id="completed">0</span> / 3 mini-games completed</p>
- <div class="track"><div id="bar"></div></div>
+  <div class="eyebrow">A LITTLE LOVE, A LITTLE COMPETITION</div>
+  <div class="couple">👩🏻‍❤️‍👨🏻</div>
+  <h1>The Game Room</h1>
+  <p>
+    A little arcade made just for us.<br>
+    Play, compete, win… and don't be a sore loser, Mr Junior. ♡
+  </p>
 </section>
 
 <section class="games" id="game-list">
 
- <article class="game-card">
-  <div class="game-art">🃏</div>
-  <div class="difficulty">EASY · MEMORY</div>
-  <h2>Find Your Pair</h2>
-  <p>Match the pairs. A little memory test for the two of us.</p>
-  <button onclick="startGame('memory')">Play ♡</button>
- </article>
+  <article class="game-card">
+    <div class="game-art">🃏</div>
+    <div class="difficulty">HARD · MEMORY CHALLENGE</div>
+    <h2>Find Your Pair</h2>
+    <p>Twenty cards, ten pairs. Let's see how good that memory really is.</p>
+    <button onclick="startGame('memory')">Play ♡</button>
+  </article>
 
- <article class="game-card">
-  <div class="game-art">💌</div>
-  <div class="difficulty">MEDIUM · WORD PUZZLE</div>
-  <h2>Unscramble Us</h2>
-  <p>Can you figure out these mixed-up words?</p>
-  <button onclick="startGame('words')">Play ♡</button>
- </article>
+  <article class="game-card">
+    <div class="game-art">💌</div>
+    <div class="difficulty">HARD · WORD PUZZLE</div>
+    <h2>Unscramble Us</h2>
+    <p>Mixed-up words, cryptic clues and a little test of how well you know us.</p>
+    <button onclick="startGame('words')">Play ♡</button>
+  </article>
 
- <article class="game-card">
-  <div class="game-art">🧩</div>
-  <div class="difficulty">MEDIUM · THINKING</div>
-  <h2>Find Your Way to Me</h2>
-  <p>Navigate the maze and find your way back to me.</p>
-  <button onclick="startGame('maze')">Play ♡</button>
- </article>
+  <article class="game-card">
+    <div class="game-art">🧩</div>
+    <div class="difficulty">HARD · MAZE CHALLENGE</div>
+    <h2>Find Your Way to Me</h2>
+    <p>Find your way through the maze. I'm waiting at the other end.</p>
+    <button onclick="startGame('maze')">Play ♡</button>
+  </article>
 
 </section>
 
 <section class="game-screen" id="game-screen">
- <button onclick="backToGames()" style="float:left">← Back</button>
- <div style="clear:both"></div>
- <h2 id="game-title"></h2>
- <p id="game-instructions"></p>
- <div class="score" id="game-status"></div>
- <div id="play-area"></div>
- <button id="restart" onclick="restartGame()" style="display:none">Play Again ♡</button>
-</section>
-
-<section class="game-screen" id="connect-screen">
- <button onclick="backToGames()" style="float:left">← Back</button>
- <div style="clear:both"></div>
- <h2>Four in a Row ❤️</h2>
- <p>One board. Two players. One winner.</p>
-
- <div id="room-controls">
-  <div class="connect-panel">
-   <h3>Create a room</h3>
-   <p class="small-note">Start a game and share your room code with the other player.</p>
-   <button onclick="createRoom()">Create Room ♡</button>
-  </div>
-  <div class="connect-panel">
-   <h3>Join a room</h3>
-   <input id="room-input" maxlength="6" placeholder="Enter room code" style="text-transform:uppercase">
-   <br><button onclick="joinRoom()">Join Game ♡</button>
-  </div>
- </div>
-
- <div id="match-area" style="display:none">
-  <div class="connect-panel">
-   <div class="small-note">YOUR ROOM CODE</div>
-   <div class="room-code" id="room-code"></div>
-   <button onclick="copyRoomCode()">Copy room code</button>
-   <p class="small-note" id="room-hint">Waiting for the other player...</p>
-  </div>
-
-  <div class="players">
-   <div class="player" id="player-one">
-    <img src="../assets/deeksha-avatar.png" alt="Deeksha">
-    <span>Deeksha</span>
-   </div>
-   <div class="player" id="player-two">
-    <img src="../assets/shubh-avatar.png" alt="Shubh">
-    <span>Shubh</span>
-   </div>
-  </div>
-
-  <p id="turn-label" style="color:#70283f;font-weight:bold">Waiting for players...</p>
-  <div class="board" id="board"></div>
-
-<p id="connection-status"></p>
-
-<div class="game-actions">
-  <button id="restart-match" onclick="restartMatch()">
-    ↻ Restart Game
+  <button class="secondary-button" onclick="backToGames()" style="float:left">
+    ← Back
   </button>
+  <div style="clear:both"></div>
 
-  <button id="forfeit-match" onclick="forfeitMatch()">
-    🏳 Forfeit Game
+  <h2 id="game-title"></h2>
+  <p id="game-instructions"></p>
+  <div class="score" id="game-status"></div>
+  <div id="play-area"></div>
+
+  <button id="restart" onclick="restartGame()" style="display:none">
+    Try a New One ♡
   </button>
-</div>
-
-<p class="small-note">
-  Restart for another round or forfeit if you surrender. ♡
-</p>
-
-<button onclick="resetRoomView()">Leave game</button>
- </div>
 </section>
 
 <footer>Made with love, for my favourite player. ♡</footer>
 
-<!-- Supabase and your existing website configuration -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/config.js"></script>
-<script src="../js/app.js"></script>
-
 <script>
-let currentGame="";
-let completed=new Set();
-let timer=null;
-const area=document.getElementById("play-area");
-const statusText=document.getElementById("game-status");
+let currentGame = "";
+let timer = null;
 
-function showGame(title,instructions){
- document.getElementById("game-list").style.display="none";
- document.querySelector(".progress").style.display="none";
- document.querySelector(".hero").style.display="none";
- document.getElementById("connect-screen").style.display="none";
- document.getElementById("game-screen").style.display="block";
- document.getElementById("game-title").textContent=title;
- document.getElementById("game-instructions").textContent=instructions;
- document.getElementById("restart").style.display="none";
- area.innerHTML="";
- statusText.textContent="";
-}
-function finish(message){
- statusText.textContent=message;
- document.getElementById("restart").style.display="inline-block";
- completed.add(currentGame);
- document.getElementById("completed").textContent=completed.size;
- document.getElementById("bar").style.width=(completed.size/3*100)+"%";
-}
-function startGame(game){
- currentGame=game;
- if(game==="memory")memoryGame();
- if(game==="words")wordGame();
- if(game==="maze")mazeGame();
-}
-function restartGame(){startGame(currentGame)}
-function backToGames(){
- clearInterval(timer);
- document.getElementById("game-screen").style.display="none";
- document.getElementById("connect-screen").style.display="none";
- document.getElementById("game-list").style.display="grid";
- document.querySelector(".progress").style.display="block";
- document.querySelector(".hero").style.display="block";
+const area = document.getElementById("play-area");
+const statusText = document.getElementById("game-status");
+
+const SHUBH_AVATAR = "../assets/shubh-avatar.png";
+const DEEKSHA_AVATAR = "../assets/deeksha-avatar.png";
+
+function shuffle(items) {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
 }
 
-/* FIND YOUR PAIR */
-function memoryGame(){
- showGame("Find Your Pair 🃏","Find all four matching pairs!");
- const symbols=["💗","🏎️","🎮","💌","💗","🏎️","🎮","💌"].sort(()=>Math.random()-.5);
- let first=null,locked=false,matches=0;
- area.innerHTML='<div class="memory-grid">'+symbols.map((s,i)=>`<button data-i="${i}">♡</button>`).join("")+'</div>';
- area.querySelectorAll("button").forEach(btn=>{
-  btn.onclick=()=>{
-   if(locked||btn.textContent!=="♡")return;
-   let i=Number(btn.dataset.i);
-   btn.textContent=symbols[i];
-   if(first===null){first=btn;return}
-   locked=true;
-   if(symbols[i]===symbols[Number(first.dataset.i)]){
-    matches++;first=null;locked=false;
-    statusText.textContent=matches+" of 4 pairs found";
-    if(matches===4)finish("You found every pair! Clever boy. ❤️");
-   }else{
-    let old=first;first=null;
-    setTimeout(()=>{old.textContent="♡";btn.textContent="♡";locked=false},700);
-   }
+function showGame(title, instructions) {
+  clearInterval(timer);
+
+  document.getElementById("game-list").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
+
+  document.getElementById("game-screen").style.display = "block";
+  document.getElementById("game-title").textContent = title;
+  document.getElementById("game-instructions").textContent = instructions;
+  document.getElementById("restart").style.display = "none";
+
+  area.innerHTML = "";
+  statusText.textContent = "";
+}
+
+function finish(message) {
+  clearInterval(timer);
+  statusText.textContent = message;
+  document.getElementById("restart").style.display = "inline-block";
+}
+
+function startGame(game) {
+  currentGame = game;
+
+  if (game === "memory") memoryGame();
+  if (game === "words") wordGame();
+  if (game === "maze") mazeGame();
+}
+
+function restartGame() {
+  startGame(currentGame);
+}
+
+function backToGames() {
+  clearInterval(timer);
+
+  document.getElementById("game-screen").style.display = "none";
+  document.getElementById("game-list").style.display = "grid";
+  document.querySelector(".hero").style.display = "block";
+}
+
+/* ===================================
+   1. FIND YOUR PAIR
+   10 pairs, 20 shuffled cards.
+   New arrangement on every game start.
+=================================== */
+
+function memoryGame() {
+  showGame(
+    "Find Your Pair 🃏",
+    "Find all ten pairs. Fewer moves means a better memory!"
+  );
+
+  const pairs = [
+    { id:"heart", symbol:"💗" },
+    { id:"car", symbol:"🏎️" },
+    { id:"gaming", symbol:"🎮" },
+    { id:"letter", symbol:"💌" },
+    { id:"ring", symbol:"💍" },
+    { id:"snooker", symbol:"🎱" },
+    { id:"camera", symbol:"📸" },
+    { id:"star", symbol:"⭐" },
+    { id:"cake", symbol:"🎂" },
+    { id:"coffee", symbol:"☕" }
+  ];
+
+  const cards = shuffle(
+    pairs.flatMap(pair => [
+      { id:pair.id, symbol:pair.symbol },
+      { id:pair.id, symbol:pair.symbol }
+    ])
+  );
+
+  let first = null;
+  let locked = false;
+  let matches = 0;
+  let moves = 0;
+
+  area.innerHTML = `
+    <div class="memory-info">
+      <span id="memory-moves">Moves: 0</span>
+      <span id="memory-pairs">Pairs: 0 / 10</span>
+    </div>
+    <div class="memory-grid">
+      ${cards.map((card, index) => `
+        <button class="memory-card" data-index="${index}" aria-label="Hidden card">
+          ♡
+        </button>
+      `).join("")}
+    </div>
+    <p class="game-note">Remember their positions. No peeking, Mr Junior! ♡</p>
+  `;
+
+  const cardButtons = [...area.querySelectorAll(".memory-card")];
+
+  cardButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.index);
+
+      if (
+        locked ||
+        button.classList.contains("flipped") ||
+        button.classList.contains("matched")
+      ) return;
+
+      button.textContent = cards[index].symbol;
+      button.classList.add("flipped");
+
+      if (first === null) {
+        first = button;
+        return;
+      }
+
+      moves++;
+      document.getElementById("memory-moves").textContent = "Moves: " + moves;
+
+      const firstIndex = Number(first.dataset.index);
+      const secondIndex = index;
+
+      if (cards[firstIndex].id === cards[secondIndex].id) {
+        first.classList.remove("flipped");
+        button.classList.remove("flipped");
+
+        first.classList.add("matched");
+        button.classList.add("matched");
+
+        first.disabled = true;
+        button.disabled = true;
+
+        first = null;
+        matches++;
+
+        document.getElementById("memory-pairs").textContent =
+          "Pairs: " + matches + " / 10";
+
+        if (matches === 10) {
+          finish(
+            "All ten pairs found in " + moves +
+            " moves! Look at you, clever boy. ❤️"
+          );
+        }
+      } else {
+        locked = true;
+        const oldFirst = first;
+        first = null;
+
+        setTimeout(() => {
+          oldFirst.textContent = "♡";
+          button.textContent = "♡";
+
+          oldFirst.classList.remove("flipped");
+          button.classList.remove("flipped");
+
+          locked = false;
+        }, 850);
+      }
+    });
+  });
+}
+
+/* ===================================
+   2. UNSCRAMBLE US
+   Random selection of ten puzzles.
+   Fresh shuffling every time.
+=================================== */
+
+function wordGame() {
+  showGame(
+    "Unscramble Us 💌",
+    "Ten puzzles. No multiple choice. Think carefully before answering."
+  );
+
+  const puzzleBank = [
+    ["BHUSSH", "SHUBH", "The name of your favourite person."],
+    ["NIGTUDR", "DURING", "The opposite of before and after."],
+    ["YMRMOE", "MEMORY", "Something we keep making together."],
+    ["RVEAFO", "FOREVER", "How long I want this to last."],
+    ["NISUROPR", "SURPRISE", "Something you weren't expecting."],
+    ["TROPAES", "PASTOR", "A person who leads a congregation."],
+    ["TSAF", "FAST", "Not slow."],
+    ["NIGWEDD", "WEDDING", "A celebration of two people getting married."],
+    ["NOMIYAR", "ANNIVERSARY", "A date we celebrate every year."],
+    ["TACRHE", "CHAPTER", "A section of a book, or a new beginning."],
+    ["NTOCNEIT", "CONNECTION", "The bond between two people."],
+    ["RATCITON", "ATTRACTION", "The feeling that draws two people together."],
+    ["TROFOMC", "COMFORT", "The feeling of being safe with someone."],
+    ["NITMEOM", "MOMENT", "A brief point in time."],
+    ["RUTENAV", "ADVENTURE", "An exciting or unusual experience."],
+    ["TURSE", "TRUST", "Something every relationship needs."],
+    ["NCEIDFNOCE", "CONFIDENCE", "Believing in yourself."],
+    ["SROUCA", "CURIOUS", "Wanting to know or learn something."],
+    ["NITAMO", "MOTION", "Movement or a strong feeling."],
+    ["RTAEHE", "HEART", "Where people say love lives."]
+  ];
+
+  const selected = shuffle(puzzleBank).slice(0, 10);
+  let index = 0;
+  let points = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    if (index >= selected.length) {
+      finish(
+        "You scored " + points + " out of 10. " +
+        (points >= 8 ? "Okay, impressive! ❤️" : "I think you need to pay more attention to us. 😂")
+      );
+      return;
+    }
+
+    answered = false;
+    const puzzle = selected[index];
+
+    area.innerHTML = `
+      <div class="word-box">
+        <div class="game-note">PUZZLE ${index + 1} OF 10</div>
+        <div class="scrambled-word">${puzzle[0]}</div>
+        <div class="word-clue">${puzzle[2]}</div>
+
+        <input
+          class="word-input"
+          id="word-answer"
+          type="text"
+          autocomplete="off"
+          placeholder="Your answer..."
+        >
+
+        <div class="word-feedback" id="word-feedback"></div>
+
+        <button id="submit-answer">Check answer</button>
+        <button class="secondary-button" id="show-hint">Need a hint?</button>
+      </div>
+    `;
+
+    document.getElementById("submit-answer").onclick = checkAnswer;
+
+    document.getElementById("word-answer").addEventListener("keydown", event => {
+      if (event.key === "Enter") checkAnswer();
+    });
+
+    document.getElementById("show-hint").onclick = () => {
+      document.getElementById("word-feedback").textContent =
+        "Hint: The answer has " + puzzle[1].length + " letters.";
+    };
+
+    statusText.textContent = "Correct answers: " + points + " / 10";
+  }
+
+  function checkAnswer() {
+    if (answered) return;
+
+    const input = document.getElementById("word-answer");
+    const guess = input.value.toUpperCase().replace(/[^A-Z]/g, "");
+    const correct = selected[index][1];
+
+    if (!guess) {
+      document.getElementById("word-feedback").textContent =
+        "Put in an answer first, silly.";
+      return;
+    }
+
+    answered = true;
+
+    if (guess === correct) {
+      points++;
+      document.getElementById("word-feedback").textContent =
+        "Correct! One point for you. ❤️";
+    } else {
+      document.getElementById("word-feedback").textContent =
+        "Not quite! The answer was " + correct + ".";
+    }
+
+    statusText.textContent = "Correct answers: " + points + " / 10";
+
+    document.getElementById("submit-answer").disabled = true;
+
+    setTimeout(() => {
+      index++;
+      renderQuestion();
+    }, 1400);
+  }
+
+  renderQuestion();
+}
+
+/* ===================================
+   3. FIND YOUR WAY TO ME
+   Randomised 11 x 11 maze.
+   Shubh avatar starts at top-left.
+   Deeksha avatar waits at bottom-right.
+=================================== */
+
+function generateMaze(size) {
+  const maze = Array.from(
+    { length:size },
+    () => Array(size).fill(1)
+  );
+
+  function carve(row, col) {
+    maze[row][col] = 0;
+
+    const directions = shuffle([
+      [-2,0],
+      [2,0],
+      [0,-2],
+      [0,2]
+    ]);
+
+    directions.forEach(([dr, dc]) => {
+      const nr = row + dr;
+      const nc = col + dc;
+
+      if (
+        nr > 0 && nr < size - 1 &&
+        nc > 0 && nc < size - 1 &&
+        maze[nr][nc] === 1
+      ) {
+        maze[row + dr / 2][col + dc / 2] = 0;
+        carve(nr, nc);
+      }
+    });
+  }
+
+  carve(1, 1);
+
+  maze[1][1] = 0;
+  maze[size - 2][size - 2] = 0;
+
+  return maze;
+}
+
+function mazeGame() {
+  showGame(
+    "Find Your Way to Me 🧩",
+    "You're Shubh. I'm waiting at the other end. Find me!"
+  );
+
+  const size = 11;
+  const map = generateMaze(size);
+
+  let row = 1;
+  let col = 1;
+  let moves = 0;
+  let won = false;
+
+  function drawMaze() {
+    area.innerHTML = `
+      <div class="maze-legend">
+        <span>
+          <img class="avatar-legend" src="${SHUBH_AVATAR}" alt="Shubh">
+          You
+        </span>
+        <span>
+          <img class="avatar-legend" src="${DEEKSHA_AVATAR}" alt="Deeksha">
+          Me
+        </span>
+      </div>
+
+      <div class="maze-wrap">
+        <div class="maze"
+          style="grid-template-columns:repeat(${size},auto)">
+          ${map.map((line, r) => line.map((cell, c) => {
+            const isPlayer = r === row && c === col;
+            const isEnd = r === size - 2 && c === size - 2;
+
+            if (isPlayer) {
+              return `
+                <div class="maze-cell player">
+                  <img src="${SHUBH_AVATAR}" alt="Shubh">
+                </div>
+              `;
+            }
+
+            if (isEnd) {
+              return `
+                <div class="maze-cell destination">
+                  <img src="${DEEKSHA_AVATAR}" alt="Deeksha">
+                </div>
+              `;
+            }
+
+            return `
+              <div class="maze-cell ${cell === 1 ? "wall" : "path"}"></div>
+            `;
+          }).join("")).join("")}
+        </div>
+      </div>
+
+      <p class="game-note">
+        Use the arrows or your keyboard to move.
+      </p>
+
+      <div class="maze-controls">
+        <button class="empty" disabled> </button>
+        <button id="maze-up" aria-label="Move up">↑</button>
+        <button class="empty" disabled> </button>
+
+        <button id="maze-left" aria-label="Move left">←</button>
+        <button id="maze-down" aria-label="Move down">↓</button>
+        <button id="maze-right" aria-label="Move right">→</button>
+      </div>
+    `;
+
+    document.getElementById("maze-up").onclick = () => move(-1, 0);
+    document.getElementById("maze-down").onclick = () => move(1, 0);
+    document.getElementById("maze-left").onclick = () => move(0, -1);
+    document.getElementById("maze-right").onclick = () => move(0, 1);
+
+    statusText.textContent = "Moves: " + moves;
+  }
+
+  function move(dr, dc) {
+    if (won) return;
+
+    const nextRow = row + dr;
+    const nextCol = col + dc;
+
+    if (
+      nextRow < 0 || nextRow >= size ||
+      nextCol < 0 || nextCol >= size ||
+      map[nextRow][nextCol] === 1
+    ) return;
+
+    row = nextRow;
+    col = nextCol;
+    moves++;
+
+    if (row === size - 2 && col === size - 2) {
+      won = true;
+      drawMaze();
+      finish(
+        "You found me! Took you " + moves +
+        " moves to get here. Worth the journey, wasn't it? ❤️"
+      );
+      return;
+    }
+
+    drawMaze();
+  }
+
+  function keyboardMove(event) {
+    const directions = {
+      ArrowUp:[-1,0],
+      ArrowDown:[1,0],
+      ArrowLeft:[0,-1],
+      ArrowRight:[0,1]
+    };
+
+    if (!directions[event.key]) return;
+
+    event.preventDefault();
+    move(...directions[event.key]);
+  }
+
+  document.addEventListener("keydown", keyboardMove);
+
+  const originalFinish = finish;
+  // Remove the keyboard listener when the game ends.
+  const gameFinish = message => {
+    document.removeEventListener("keydown", keyboardMove);
+    originalFinish(message);
   };
- });
-}
 
-/* UNSCRAMBLE US */
-function wordGame(){
- showGame("Unscramble Us 💌","Unscramble each word. One point for every correct answer.");
- const words=[["HUBHS","SHUBH"],["OVEL","LOVE"],["MREMOY","MEMORY"],["RACD","CARD"],["HTAER","HEART"]];
- let index=0,points=0;
- function question(){
-  if(index===words.length){
-   finish("You scored "+points+" out of 5. Not bad, Mr Junior! ❤️");
-   return;
-  }
-  area.innerHTML=`<h1>${words[index][0]}</h1><input id="guess" placeholder="Your answer"><br><br><button id="check">Check answer</button>`;
-  const input=document.getElementById("guess");
-  input.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("check").click()});
-  document.getElementById("check").onclick=()=>{
-   const answer=input.value.trim().toUpperCase().replaceAll(" ","");
-   if(answer===words[index][1]){
-    points++;statusText.textContent="Correct! ❤️";
-   }else{
-    statusText.textContent="The answer was "+words[index][1];
-   }
-   index++;
-   setTimeout(question,900);
-  };
- }
- question();
-}
+  drawMaze();
 
-/* FIND YOUR WAY TO ME */
-function mazeGame(){
- showGame("Find Your Way to Me 🧩","Move through the maze. Reach the heart!");
- const map=[
- [0,0,1,0,0],
- [1,0,1,0,1],
- [0,0,0,0,0],
- [0,1,1,1,0],
- [0,0,0,0,0]
- ];
- let r=0,c=0;
- function draw(){
-  area.innerHTML='<div class="maze">'+map.map((row,y)=>row.map((v,x)=>
-   `<button disabled style="background:${r===y&&c===x?'#70283f':v?'#d9c0b5':'#f3e4dc'}">${r===y&&c===x?'👦':y===4&&x===4?'💗':v?'':'·'}</button>`
-  ).join("")).join("")+'</div><br><button id="up">↑</button><br><button id="left">←</button><button id="down">↓</button><button id="right">→</button>';
-  document.getElementById("up").onclick=()=>move(-1,0);
-  document.getElementById("left").onclick=()=>move(0,-1);
-  document.getElementById("down").onclick=()=>move(1,0);
-  document.getElementById("right").onclick=()=>move(0,1);
- }
- function move(dr,dc){
-  const nr=r+dr,nc=c+dc;
-  if(nr<0||nr>4||nc<0||nc>4||map[nr][nc]===1)return;
-  r=nr;c=nc;draw();
-  if(r===4&&c===4)finish("You found your way to me. Finally! ❤️");
- }
- draw();
-}
-
-/* FOUR IN A ROW — SUPABASE MULTIPLAYER */
-const MY_IDS={
- deeksha:"c249993a-7716-406f-a417-9c5c64cff885",
- shubh:"71249a46-fa60-4507-974f-00b1f771de13"
-};
-let gameRecord=null;
-let gameChannel=null;
-let myUserId=null;
-let busy=false;
-
-function getRow(data){
- if(Array.isArray(data))return data[0]||null;
- return data;
-}
-function setConnection(message){
- document.getElementById("connection-status").textContent=message;
-}
-async function openConnectFour(){
- document.getElementById("game-list").style.display="none";
- document.querySelector(".progress").style.display="none";
- document.querySelector(".hero").style.display="none";
- document.getElementById("game-screen").style.display="none";
- document.getElementById("connect-screen").style.display="block";
- document.getElementById("room-controls").style.display="block";
- document.getElementById("match-area").style.display="none";
- const {data:{user},error}=await supabaseClient.auth.getUser();
- if(error||!user){setConnection("Please log in again.");return}
- myUserId=user.id;
-}
-async function createRoom(){
- await openConnectFour();
- if(!myUserId)return;
- setConnection("Creating your room...");
- const {data,error}=await supabaseClient.rpc("create_connect_four_game");
- if(error){setConnection("Couldn't create the room: "+error.message);return}
- const row=getRow(data);
- if(!row||!row.id||!row.room_code){
-  setConnection("The room was created, but its details weren't returned. Please tell me what you see.");
-  console.log("Create room response:",data);
-  return;
- }
- await displayRoom(row);
-}
-async function joinRoom(){
- await openConnectFour();
- if(!myUserId)return;
- const code=document.getElementById("room-input").value.trim().toUpperCase();
- if(code.length!==6){setConnection("Please enter the six-character room code.");return}
- setConnection("Joining room...");
- const {data,error}=await supabaseClient.rpc("join_connect_four_game",{p_room_code:code});
- if(error){setConnection("Couldn't join: "+error.message);return}
- const row=getRow(data);
- if(!row||!row.id){setConnection("The room details weren't returned. Please tell me what you see.");console.log("Join room response:",data);return}
- await displayRoom(row);
-}
-async function displayRoom(row){
- gameRecord=row;
- document.getElementById("room-controls").style.display="none";
- document.getElementById("match-area").style.display="block";
- document.getElementById("room-code").textContent=row.room_code;
- renderBoard();
- await subscribeToRoom();
-}
-async function subscribeToRoom(){
- if(gameChannel){await supabaseClient.removeChannel(gameChannel);gameChannel=null}
- gameChannel=supabaseClient.channel("connect-four-"+gameRecord.id)
- .on("postgres_changes",{
-  event:"UPDATE",schema:"public",table:"connect_four_games",
-  filter:"id=eq."+gameRecord.id
- },payload=>{
-  gameRecord=payload.new;
-  renderBoard();
- }).subscribe(status=>{
-  if(status==="SUBSCRIBED")setConnection("Connected to your game. ❤️");
-  if(status==="CHANNEL_ERROR")setConnection("Connection issue. Trying to reconnect...");
- });
- // Fetch the latest state after subscribing, to avoid missing a move.
- const {data,error}=await supabaseClient.from("connect_four_games")
-  .select("*").eq("id",gameRecord.id).single();
- if(!error&&data){gameRecord=data;renderBoard()}
-}
-function renderBoard(){
- if(!gameRecord)return;
- const board=Array.isArray(gameRecord.board)?gameRecord.board:Array(42).fill(null);
- const boardEl=document.getElementById("board");
- boardEl.innerHTML="";
- for(let i=0;i<42;i++){
-  const value=board[i];
-  const cell=document.createElement("button");
-  cell.className="cell";
-  cell.disabled=busy||gameRecord.status!=="playing"||gameRecord.current_turn!==myUserId||!!value;
-  cell.setAttribute("aria-label","Column "+(i%7+1));
-  if(value===MY_IDS.deeksha){
-   const img=document.createElement("img");img.src="../assets/deeksha-avatar.png";img.alt="Deeksha";cell.appendChild(img);
-  }else if(value===MY_IDS.shubh){
-   const img=document.createElement("img");img.src="../assets/shubh-avatar.png";img.alt="Shubh";cell.appendChild(img);
-  }
-  cell.onclick=()=>playColumn(i%7);
-  boardEl.appendChild(cell);
- }
- const one=document.getElementById("player-one");
- const two=document.getElementById("player-two");
- one.classList.toggle("active",gameRecord.current_turn===MY_IDS.deeksha&&gameRecord.status==="playing");
- two.classList.toggle("active",gameRecord.current_turn===MY_IDS.shubh&&gameRecord.status==="playing");
- const hint=document.getElementById("room-hint");
- if(gameRecord.status==="waiting"){
-  hint.textContent="Waiting for the other player to join...";
-  document.getElementById("turn-label").textContent="Your room is ready. Share the code! ♡";
- }else if(gameRecord.status==="playing"){
-  hint.textContent="Both players are in. Let the game begin!";
-  document.getElementById("turn-label").textContent=gameRecord.current_turn===myUserId?"Your turn! Choose a column. ❤️":"Waiting for the other player...";
- }else if(gameRecord.status==="won"){
-  document.getElementById("turn-label").textContent=gameRecord.winner===myUserId?"You won! I knew you could do it! 🏆":"The other player won this round! ❤️";
- }else if(gameRecord.status==="draw"){
-  document.getElementById("turn-label").textContent="It's a draw! Perfectly matched. ❤️";
- }
-}
-async function playColumn(column){
- if(!gameRecord||busy||gameRecord.status!=="playing"||gameRecord.current_turn!==myUserId)return;
- busy=true;renderBoard();setConnection("Playing your move...");
- const {data,error}=await supabaseClient.rpc("play_connect_four_move",{
-  p_game_id:gameRecord.id,p_column:column
- });
- busy=false;
- if(error){setConnection("Move not accepted: "+error.message);renderBoard();return}
- // Fetch authoritative board after the RPC completes.
- const {data:latest,error:readError}=await supabaseClient.from("connect_four_games")
-  .select("*").eq("id",gameRecord.id).single();
- if(!readError&&latest)gameRecord=latest;
- renderBoard();
- setConnection("Move played. ❤️");
-}
-async function copyRoomCode(){
- const code=document.getElementById("room-code").textContent;
- try{await navigator.clipboard.writeText(code);setConnection("Room code copied! ❤️")}
- catch(e){setConnection("Your room code is "+code)}
-}
-  async function restartMatch(){
-  if(!gameRecord || busy) return;
-
-  const confirmed = confirm(
-    "Start a new round? The board will be cleared and the starting player will switch."
-  );
-
-  if(!confirmed) return;
-
-  busy = true;
-  setConnection("Starting a new round...");
-
-  const {data,error} = await supabaseClient.rpc(
-    "restart_connect_four_game",
-    {p_game_id:gameRecord.id}
-  );
-
-  busy = false;
-
-  if(error){
-    setConnection("Couldn't restart: " + error.message);
-    renderBoard();
-    return;
-  }
-
-  const {data:latest,error:readError} =
-    await supabaseClient
-      .from("connect_four_games")
-      .select("*")
-      .eq("id",gameRecord.id)
-      .single();
-
-  if(!readError && latest) gameRecord = latest;
-
-  renderBoard();
-  setConnection("New round started! ❤️");
-}
-
-async function forfeitMatch(){
-  if(!gameRecord || busy) return;
-
-  const confirmed = confirm(
-    "Are you sure you want to forfeit? The other player will win this round."
-  );
-
-  if(!confirmed) return;
-
-  busy = true;
-  setConnection("Forfeiting the round...");
-
-  const {data,error} = await supabaseClient.rpc(
-    "forfeit_connect_four_game",
-    {p_game_id:gameRecord.id}
-  );
-
-  busy = false;
-
-  if(error){
-    setConnection("Couldn't forfeit: " + error.message);
-    renderBoard();
-    return;
-  }
-
-  const {data:latest,error:readError} =
-    await supabaseClient
-      .from("connect_four_games")
-      .select("*")
-      .eq("id",gameRecord.id)
-      .single();
-
-  if(!readError && latest) gameRecord = latest;
-
-  renderBoard();
-  setConnection("Round finished.");
-}
-async function resetRoomView(){
- if(gameChannel){await supabaseClient.removeChannel(gameChannel);gameChannel=null}
- gameRecord=null;busy=false;
- document.getElementById("connect-screen").style.display="none";
- document.getElementById("game-list").style.display="grid";
- document.querySelector(".progress").style.display="block";
- document.querySelector(".hero").style.display="block";
+  // Keep the maze controls working until the game is completed.
+  const checkWin = () => won;
+  window.addEventListener("pagehide", () => {
+    document.removeEventListener("keydown", keyboardMove);
+  }, { once:true });
 }
 </script>
 
-<script>
-/* Add the featured multiplayer card after the page loads. */
-document.addEventListener("DOMContentLoaded",()=>{
- const card=document.createElement("article");
- card.className="game-card";
- card.innerHTML=`
-  <div class="game-art">❤️‍🔥</div>
-  <div class="difficulty">TWO PLAYERS · REAL-TIME</div>
-  <h2>Four in a Row</h2>
-  <p>Deeksha vs Shubh. Challenge each other in our own little game room.</p>
-  <button id="open-connect-four">Play Together ♡</button>`;
- document.getElementById("game-list").appendChild(card);
- document.getElementById("open-connect-four").onclick=openConnectFour;
-});
-</script>
 </body>
 </html>
