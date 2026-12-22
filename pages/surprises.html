@@ -5,13 +5,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>11 Days of You | Mi Amor</title>
+
   <link rel="stylesheet" href="../css/styles.css">
 
+  <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
+  <meta name="theme-color" content="#64283d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
+
   <style>
+    body {
+      background-color: #fff8f0;
+      background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(198,154,155,0.22), transparent 38%),
+        radial-gradient(ellipse at 100% 25%, rgba(100,40,61,0.12), transparent 35%),
+        radial-gradient(ellipse at 0% 100%, rgba(234,215,208,0.65), transparent 40%),
+        radial-gradient(ellipse at 100% 100%, rgba(198,154,155,0.18), transparent 35%);
+      color: #49302d;
+    }
+
     .surprises-page {
       max-width: 1050px;
       margin: auto;
       padding: 35px 20px 70px;
+      position: relative;
     }
 
     .surprise-heading {
@@ -22,12 +41,12 @@
     .surprise-heading h1 {
       font-family: Georgia, serif;
       font-size: clamp(2rem, 6vw, 3.5rem);
-      color: #762d43;
+      color: #64283d;
       margin-bottom: 12px;
     }
 
     .surprise-heading p {
-      color: #80636a;
+      color: #80615e;
       font-style: italic;
     }
 
@@ -35,9 +54,11 @@
       text-align: center;
       margin: 25px auto;
       padding: 18px;
-      background: #f5e8e5;
+      background: #ead7d0;
+      border: 1px solid #d8b9b3;
       border-radius: 14px;
-      color: #762d43;
+      color: #64283d;
+      box-shadow: 0 6px 20px rgba(73,48,45,0.06);
     }
 
     .surprise-grid {
@@ -47,12 +68,12 @@
     }
 
     .surprise-card {
-      background: #fffaf5;
-      border: 1px solid #ead6d1;
-      border-radius: 15px;
+      background: rgba(255,248,240,0.92);
+      border: 1px solid #dfc7bd;
+      border-radius: 18px;
       padding: 25px 18px;
       text-align: center;
-      box-shadow: 0 5px 18px rgba(80, 35, 45, 0.07);
+      box-shadow: 0 8px 24px rgba(73,48,45,0.08);
       transition: transform 0.25s ease;
     }
 
@@ -62,11 +83,12 @@
 
     .surprise-card.locked {
       opacity: 0.55;
-      background: #eee8e3;
+      background: #eee7e1;
+      border-color: #ded2ca;
     }
 
     .card-number {
-      color: #a16b78;
+      color: #a47779;
       font-size: 12px;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -78,25 +100,29 @@
     }
 
     .surprise-card h3 {
-      color: #762d43;
+      color: #64283d;
       font-family: Georgia, serif;
       margin: 8px 0;
     }
 
     .surprise-card p {
-      color: #80636a;
+      color: #80615e;
       font-size: 14px;
       margin-bottom: 17px;
     }
 
     .surprise-card button {
       border: none;
-      background: #762d43;
-      color: white;
+      background: #64283d;
+      color: #fff8f0;
       padding: 11px 20px;
       border-radius: 25px;
       cursor: pointer;
       font-size: 13px;
+    }
+
+    .surprise-card button:hover {
+      background: #49302d;
     }
 
     .surprise-card button:disabled {
@@ -108,7 +134,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(35, 20, 25, 0.72);
+      background: rgba(45,25,31,0.78);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -116,7 +142,8 @@
     }
 
     .modal-box {
-      background: #fffaf5;
+      background: #fff8f0;
+      border: 1px solid #dfc7bd;
       border-radius: 18px;
       padding: 30px 22px;
       max-width: 440px;
@@ -125,16 +152,17 @@
       position: relative;
       max-height: 85vh;
       overflow-y: auto;
+      box-shadow: 0 15px 50px rgba(45,25,31,0.2);
     }
 
     .modal-box h2 {
-      color: #762d43;
+      color: #64283d;
       font-family: Georgia, serif;
       margin-bottom: 15px;
     }
 
     .modal-box p {
-      color: #80636a;
+      color: #80615e;
       line-height: 1.6;
     }
 
@@ -146,25 +174,25 @@
 
     .answer-options button {
       padding: 12px;
-      background: #f5e8e5;
-      border: 1px solid #e6c9c9;
+      background: #ead7d0;
+      border: 1px solid #d8b9b3;
       border-radius: 10px;
-      color: #762d43;
+      color: #64283d;
       cursor: pointer;
       text-align: left;
     }
 
     .answer-options button:hover {
-      background: #ead2d1;
+      background: #dfc1bd;
     }
 
     .surprise-reveal {
       display: none;
       padding: 20px;
-      background: #f5e8e5;
+      background: #ead7d0;
       border-radius: 12px;
       margin-top: 18px;
-      color: #762d43;
+      color: #64283d;
     }
 
     .birthday-link {
@@ -180,13 +208,13 @@
       border: none;
       background: transparent;
       font-size: 25px;
-      color: #762d43;
+      color: #64283d;
       cursor: pointer;
     }
 
     .birthday-card {
       border: 2px solid #b77b82;
-      background: #fff2ed;
+      background: #f7e8e1;
     }
 
     @media (max-width: 500px) {
@@ -204,118 +232,6 @@
       }
     }
   </style>
-  /* MI AMOR — VINTAGE ROMANCE THEME */
-
-body {
-  background-color: #fff8f0;
-  background-image:
-    radial-gradient(ellipse at 0% 0%, rgba(198,154,155,0.22), transparent 38%),
-    radial-gradient(ellipse at 100% 25%, rgba(100,40,61,0.12), transparent 35%),
-    radial-gradient(ellipse at 0% 100%, rgba(234,215,208,0.65), transparent 40%),
-    radial-gradient(ellipse at 100% 100%, rgba(198,154,155,0.18), transparent 35%);
-  color: #49302d;
-}
-
-.surprises-page {
-  position: relative;
-}
-
-.surprise-heading h1 {
-  color: #64283d;
-}
-
-.surprise-heading p {
-  color: #80615e;
-}
-
-.countdown-note {
-  background: #ead7d0;
-  color: #64283d;
-  border: 1px solid #d8b9b3;
-  box-shadow: 0 6px 20px rgba(73,48,45,0.06);
-}
-
-.surprise-card {
-  background: rgba(255,248,240,0.92);
-  border: 1px solid #dfc7bd;
-  border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(73,48,45,0.08);
-}
-
-.surprise-card h3 {
-  color: #64283d;
-}
-
-.surprise-card p {
-  color: #80615e;
-}
-
-.card-number {
-  color: #a47779;
-}
-
-.surprise-card button {
-  background: #64283d;
-  color: #fff8f0;
-}
-
-.surprise-card button:hover {
-  background: #49302d;
-}
-
-.surprise-card.locked {
-  background: #eee7e1;
-  border-color: #ded2ca;
-}
-
-.modal-overlay {
-  background: rgba(45,25,31,0.78);
-}
-
-.modal-box {
-  background: #fff8f0;
-  border: 1px solid #dfc7bd;
-  box-shadow: 0 15px 50px rgba(45,25,31,0.2);
-}
-
-.modal-box h2 {
-  color: #64283d;
-}
-
-.modal-box p {
-  color: #80615e;
-}
-
-.answer-options button {
-  background: #ead7d0;
-  border: 1px solid #d8b9b3;
-  color: #64283d;
-}
-
-.answer-options button:hover {
-  background: #dfc1bd;
-}
-
-.surprise-reveal {
-  background: #ead7d0;
-  color: #64283d;
-}
-
-.birthday-card {
-  background: #f7e8e1;
-  border: 2px solid #b77b82;
-}
-
-.close-modal {
-  color: #64283d;
-}
-
-  <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
-  <meta name="theme-color" content="#6b263e">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Mi Amor 21">
 
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
@@ -745,6 +661,7 @@ body {
 
     loadProgress();
   </script>
+
 </div>
 </body>
 </html>
