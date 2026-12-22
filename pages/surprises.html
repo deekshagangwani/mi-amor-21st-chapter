@@ -7,7 +7,6 @@
   <title>11 Days of You | Mi Amor</title>
 
   <link rel="stylesheet" href="../css/styles.css">
-
   <link rel="manifest" href="/mi-amor-21st-chapter/manifest.json">
   <meta name="theme-color" content="#64283d">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -195,6 +194,44 @@
       color: #64283d;
     }
 
+    .reveal-message {
+      white-space: pre-line;
+      text-align: left;
+      line-height: 1.8;
+      margin-top: 15px;
+    }
+
+    .day10-extra {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .day10-extra img {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 22px;
+      border-radius: 5px;
+      box-shadow: 0 8px 22px rgba(73,48,45,0.15);
+      transform: rotate(-1deg);
+    }
+
+    .song-caption {
+      font-family: Georgia, serif;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .day10-song-link {
+      display: inline-block;
+      color: #64283d;
+      border: 1px solid #b77b82;
+      padding: 11px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
     .birthday-link {
       display: none;
       margin-top: 18px;
@@ -293,7 +330,27 @@
 
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
-        <p id="reveal-text"></p>
+        <p id="reveal-text" class="reveal-message"></p>
+
+        <div id="day10-extra" class="day10-extra">
+          <img
+            id="day10-image"
+            src="../assets/10.jpeg"
+            alt="A little Day 10 surprise"
+          >
+
+          <p class="song-caption">A little song for you 🎧</p>
+
+          <a
+            id="day10-song"
+            href="https://open.spotify.com/search/I%20Like%20Me%20Better%20Lauv"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="day10-song-link"
+          >
+            ♫ Listen to our Day 10 song
+          </a>
+        </div>
 
         <a
           id="birthday-link"
@@ -316,15 +373,36 @@
       {
         day: 10,
         date: "2026-12-23",
-        title: "The Beginning",
-        question: "What do you think makes us such a good team?",
+        title: "A Little Something for You",
+        question: "If we were contestants on a reality show, what would our biggest problem be?",
         options: [
-          "Our completely opposite personalities",
-          "The way we understand each other",
-          "Our endless arguments",
-          "All of the above"
+          "Both of us wanting to win every argument.",
+          "Getting distracted and forgetting the actual task.",
+          "Making fun of each other instead of competing.",
+          "Somehow turning everything into a competition."
         ],
-        reveal: "SURPRISE PLACEHOLDER 10 — Add your first surprise here."
+        reveal: `Hiiii bacchaaa ❤️
+
+So, welcome to Day 10 of your little birthday countdown!!
+
+We officially have 10 days to go before you turn 21, which is honestly a little crazy because how are you already going to be 21? Excuse me, who gave you permission to grow up? 😭
+
+Anyway, today I don't have any major life lesson for you, no serious birthday speech and definitely no instructions to become a better person. You can relax. 😂
+
+I just wanted to give you a little something to make your day a bit more special. I hope you take a moment to enjoy the small things today, laugh at something stupid, eat something you like, listen to a good song and generally have a really nice day.
+
+Also, I hope you know that you are allowed to be silly, childish, annoying, dramatic and completely unserious sometimes. You don't have to have everything figured out all the time. You're allowed to enjoy being you, and I hope this new chapter brings you plenty of reasons to smile.
+
+And since we're officially counting down now, expect a few more surprises, some questionable quizzes and probably a little bit of me being extra. You have been warned, Mr Junior. 🤭
+
+Okay, that's enough from me for today. Go enjoy your surprise and have the loveliest day, cutu.
+
+10 days to gooooo!! ❤️
+
+Love youuu. xoxo`,
+        image: "../assets/10.jpeg",
+        song: "I Like Me Better — Lauv",
+        songUrl: "https://open.spotify.com/search/I%20Like%20Me%20Better%20Lauv"
       },
       {
         day: 9,
@@ -556,6 +634,18 @@
       }
     }
 
+    function showSurpriseContent(item) {
+      document.getElementById("reveal-text").textContent = item.reveal;
+
+      const extra = document.getElementById("day10-extra");
+      extra.style.display = item.day === 10 ? "block" : "none";
+
+      if (item.day === 10) {
+        document.getElementById("day10-image").src = item.image;
+        document.getElementById("day10-song").href = item.songUrl;
+      }
+    }
+
     function openSurprise(day) {
       const item = surprises.find(s => s.day === day);
       if (!item || !getUnlocked(item.date)) return;
@@ -580,8 +670,7 @@
         document.getElementById("modal-question").textContent =
           `Your answer: ${saved.selected_answer}`;
 
-        document.getElementById("reveal-text").textContent =
-          item.reveal;
+        showSurpriseContent(item);
 
         document.getElementById("surprise-reveal").style.display = "block";
 
@@ -642,8 +731,7 @@
       document.getElementById("modal-question").textContent =
         "That's one of the many reasons I love us. ❤️";
 
-      document.getElementById("reveal-text").textContent =
-        activeSurprise.reveal;
+      showSurpriseContent(activeSurprise);
 
       document.getElementById("surprise-reveal").style.display = "block";
 
