@@ -402,7 +402,7 @@
       <a href="pages/memories.html">Our World</a>
       <a href="pages/games.html">Play</a>
       <a href="pages/letters.html">Letters</a>
-      <a href="pages/surprises.html">10 Little Surprises</a>
+      <a href="pages/surprises.html">Surprises</a>
       <a href="index.html">Logout</a>
     </nav>
   </header>
@@ -509,7 +509,7 @@
         </p>
       </a>
 
-      <a href="pages/birthday.html" class="room-card birthday">
+      <a href="pages/birthday.html" id="birthday-card" class="room-card birthday" style="display: none;">
         <div class="room-icon">🎂</div>
         <h3>The 21st Chapter</h3>
         <p>
@@ -588,52 +588,54 @@
   </script>
 
   <!-- Birthday countdown -->
-  <script>
-    const birthdayDate = new Date(
-      "2027-01-02T00:00:00+05:30"
-    ).getTime();
+  
+<script>
+  const birthdayDate = new Date(
+    "2027-01-02T00:00:00+05:30"
+  ).getTime();
 
-    function updateCountdown() {
-      const now = Date.now();
-      const difference = birthdayDate - now;
+  function updateCountdown() {
+    const now = Date.now();
+    const difference = birthdayDate - now;
 
-      if (difference <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+    const birthdayCard = document.getElementById("birthday-card");
 
-        document.getElementById("birthday-message").style.display = "block";
-        return;
+    if (difference <= 0) {
+      document.getElementById("days").textContent = "00";
+      document.getElementById("hours").textContent = "00";
+      document.getElementById("minutes").textContent = "00";
+      document.getElementById("seconds").textContent = "00";
+
+      document.getElementById("birthday-message").style.display = "block";
+
+      if (birthdayCard) {
+        birthdayCard.style.display = "block";
       }
 
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const minutes = Math.floor(
-        (difference % (1000 * 60 * 60)) / (1000 * 60)
-      );
-      const seconds = Math.floor(
-        (difference % (1000 * 60)) / 1000
-      );
-
-      document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-      document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-      document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-      document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+      return;
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor(
+      (difference % (1000 * 60 * 60)) / (1000 * 60)
+    );
+    const seconds = Math.floor(
+      (difference % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
 
   <!-- Existing Supabase application scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
