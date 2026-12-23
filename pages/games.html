@@ -662,6 +662,9 @@ async function connectGame(){
     <input id="join-code" maxlength="6" placeholder="ROOM CODE" style="text-transform:uppercase">
     <button id="join-room">Join room</button>
    </div>
+      <div id="scoreboard" class="game-note">
+     Loading scoreboard...
+   </div>
    <div id="room-info"></div>
    <div id="board-area"></div>
    <div id="connect-actions"></div>
@@ -680,6 +683,42 @@ document.getElementById("join-code").addEventListener("keydown", e => {
 }
 
 function oneRow(data){return Array.isArray(data)?data[0]:data;}
+  async function loadScoreboard(){
+  const el = document.getElementById("scoreboard");
+  if(!el) return;
+
+  try{
+    const {data,error} = await supabaseClient
+      .from("connect_four_scoreboard")
+      .select("*")
+      .single();
+
+    if(error) throw error;
+
+    el.innerHTML = `
+      <div style="background:#fff4ee;border:1px solid #e7c9bd;border-radius:15px;padding:15px;margin:8px 0 15px">
+        <div style="font-size:12px;letter-spacing:2px;color:#985f6c">
+          OUR LITTLE SCOREBOARD
+        </div>
+        <div style="display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <div>
+            <strong>Shubh</strong>
+            <div style="font-size:25px;color:#70283f">${data.shubh_wins}</div>
+          </div>
+          <div>
+            <strong>Deeksha</strong>
+            <div style="font-size:25px;color:#70283f">${data.deeksha_wins}</div>
+          </div>
+          <div>
+            <strong>Draws</strong>
+            <div style="font-size:25px;color:#70283f">${data.draws}</div>
+          </div>
+        </div>
+      </div>`;
+  }catch(error){
+    el.textContent = "Scoreboard could not load: " + error.message;
+  }
+}
 
 async function createRoom(){
  try{
@@ -754,7 +793,8 @@ async function loadGame(row){
   channel=null;
  }
 
- renderConnect();
+  renderConnect();
+ loadScoreboard();
 
  channel=supabaseClient.channel("connect-four-"+game.id)
  .on("postgres_changes",{
@@ -762,9 +802,10 @@ async function loadGame(row){
   schema:"public",
   table:"connect_four_games",
   filter:"id=eq."+game.id
- },p=>{
+  },p=>{
   game=p.new;
   renderConnect();
+  loadScoreboard();
  }).subscribe();
 }
 
