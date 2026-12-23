@@ -18,8 +18,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   const logoutButton = document.getElementById("logout-btn");
 
   const path = window.location.pathname;
-  const isLoginPage = path.endsWith("/index.html") ||
-                      path.endsWith("/mi-amor-21st-chapter/");
+
+  const isLoginPage =
+    path.endsWith("/index.html") ||
+    path.endsWith("/mi-amor-21st-chapter/");
 
   const isNestedPage = path.includes("/pages/");
 
@@ -77,23 +79,35 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
       }
 
-      window.location.href = "home.html";
+      window.location.replace("home.html");
     });
   }
 
   // Logout functionality
   if (logoutButton) {
-    logoutButton.addEventListener("click", async function () {
-      await supabaseClient.auth.signOut();
+    logoutButton.addEventListener("click", async function (event) {
+      event.preventDefault();
 
-      window.location.href =
-        isNestedPage ? "../index.html" : "index.html";
+      logoutButton.disabled = true;
+
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        console.error("Logout failed:", error.message);
+        alert("Could not log out. Please try again.");
+        logoutButton.disabled = false;
+        return;
+      }
+
+      window.location.replace(
+        isNestedPage ? "../index.html" : "index.html"
+      );
     });
   }
 
 });
 
-
+// Register service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
@@ -101,7 +115,9 @@ if ("serviceWorker" in navigator) {
         "/mi-amor-21st-chapter/service-worker.js",
         { scope: "/mi-amor-21st-chapter/" }
       );
+
       console.log("Mi Amor app is ready ❤️");
+
     } catch (error) {
       console.error("Service worker registration failed:", error);
     }
