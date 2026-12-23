@@ -677,6 +677,7 @@ document.getElementById("join-room").addEventListener("click", joinRoom);
 document.getElementById("join-code").addEventListener("keydown", e => {
   if (e.key === "Enter") joinRoom();
 });
+   loadScoreboard();
  }catch(e){
   statusText.textContent="Could not open the game: "+e.message;
  }
