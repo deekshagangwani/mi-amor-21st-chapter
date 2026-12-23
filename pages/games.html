@@ -667,9 +667,13 @@ async function connectGame(){
    <div id="connect-actions"></div>
   </div>`;
 
-  document.getElementById("create-room").onclick=createRoom;
-  document.getElementById("join-room").onclick=joinRoom;
+  document.getElementById("create-room").addEventListener("click", createRoom);
 
+document.getElementById("join-room").addEventListener("click", joinRoom);
+
+document.getElementById("join-code").addEventListener("keydown", e => {
+  if (e.key === "Enter") joinRoom();
+});
  }catch(e){
   statusText.textContent="Could not open the game: "+e.message;
  }
@@ -688,17 +692,58 @@ async function createRoom(){
 }
 
 async function joinRoom(){
- try{
-  let code=document.getElementById("join-code").value.trim().toUpperCase();
-  if(!code)throw new Error("Enter the room code first.");
+  const button = document.getElementById("join-room");
+  const input = document.getElementById("join-code");
 
-  const {data,error}=await supabaseClient.rpc("join_connect_four_game",{p_room_code:code});
-  if(error)throw error;
-  await loadGame(oneRow(data));
+  try {
+    const code = input.value.trim().toUpperCase();
 
- }catch(e){
-  statusText.textContent=e.message;
- }
+    if (!code) {
+      statusText.textContent = "Please enter the six-character room code.";
+      input.focus();
+      return;
+    }
+
+    if (code.length !== 6) {
+      statusText.textContent =
+        "The room code should contain 6 characters. Please check it and try again.";
+      input.focus();
+      return;
+    }
+
+    button.disabled = true;
+    statusText.textContent = "Joining room… please wait.";
+
+    const { data, error } = await supabaseClient.rpc(
+      "join_connect_four_game",
+      { p_room_code: code }
+    );
+
+    if (error) throw error;
+
+    const joinedGame = oneRow(data);
+
+    if (!joinedGame || !joinedGame.id) {
+      throw new Error(
+        "Supabase did not return a game after joining. Please check the room code and try again."
+      );
+    }
+
+    await loadGame(joinedGame);
+
+    statusText.textContent =
+      joinedGame.status === "playing"
+        ? "Room joined! You're in the game. ❤️"
+        : "Room joined! Waiting for the other player…";
+
+  } catch (e) {
+    console.error("Join room failed:", e);
+    statusText.textContent =
+      "Could not join room: " + (e.message || "Unknown error");
+
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 async function loadGame(row){
