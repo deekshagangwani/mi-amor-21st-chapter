@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
   }
 
+  
   // Logout functionality
   if (logoutButton) {
     logoutButton.addEventListener("click", async function (event) {
@@ -90,23 +91,35 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       logoutButton.disabled = true;
 
-      const { error } = await supabaseClient.auth.signOut();
+      try {
+        // Delete the user's active Four in a Row rooms first
+        const { error: roomError } =
+          await supabaseClient.rpc("delete_my_connect_four_rooms");
 
-      if (error) {
+        if (roomError) {
+          throw roomError;
+        }
+
+        // Sign out only after room deletion succeeds
+        const { error: logoutError } =
+          await supabaseClient.auth.signOut();
+
+        if (logoutError) {
+          throw logoutError;
+        }
+
+        window.location.replace(
+          isNestedPage ? "../index.html" : "index.html"
+        );
+
+      } catch (error) {
         console.error("Logout failed:", error.message);
-        alert("Could not log out. Please try again.");
+        alert("Could not complete logout. Please try again.");
         logoutButton.disabled = false;
-        return;
       }
-
-      window.location.replace(
-        isNestedPage ? "../index.html" : "index.html"
-      );
     });
   }
-
 });
-
 // Register service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
