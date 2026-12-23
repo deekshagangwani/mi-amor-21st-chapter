@@ -252,16 +252,12 @@
       margin: 12px 0 20px;
     }
 
-    .song-link {
-      display: inline-block;
-      color: #64283d;
-      font-weight: bold;
-      text-decoration: underline;
-      margin: 8px 0 16px;
-    }
-
     .song-player {
       margin: 12px auto 22px;
+    }
+
+    .song-player audio {
+      width: 100%;
     }
 
     .birthday-link {
@@ -378,7 +374,7 @@
         <div id="day9-extra" class="day9-extra">
           <img
             id="day9-image"
-            src="PASTE_DAY_9_PHOTO_URL_HERE"
+            src=""
             alt="A favourite moment together"
           >
 
@@ -388,15 +384,12 @@
 
           <p class="song-caption">A little song for you 🎧</p>
 
-          <a
-            id="day9-song-link"
-            class="song-link"
-            href="PASTE_DAY_9_SONG_URL_HERE"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Listen to Hawayein ♥
-          </a>
+          <div class="song-player">
+            <audio id="day9-audio" controls preload="metadata">
+              <source id="day9-song-source" src="" type="audio/mpeg">
+              Your browser does not support audio playback.
+            </audio>
+          </div>
         </div>
 
         <!-- DAY 10 CONTENT -->
@@ -410,7 +403,7 @@
           <p class="song-caption">A little song for you 🎧</p>
 
           <div class="song-player">
-            <audio controls preload="metadata" style="width: 100%;">
+            <audio controls preload="metadata">
               <source src="../assets/song%2010.mp3" type="audio/mpeg">
               Your browser does not support audio playback.
             </audio>
@@ -482,14 +475,14 @@ Love youuu. xoxo`,
 
 Before you open it, solve this little puzzle:
 
-Where do I feel safest?
+Where do YOU feel safest?
 
 It's a place that doesn't need walls, doors or a roof. You can find it whenever you're close to me.`,
         options: [
           "HOME",
-          "A holiday destination",
-          "A place with four walls",
-          "Somewhere far away"
+          "MOM",
+          "NAGPUR",
+          "LUCKNOW"
         ],
         reveal: `Look at us, baccha. I don't even know what was happening here, but look at that smile.
 
@@ -502,9 +495,9 @@ If you ever wonder what home feels like to me, sometimes it's as simple as this 
 It's you. It's us.
 
 I love you, my rasgulla. ❤️`,
-        image: "https://github.com/deekshagangwani/mi-amor-21st-chapter/blob/main/assets/17.jpg",
+        image: "https://raw.githubusercontent.com/deekshagangwani/mi-amor-21st-chapter/main/assets/17.jpg",
         song: "Tu Meri Baahon Mein Duniya Bhulade",
-        songUrl: "https://github.com/deekshagangwani/mi-amor-21st-chapter/blob/main/assets/_Tu_Meri_Baho_Me_Duniya_Bhula_De_Ringtone_(by%20Fringster.com).mp3"
+        songUrl: "https://raw.githubusercontent.com/deekshagangwani/mi-amor-21st-chapter/main/assets/_Tu_Meri_Baho_Me_Duniya_Bhula_De_Ringtone_(by%20Fringster.com).mp3"
       },
 
       {
@@ -743,7 +736,11 @@ I love you, my rasgulla. ❤️`,
 
       if (item.day === 9) {
         document.getElementById("day9-image").src = item.image;
-        document.getElementById("day9-song-link").href = item.songUrl;
+
+        const day9Audio = document.getElementById("day9-audio");
+        document.getElementById("day9-song-source").src = item.songUrl;
+
+        day9Audio.load();
       }
 
       if (item.day === 10) {
