@@ -165,6 +165,10 @@
       line-height: 1.6;
     }
 
+    #modal-question {
+      white-space: pre-line;
+    }
+
     .answer-options {
       display: grid;
       gap: 10px;
@@ -221,36 +225,43 @@
       margin-top: 15px;
     }
 
+    .day9-extra,
     .day10-extra {
       display: none;
       margin-top: 24px;
     }
 
+    .day9-extra img,
     .day10-extra img {
       display: block;
       width: 100%;
       max-width: 340px;
-      margin: 0 auto 22px;
-      border-radius: 5px;
+      margin: 0 auto 14px;
+      padding: 9px 9px 34px;
+      background: #fffdf8;
+      border: 1px solid #e4d4ca;
+      border-radius: 3px;
       box-shadow: 0 8px 22px rgba(73,48,45,0.15);
-      transform: rotate(-1deg);
+      transform: rotate(-1.5deg);
     }
 
+    .day9-caption,
     .song-caption {
       font-family: Georgia, serif;
       font-style: italic;
-      margin-bottom: 10px;
+      margin: 12px 0 20px;
     }
 
-    .song-placeholder {
-      margin: 12px auto 22px;
-      padding: 15px;
-      border: 1px dashed #b77b82;
-      border-radius: 12px;
+    .song-link {
+      display: inline-block;
       color: #64283d;
-      font-family: Georgia, serif;
-      font-style: italic;
-      background: #fff8f0;
+      font-weight: bold;
+      text-decoration: underline;
+      margin: 8px 0 16px;
+    }
+
+    .song-player {
+      margin: 12px auto 22px;
     }
 
     .birthday-link {
@@ -363,6 +374,32 @@
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
 
+        <!-- DAY 9 PHOTO AND SONG -->
+        <div id="day9-extra" class="day9-extra">
+          <img
+            id="day9-image"
+            src="PASTE_DAY_9_PHOTO_URL_HERE"
+            alt="A favourite moment together"
+          >
+
+          <p class="day9-caption">
+            Somewhere between your arms and my smile, everything feels right. 🤍
+          </p>
+
+          <p class="song-caption">A little song for you 🎧</p>
+
+          <a
+            id="day9-song-link"
+            class="song-link"
+            href="PASTE_DAY_9_SONG_URL_HERE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Listen to Hawayein ♥
+          </a>
+        </div>
+
+        <!-- DAY 10 CONTENT -->
         <div id="day10-extra" class="day10-extra">
           <img
             id="day10-image"
@@ -371,14 +408,13 @@
           >
 
           <p class="song-caption">A little song for you 🎧</p>
-          <div class="song-player">
-  <p class="song-caption">A little song for you 🎧</p>
 
-  <audio controls preload="metadata" style="width: 100%;">
-    <source src="../assets/song%2010.mp3" type="audio/mpeg">
-    Your browser does not support audio playback.
-  </audio>
-</div>
+          <div class="song-player">
+            <audio controls preload="metadata" style="width: 100%;">
+              <source src="../assets/song%2010.mp3" type="audio/mpeg">
+              Your browser does not support audio playback.
+            </audio>
+          </div>
         </div>
 
         <p id="reveal-text" class="reveal-message"></p>
@@ -436,19 +472,41 @@ Love youuu. xoxo`,
         song: "iykyk",
         songUrl: "https://deekshagangwani.github.io/mi-amor-21st-chapter/assets/song%2010.mp3"
       },
+
       {
         day: 9,
-        date: "2026-12-24",
-        title: "A Little Memory",
-        question: "Which kind of date would you choose with me?",
+        date: "2026-12-23",
+        yourAnswer: 0,
+        title: "My Favourite Place Is Right Here",
+        question: `Baccha, today's surprise is a little reminder that sometimes I don't need anything extraordinary to happen. I don't need plans, pretty places or anything fancy. Sometimes, just being around you is enough.
+
+Before you open it, solve this little puzzle:
+
+Where do I feel safest?
+
+It's a place that doesn't need walls, doors or a roof. You can find it whenever you're close to me.`,
         options: [
-          "A long drive",
-          "A cosy movie night",
-          "A spontaneous adventure",
-          "A fancy dinner"
+          "HOME",
+          "A holiday destination",
+          "A place with four walls",
+          "Somewhere far away"
         ],
-        reveal: "SURPRISE PLACEHOLDER 9 — Add a memory, photo or message here."
+        reveal: `Look at us, baccha. I don't even know what was happening here, but look at that smile.
+
+I hope you know that being held by you is one of my favourite feelings. I love how I can just curl up next to you, forget about everything else for a little while and be my clingy little self.
+
+I don't need every day to be perfect. I just want more days with moments like this. More hugs, more random cuddles, more laughing for no reason and more of us being us.
+
+If you ever wonder what home feels like to me, sometimes it's as simple as this picture.
+
+It's you. It's us.
+
+I love you, my rasgulla. ❤️`,
+        image: "https://github.com/deekshagangwani/mi-amor-21st-chapter/blob/main/assets/17.jpg",
+        song: "Tu Meri Baahon Mein Duniya Bhulade",
+        songUrl: "https://github.com/deekshagangwani/mi-amor-21st-chapter/blob/main/assets/_Tu_Meri_Baho_Me_Duniya_Bhula_De_Ringtone_(by%20Fringster.com).mp3"
       },
+
       {
         day: 8,
         date: "2026-12-25",
@@ -462,6 +520,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 8 — Add your surprise here."
       },
+
       {
         day: 7,
         date: "2026-12-26",
@@ -475,6 +534,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 7 — Add your surprise here."
       },
+
       {
         day: 6,
         date: "2026-12-27",
@@ -488,6 +548,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 6 — Add your surprise here."
       },
+
       {
         day: 5,
         date: "2026-12-28",
@@ -501,6 +562,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 5 — Add your surprise here."
       },
+
       {
         day: 4,
         date: "2026-12-29",
@@ -514,6 +576,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 4 — Add your surprise here."
       },
+
       {
         day: 3,
         date: "2026-12-30",
@@ -527,6 +590,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 3 — Add your surprise here."
       },
+
       {
         day: 2,
         date: "2026-12-31",
@@ -540,6 +604,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 2 — Add your surprise here."
       },
+
       {
         day: 1,
         date: "2027-01-01",
@@ -553,6 +618,7 @@ Love youuu. xoxo`,
         ],
         reveal: "SURPRISE PLACEHOLDER 1 — Add your surprise here."
       },
+
       {
         day: 0,
         date: "2027-01-02",
@@ -669,8 +735,16 @@ Love youuu. xoxo`,
     function showSurpriseContent(item) {
       document.getElementById("reveal-text").textContent = item.reveal;
 
-      const extra = document.getElementById("day10-extra");
-      extra.style.display = item.day === 10 ? "block" : "none";
+      const day9Extra = document.getElementById("day9-extra");
+      const day10Extra = document.getElementById("day10-extra");
+
+      day9Extra.style.display = item.day === 9 ? "block" : "none";
+      day10Extra.style.display = item.day === 10 ? "block" : "none";
+
+      if (item.day === 9) {
+        document.getElementById("day9-image").src = item.image;
+        document.getElementById("day9-song-link").href = item.songUrl;
+      }
 
       if (item.day === 10) {
         document.getElementById("day10-image").src = item.image;
@@ -682,6 +756,7 @@ Love youuu. xoxo`,
       if (!item || !getUnlocked(item.date)) return;
 
       activeSurprise = item;
+
       document.getElementById("modal-day").style.display = "block";
       document.getElementById("modal-title").style.display = "block";
       document.getElementById("modal-question").style.display = "block";
@@ -705,7 +780,6 @@ Love youuu. xoxo`,
         const button = document.createElement("button");
         button.innerHTML = `<span>${option}</span>`;
 
-        // Hearts appear only after Shubh has selected an answer.
         if (saved?.completed) {
           if (saved.selected_answer === option) {
             button.innerHTML += `<span class="answer-heart">💙</span>`;
@@ -759,31 +833,29 @@ Love youuu. xoxo`,
         completed: true
       };
 
-      // Reopen the question so both hearts appear beside the answers.
       openSurprise(activeSurprise.day);
       renderCards();
     }
 
     function openSurpriseReveal() {
-  if (!activeSurprise) return;
+      if (!activeSurprise) return;
 
-  const saved = progressByDay[activeSurprise.day];
-  if (!saved?.completed) return;
+      const saved = progressByDay[activeSurprise.day];
+      if (!saved?.completed) return;
 
-  // Hide every quiz element
-  document.getElementById("modal-day").style.display = "none";
-  document.getElementById("modal-title").style.display = "none";
-  document.getElementById("modal-question").style.display = "none";
-  document.getElementById("answer-options").style.display = "none";
-  document.getElementById("open-surprise-arrow").style.display = "none";
+      document.getElementById("modal-day").style.display = "none";
+      document.getElementById("modal-title").style.display = "none";
+      document.getElementById("modal-question").style.display = "none";
+      document.getElementById("answer-options").style.display = "none";
+      document.getElementById("open-surprise-arrow").style.display = "none";
 
-  // Show the surprise
-  showSurpriseContent(activeSurprise);
-  document.getElementById("surprise-reveal").style.display = "block";
+      showSurpriseContent(activeSurprise);
+      document.getElementById("surprise-reveal").style.display = "block";
 
-  document.getElementById("birthday-link").style.display =
-    activeSurprise.birthday ? "inline-block" : "none";
-}
+      document.getElementById("birthday-link").style.display =
+        activeSurprise.birthday ? "inline-block" : "none";
+    }
+
     function closeModal() {
       document.getElementById("surprise-modal").style.display = "none";
       activeSurprise = null;
