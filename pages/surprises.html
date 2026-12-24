@@ -296,6 +296,84 @@
         font-size: 16px;
       }
     }
+    /* DAY 8 JIGSAW PUZZLE */
+.day8-puzzle {
+  display: none;
+  margin: 22px 0;
+}
+
+.day8-puzzle p {
+  text-align: center;
+}
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  margin: 18px auto;
+  padding: 6px;
+  background: #64283d;
+  border-radius: 12px;
+  touch-action: manipulation;
+}
+
+.puzzle-piece {
+  min-width: 0;
+  min-height: 0;
+  border: 2px solid #fff8f0;
+  border-radius: 3px;
+  background-image: url("https://raw.githubusercontent.com/deekshagangwani/mi-amor-21st-chapter/main/assets/19.jpg");
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  cursor: grab;
+  aspect-ratio: 1;
+}
+
+.puzzle-piece.selected {
+  outline: 4px solid #d49a9f;
+  outline-offset: -4px;
+}
+
+.puzzle-piece.dragging {
+  opacity: 0.4;
+}
+
+.puzzle-progress {
+  text-align: center;
+  color: #64283d;
+  font-size: 14px;
+}
+
+.puzzle-reset {
+  display: block;
+  margin: 12px auto;
+  padding: 9px 18px;
+  border: 1px solid #64283d;
+  border-radius: 22px;
+  background: transparent;
+  color: #64283d;
+  cursor: pointer;
+}
+
+.day8-extra {
+  display: none;
+  margin-top: 24px;
+}
+
+.day8-extra img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 14px;
+  padding: 9px 9px 34px;
+  background: #fffdf8;
+  border: 1px solid #e4d4ca;
+  box-shadow: 0 8px 22px rgba(73,48,45,0.15);
+  transform: rotate(-1deg);
+}
   </style>
 
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -355,7 +433,17 @@
       <p id="modal-question"></p>
 
       <div class="answer-options" id="answer-options"></div>
-
+<!-- DAY 8 JIGSAW -->
+<div id="day8-puzzle" class="day8-puzzle">
+  <p>Put the pieces together to reveal these two little photographs. ❤️</p>
+  <div id="puzzle-board" class="puzzle-board"></div>
+  <p id="puzzle-progress" class="puzzle-progress">
+    0 of 16 pieces in the correct place
+  </p>
+  <button class="puzzle-reset" onclick="startDay8Puzzle()">
+    Shuffle again
+  </button>
+</div>
       <button
         id="open-surprise-arrow"
         class="open-surprise-arrow"
@@ -369,7 +457,25 @@
 
       <div class="surprise-reveal" id="surprise-reveal">
         <h3>Your surprise ❤️</h3>
+<!-- DAY 8 PHOTO AND SONG -->
+<div id="day8-extra" class="day8-extra">
+  <img
+    src="https://raw.githubusercontent.com/deekshagangwani/mi-amor-21st-chapter/main/assets/19.jpg"
+    alt="Shubh's baby photographs"
+  >
 
+  <p class="song-caption">A little song for you 🎧</p>
+
+  <div class="song-player">
+    <audio controls preload="metadata" style="width:100%;">
+      <source
+        src="https://raw.githubusercontent.com/deekshagangwani/mi-amor-21st-chapter/main/assets/Enna%20Sona%20-%20Arijit%20Singh%20_%20Ok%20Jaanu%20_%20Hindi.mp3"
+        type="audio/mpeg"
+      >
+      Your browser does not support audio playback.
+    </audio>
+  </div>
+</div>
         <!-- DAY 9 PHOTO AND SONG -->
         <div id="day9-extra" class="day9-extra">
           <img
@@ -501,18 +607,36 @@ I love you, my rasgulla. ❤️`,
       },
 
       {
-        day: 8,
-        date: "2026-12-25",
-        title: "Us Being Us",
-        question: "Who is more dramatic between us?",
-        options: [
-          "You, obviously",
-          "Me, obviously",
-          "Both of us",
-          "Let's not start this debate"
-        ],
-        reveal: "SURPRISE PLACEHOLDER 8 — Add your surprise here."
-      },
+  day: 8,
+  date: "2026-12-24",
+  title: "Before You Were My Everything",
+  puzzle: true,
+  question: "A little journey back in time. Put the 16 pieces together to reveal your surprise. ❤️",
+  options: [],
+  reveal: `My sweetest baccha,
+
+I wish I could go back in time and meet this tiny little boy. I wish I could hold you in my arms, kiss those little cheeks, play with you, make you laugh and tell you just how loved you are.
+
+I wonder what you were like as a little baby. I wonder what made you giggle, what you were scared of, how mischievous you were and what your little voice sounded like. I wish I could have seen you take your first steps, heard your first words, watched you discover the world and been there for all those little moments that made you who you are today.
+
+And sometimes, I feel a little sad that I wasn't there. That I didn't get to know you when you were this tiny. That there are so many versions of you I never got to meet, so many childhood memories I can only imagine, and so many little moments of your life that I'll never get to witness.
+
+But if I could tell this little boy just one thing, I'd tell him that one day, someone is going to love him so, so much. Someone is going to look at his photographs and wish she could reach through time just to hug him. Someone is going to find his smile precious, his little habits adorable and his existence one of the most beautiful things in her life.
+
+And that someone is me.
+
+I don't know how to explain how much I love you, baccha. I love the person you are today, but I also have so much love for the little boy you once were. I wish I could have known him, protected him, spoiled him and given him all the hugs I have for him now.
+
+I hope life has been kind to you. I hope that little boy is somewhere inside you, still smiling, still dreaming and still finding reasons to be happy.
+
+And I hope that no matter how old you get, how much you grow or how much life changes, you never forget that you deserve to be loved just as gently as you did when you were this little.
+
+If I could, I'd give this little baby the biggest hug and then turn around and give you another one.
+
+I love you in every version of you, Shubh. Even the ones I never got to meet.
+
+Forever your girl. ❤️`
+},
 
       {
         day: 7,
@@ -726,22 +850,26 @@ I love you, my rasgulla. ❤️`,
     }
 
     function showSurpriseContent(item) {
-      document.getElementById("reveal-text").textContent = item.reveal;
+  document.getElementById("reveal-text").textContent = item.reveal;
 
-      const day9Extra = document.getElementById("day9-extra");
-      const day10Extra = document.getElementById("day10-extra");
+  const day8Extra = document.getElementById("day8-extra");
+  const day9Extra = document.getElementById("day9-extra");
+  const day10Extra = document.getElementById("day10-extra");
 
-      day9Extra.style.display = item.day === 9 ? "block" : "none";
-      day10Extra.style.display = item.day === 10 ? "block" : "none";
+  day8Extra.style.display = item.day === 8 ? "block" : "none";
+  day9Extra.style.display = item.day === 9 ? "block" : "none";
+  day10Extra.style.display = item.day === 10 ? "block" : "none";
 
-      if (item.day === 9) {
-        document.getElementById("day9-image").src = item.image;
+  if (item.day === 9) {
+    document.getElementById("day9-image").src = item.image;
 
-        const day9Audio = document.getElementById("day9-audio");
-        document.getElementById("day9-song-source").src = item.songUrl;
+    const day9Audio = document.getElementById("day9-audio");
+    document.getElementById("day9-song-source").src = item.songUrl;
 
-        day9Audio.load();
-      }
+    day9Audio.load();
+  }
+
+  
 
       if (item.day === 10) {
         document.getElementById("day10-image").src = item.image;
@@ -749,55 +877,63 @@ I love you, my rasgulla. ❤️`,
     }
 
     function openSurprise(day) {
-      const item = surprises.find(s => s.day === day);
-      if (!item || !getUnlocked(item.date)) return;
+  const item = surprises.find(s => s.day === day);
+  if (!item || !getUnlocked(item.date)) return;
 
-      activeSurprise = item;
+  activeSurprise = item;
 
-      document.getElementById("modal-day").style.display = "block";
-      document.getElementById("modal-title").style.display = "block";
-      document.getElementById("modal-question").style.display = "block";
+  document.getElementById("modal-day").style.display = "block";
+  document.getElementById("modal-title").style.display = "block";
+  document.getElementById("modal-question").style.display = "block";
 
-      document.getElementById("modal-day").textContent = `DAY ${item.day}`;
-      document.getElementById("modal-title").textContent = item.title;
-      document.getElementById("modal-question").textContent = item.question;
+  document.getElementById("modal-day").textContent = `DAY ${item.day}`;
+  document.getElementById("modal-title").textContent = item.title;
+  document.getElementById("modal-question").textContent = item.question;
 
-      const saved = progressByDay[item.day];
-      const optionsBox = document.getElementById("answer-options");
-      const arrow = document.getElementById("open-surprise-arrow");
-      const birthdayLink = document.getElementById("birthday-link");
+  const saved = progressByDay[item.day];
+  const optionsBox = document.getElementById("answer-options");
+  const puzzleBox = document.getElementById("day8-puzzle");
+  const arrow = document.getElementById("open-surprise-arrow");
+  const birthdayLink = document.getElementById("birthday-link");
 
-      optionsBox.innerHTML = "";
-      optionsBox.style.display = "grid";
-      arrow.style.display = "none";
-      document.getElementById("surprise-reveal").style.display = "none";
-      birthdayLink.style.display = "none";
+  optionsBox.innerHTML = "";
+  optionsBox.style.display = item.puzzle ? "none" : "grid";
+  puzzleBox.style.display =
+    item.puzzle && !saved?.completed ? "block" : "none";
 
-      item.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.innerHTML = `<span>${option}</span>`;
+  arrow.style.display = "none";
+  document.getElementById("surprise-reveal").style.display = "none";
+  birthdayLink.style.display = "none";
 
-        if (saved?.completed) {
-          if (saved.selected_answer === option) {
-            button.innerHTML += `<span class="answer-heart">💙</span>`;
-          }
-
-          if (item.yourAnswer === index) {
-            button.innerHTML += `<span class="answer-heart">🩷</span>`;
-          }
-        } else {
-          button.onclick = () => revealSurprise(option);
-        }
-
-        optionsBox.appendChild(button);
-      });
+  if (item.puzzle && !saved?.completed) {
+    startDay8Puzzle();
+  } else if (!item.puzzle) {
+    item.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.innerHTML = `<span>${option}</span>`;
 
       if (saved?.completed) {
-        arrow.style.display = "block";
+        if (saved.selected_answer === option) {
+          button.innerHTML += `<span class="answer-heart">💙</span>`;
+        }
+
+        if (item.yourAnswer === index) {
+          button.innerHTML += `<span class="answer-heart">🩷</span>`;
+        }
+      } else {
+        button.onclick = () => revealSurprise(option);
       }
 
-      document.getElementById("surprise-modal").style.display = "flex";
-    }
+      optionsBox.appendChild(button);
+    });
+  }
+
+  if (saved?.completed) {
+    arrow.style.display = "block";
+  }
+
+  document.getElementById("surprise-modal").style.display = "flex";
+}
 
     async function revealSurprise(selectedAnswer) {
       if (!activeSurprise || !currentUserId) return;
@@ -857,7 +993,176 @@ I love you, my rasgulla. ❤️`,
       document.getElementById("surprise-modal").style.display = "none";
       activeSurprise = null;
     }
+// ======================================
+// DAY 8 — BEFORE YOU WERE MY EVERYTHING
+// 16-PIECE JIGSAW PUZZLE
+// ======================================
 
+let day8Pieces = [];
+let selectedPuzzlePiece = null;
+let draggedPuzzlePiece = null;
+let puzzleFinished = false;
+
+function startDay8Puzzle() {
+  const board = document.getElementById("puzzle-board");
+
+  if (!board) return;
+
+  day8Pieces = Array.from({ length: 16 }, (_, i) => i);
+
+  // Shuffle the pieces
+  do {
+    for (let i = day8Pieces.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [day8Pieces[i], day8Pieces[j]] =
+        [day8Pieces[j], day8Pieces[i]];
+    }
+  } while (day8Pieces.every((piece, i) => piece === i));
+
+  selectedPuzzlePiece = null;
+  draggedPuzzlePiece = null;
+  puzzleFinished = false;
+
+  board.innerHTML = "";
+
+  day8Pieces.forEach((piece, position) => {
+    const tile = document.createElement("button");
+
+    tile.type = "button";
+    tile.className = "puzzle-piece";
+    tile.draggable = true;
+    tile.dataset.position = position;
+
+    const row = Math.floor(piece / 4);
+    const col = piece % 4;
+
+    tile.style.backgroundPosition =
+      `${(col / 3) * 100}% ${(row / 3) * 100}%`;
+
+    tile.setAttribute("aria-label", `Puzzle piece ${position + 1}`);
+
+    // Mobile and desktop tap-to-swap
+    tile.addEventListener("click", () => {
+      selectPuzzlePiece(position);
+    });
+
+    // Desktop drag
+    tile.addEventListener("dragstart", event => {
+      draggedPuzzlePiece = position;
+      tile.classList.add("dragging");
+      event.dataTransfer.effectAllowed = "move";
+    });
+
+    tile.addEventListener("dragend", () => {
+      tile.classList.remove("dragging");
+    });
+
+    tile.addEventListener("dragover", event => {
+      event.preventDefault();
+    });
+
+    tile.addEventListener("drop", event => {
+      event.preventDefault();
+
+      if (draggedPuzzlePiece === null) return;
+
+      swapPuzzlePieces(draggedPuzzlePiece, position);
+      draggedPuzzlePiece = null;
+    });
+
+    board.appendChild(tile);
+  });
+
+  updatePuzzleProgress();
+}
+
+function selectPuzzlePiece(position) {
+  if (puzzleFinished) return;
+
+  if (selectedPuzzlePiece === null) {
+    selectedPuzzlePiece = position;
+    renderPuzzleSelection();
+    return;
+  }
+
+  if (selectedPuzzlePiece === position) {
+    selectedPuzzlePiece = null;
+    renderPuzzleSelection();
+    return;
+  }
+
+  swapPuzzlePieces(selectedPuzzlePiece, position);
+  selectedPuzzlePiece = null;
+}
+
+function swapPuzzlePieces(first, second) {
+  if (puzzleFinished || first === second) return;
+
+  [day8Pieces[first], day8Pieces[second]] =
+    [day8Pieces[second], day8Pieces[first]];
+
+  selectedPuzzlePiece = null;
+
+  renderPuzzleBoard();
+  updatePuzzleProgress();
+
+  if (day8Pieces.every((piece, index) => piece === index)) {
+    finishDay8Puzzle();
+  }
+}
+
+function renderPuzzleSelection() {
+  document.querySelectorAll(".puzzle-piece").forEach((tile, index) => {
+    tile.classList.toggle(
+      "selected",
+      index === selectedPuzzlePiece
+    );
+  });
+}
+
+function renderPuzzleBoard() {
+  const board = document.getElementById("puzzle-board");
+  if (!board) return;
+
+  day8Pieces.forEach((piece, position) => {
+    const tile = board.children[position];
+
+    const row = Math.floor(piece / 4);
+    const col = piece % 4;
+
+    tile.style.backgroundPosition =
+      `${(col / 3) * 100}% ${(row / 3) * 100}%`;
+  });
+
+  renderPuzzleSelection();
+}
+
+function updatePuzzleProgress() {
+  const correct = day8Pieces.filter(
+    (piece, index) => piece === index
+  ).length;
+
+  document.getElementById("puzzle-progress").textContent =
+    `${correct} of 16 pieces in the correct place`;
+}
+
+async function finishDay8Puzzle() {
+  if (puzzleFinished) return;
+
+  puzzleFinished = true;
+
+  document.getElementById("puzzle-progress").textContent =
+    "You did it! Look at these little pictures. ❤️";
+
+  document.querySelectorAll(".puzzle-piece").forEach(tile => {
+    tile.draggable = false;
+    tile.style.cursor = "default";
+  });
+
+  // Save completion through the existing Supabase function
+  await revealSurprise("Puzzle completed");
+}
     loadProgress();
   </script>
 
